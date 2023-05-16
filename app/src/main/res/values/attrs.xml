@@ -1,0 +1,7 @@
+<resources>
+    <!-- custom stylable for the artist card view -->
+    <declare-styleable name="ArtistView">
+        <!-- Show edit will be used to allow for the modification of the artist profile-->
+        <attr name="showEdit" format="boolean"/>
+    </declare-styleable>
+</resources>
