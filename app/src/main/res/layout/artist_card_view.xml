@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:elevation="8dp"
+    app:cardCornerRadius="8dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ImageView
+            android:id="@+id/ProfilePictureView"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/profile" />
+
+        <WebView
+            android:id="@+id/soundcloudWebView"
+            android:layout_width="360dp"
+            android:layout_height="143dp"
+            android:layout_below="@+id/ProfilePictureView"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentEnd="true">
+
+        </WebView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_below="@id/soundcloudWebView"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <ImageButton
+                android:id="@+id/soundcloudLink"
+                android:layout_width="@android:dimen/app_icon_size"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="#00FFFFFF"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/soundcloudlogo" />
+
+            <View
+                android:id="@+id/divider"
+                android:layout_width="5dp"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="@drawable/transparent" />
+
+            <ImageButton
+                android:id="@+id/spotifyLink"
+                android:layout_width="@android:dimen/app_icon_size"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="#00FFFFFF"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/spotify" />
+
+            <View
+                android:id="@+id/divider2"
+                android:layout_width="5dp"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="@drawable/transparent" />
+
+            <ImageButton
+                android:id="@+id/youtubeLink"
+                android:layout_width="@android:dimen/app_icon_size"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="#00FFFFFF"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/youtube" />
+
+            <View
+                android:id="@+id/divider3"
+                android:layout_width="5dp"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="@drawable/transparent" />
+
+            <ImageButton
+                android:id="@+id/instagramLink"
+                android:layout_width="@android:dimen/app_icon_size"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="#00FFFFFF"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/instagram" />
+
+            <View
+                android:id="@+id/divider4"
+                android:layout_width="5dp"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="@drawable/transparent" />
+
+            <ImageButton
+                android:id="@+id/facebookLink"
+                android:layout_width="@android:dimen/app_icon_size"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="#00FFFFFF"
+                android:scaleType="fitCenter"
+                app:srcCompat="@drawable/facebook" />
+        </LinearLayout>
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>
