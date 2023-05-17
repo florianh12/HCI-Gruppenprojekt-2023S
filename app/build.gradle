@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace 'at.ac.univie.hci.ProjectM3'
-    compileSdk 30
+    compileSdk 33
 
     defaultConfig {
         applicationId "at.ac.univie.hci.ProjectM3"
         minSdk 27
-        targetSdk 30
+        targetSdk 33
         versionCode 1
         versionName "1.0"
 
