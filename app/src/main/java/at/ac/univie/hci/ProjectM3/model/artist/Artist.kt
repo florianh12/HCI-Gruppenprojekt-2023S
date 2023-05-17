@@ -8,8 +8,8 @@ import java.util.EnumMap
  * @author Philipp Steininger
  * @param name Artist name
  * @param profileImg Profile image of the artist
- * @param spotifyLink Link to the song in the spotify preview
+ * @param soundcloudPreviewLink Link to the song in the soundcloud preview
  * @param socialMediaLinks Link to the social media accounts of the artist
  *
  */
-data class Artist(val name:String, val profileImg:Bitmap, val spotifyLink:String,val socialMediaLinks:EnumMap<SocialMediaPlatform,String>)
+data class Artist(val name:String, val genres : List<String>, val profileImg:Bitmap?, val soundcloudPreviewLink:String?, val socialMediaLinks:EnumMap<SocialMediaPlatform,String>)

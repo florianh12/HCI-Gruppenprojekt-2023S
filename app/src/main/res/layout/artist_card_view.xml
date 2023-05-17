@@ -13,7 +13,7 @@
         android:layout_height="match_parent">
 
         <ImageView
-            android:id="@+id/ProfilePictureView"
+            android:id="@+id/profilePictureView"
             android:layout_width="300dp"
             android:layout_height="300dp"
             android:layout_alignParentStart="true"
@@ -22,11 +22,33 @@
             android:scaleType="centerInside"
             app:srcCompat="@drawable/profile" />
 
+        <TextView
+            android:id="@+id/artistName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/profilePictureView"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentEnd="true"
+            android:text="ArtistName"
+            android:textAlignment="center"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/artistGenres"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/artistName"
+            android:layout_alignParentStart="true"
+            android:layout_alignParentEnd="true"
+            android:text="Genres"
+            android:textAlignment="center"
+            android:textSize="16sp" />
+
         <WebView
             android:id="@+id/soundcloudWebView"
             android:layout_width="360dp"
             android:layout_height="143dp"
-            android:layout_below="@+id/ProfilePictureView"
+            android:layout_below="@+id/artistGenres"
             android:layout_alignParentStart="true"
             android:layout_alignParentEnd="true">
 
