@@ -1,0 +1,97 @@
+package at.ac.univie.hci.ProjectM3.view.event.timeslots
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.RecyclerView
+import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.artist.Artist
+import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
+
+class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val myArtist: Artist) : RecyclerView.Adapter<TimeSlotAdapter.TimeSlotViewHolder>() {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TimeSlotAdapter.TimeSlotViewHolder {
+       return TimeSlotViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.event_images_viewpager_page,parent,false))
+    }
+
+    override fun onBindViewHolder(holder: TimeSlotAdapter.TimeSlotViewHolder, position: Int) {
+        holder.eventName.text = eventName
+
+        holder.date.text = timeSlots[position].begin.toLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
+            Locale.GERMANY))
+
+        var timeText = String()
+        timeText += timeSlots[position].begin.hour
+        timeText += ":" + timeSlots[position].begin.minute
+        holder.beginTime.text = timeText
+
+        timeText = String()
+        timeText += timeSlots[position].end.hour
+        timeText += ":" + timeSlots[position].end.minute
+        holder.endTime.text = timeText
+
+        var salaryText = String()
+        salaryText += timeSlots[position].salary
+        salaryText += "€"
+        holder.salary.text = salaryText
+
+
+        if(timeSlots[position].applicants.contains(myArtist)) {
+            holder.applyCancelButton.text = "Cancel"
+            holder.applyCancelButton.setBackgroundResource(R.color.red)
+        }
+
+        updateTimeslot(holder,position)
+
+        holder.applyCancelButton.setOnClickListener {
+            if(timeSlots[position].applicants.contains(myArtist)) {
+                timeSlots[position].applicants.remove(myArtist)
+                holder.applyCancelButton.text = "Apply"
+                holder.applyCancelButton.setBackgroundResource(R.color.green)
+                updateTimeslot(holder, position)
+            } else {
+                timeSlots[position].applicants.add(myArtist)
+                holder.applyCancelButton.text = "Cancel"
+                holder.applyCancelButton.setBackgroundResource(R.color.red)
+                updateTimeslot(holder,position)
+            }
+        }
+    }
+
+    private fun updateTimeslot(holder : TimeSlotAdapter.TimeSlotViewHolder, position: Int) {
+        if(timeSlots[position].takenBy == null)
+            if(timeSlots[position].applicants.isEmpty()) {
+                holder.status.text = "Vacant"
+                holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context,R.color.bright_green))
+            } else {
+                holder.status.text = ((timeSlots[position].applicants.size) as String) + " Applicants"
+                holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context,R.color.orange))
+            }
+        else {
+            holder.status.text = "Taken"
+            holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context,R.color.red))
+        }
+    }
+
+    override fun getItemCount(): Int {
+        return timeSlots.size
+    }
+
+
+    inner class TimeSlotViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val eventName = view.findViewById<TextView>(R.id.EventName)
+        val date = view.findViewById<TextView>(R.id.Date)
+        val beginTime = view.findViewById<TextView>(R.id.BeginTime)
+        val endTime = view.findViewById<TextView>(R.id.EndTime)
+        val salary = view.findViewById<TextView>(R.id.Salary)
+        val status = view.findViewById<TextView>(R.id.SlotStatus)
+        val applyCancelButton = view.findViewById<Button>(R.id.ApplyCancelButton)
+    }
+
+}

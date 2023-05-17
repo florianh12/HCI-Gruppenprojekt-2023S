@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">M3_HCI_Project</string>
+    <string name="description_header">Description</string>
+    <string name="time_seperator">-</string>
 </resources>
