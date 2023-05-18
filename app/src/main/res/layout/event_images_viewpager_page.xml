@@ -14,6 +14,6 @@
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:scaleType="centerInside"
-        app:srcCompat="@drawable/eventPicturePlaceholder" />
+        app:srcCompat="@drawable/eventpictureplaceholder" />
 
 </androidx.cardview.widget.CardView>
