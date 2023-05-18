@@ -1,0 +1,39 @@
+package at.ac.univie.hci.ProjectM3.view.chat
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.chat.Chat
+import at.ac.univie.hci.ProjectM3.model.user.UserData
+
+class ChatAdapter(private val myChats: MutableList<Chat>): RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatAdapter.ChatViewHolder {
+        return ChatViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.chat_card_view,parent,false))
+
+    }
+
+    override fun onBindViewHolder(holder: ChatAdapter.ChatViewHolder, position: Int) {
+        holder.eventProfilePicture.setImageBitmap(myChats[position].event.images[0])
+        holder.eventName.text = myChats[position].event.name
+        val unread = myChats[position].participants.find { paricipant -> paricipant.user.username.equals(UserData.user.username) }?.unreadMessages
+        if(unread!! > 0)
+            holder.unreadMessages.text =  (unread as? String)
+        else {
+            holder.unreadMessages.visibility = View.INVISIBLE
+        }
+    }
+
+    override fun getItemCount(): Int {
+       return myChats.size
+    }
+
+    inner class ChatViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+        val eventProfilePicture = view.findViewById<ImageView>(R.id.EventProfilePicture)
+        val eventName = view.findViewById<TextView>(R.id.EventName)
+        val unreadMessages = view.findViewById<TextView>(R.id.UnreadMessages)
+    }
+}

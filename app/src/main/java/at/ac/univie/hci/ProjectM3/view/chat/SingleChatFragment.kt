@@ -21,6 +21,7 @@ import java.time.LocalDateTime
 class SingleChatFragment(val chat: Chat) : Fragment() {
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) : View? {
         super.onCreate(savedInstanceState)
+        chat.participants.find { chatter -> chatter.user.equals(UserData.user) }?.unreadMessages = 0
         val view = inflater.inflate(R.layout.single_chat_activity, container, false)
         val backButton = view.findViewById<ImageButton>(R.id.BackButton)
         val eventProfilePicture = view.findViewById<ImageView>(R.id.EventProfilePicture)
@@ -46,6 +47,9 @@ class SingleChatFragment(val chat: Chat) : Fragment() {
             chat.chatlog.add(message)
             messageEntryField.text.clear()
             messageEntryField.clearFocus()
+            for(participant in chat.participants.filter { chatter -> !chatter.user.equals(UserData.user) }) {
+                participant.unreadMessages += 1
+            }
         }
 
         return view
