@@ -33,8 +33,6 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
                 uNameView.text.toString(),
                 passView.text.toString().trim()
             )
-            val intent = Intent(this, OrganizerEventView::class.java)
-            startActivity(intent)
         }
         registerButton.setOnClickListener {
             val intent = Intent(this, RegisterActivity::class.java)
@@ -56,6 +54,8 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         val uNameView = findViewById<EditText>(R.id.editTextUsername)
         UserData.username = uNameView.text.toString()
         //Todo open next activity
+        val intent = Intent(this, OrganizerEventView::class.java)
+        startActivity(intent)
     }
 
     override fun loginFailure() {
