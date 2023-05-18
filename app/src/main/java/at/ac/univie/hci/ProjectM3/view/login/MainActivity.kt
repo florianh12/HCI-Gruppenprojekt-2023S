@@ -1,5 +1,6 @@
 package at.ac.univie.hci.ProjectM3.view.login
 
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
@@ -8,6 +9,7 @@ import android.widget.EditText
 import android.widget.TextView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.LoginController
+import at.ac.univie.hci.ProjectM3.model.user.UserData
 
 class MainActivity : AppCompatActivity(), LoginViewInterface {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,6 +19,7 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         val passView = findViewById<EditText>(R.id.editTextTextPassword)
         val artistButton = findViewById<Button>(R.id.ArtistLoginButton)
         val organiserButton = findViewById<Button>(R.id.OrganiserLoginButton)
+        val registerButton = findViewById<Button>(R.id.RegisterButton)
         val contr = LoginController(this)
         artistButton.setOnClickListener {
             (contr).onArtistLogin(
@@ -25,21 +28,31 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
             )
         }
         organiserButton.setOnClickListener {
-            (contr).onArtistLogin(
+            (contr).onOrganiserLogin(
                 uNameView.text.toString(),
                 passView.text.toString().trim()
             )
+        }
+        registerButton.setOnClickListener {
+            val intent = Intent(this, RegisterActivity::class.java)
+            startActivity(intent)
         }
     }
 
     override fun artistLoginSuccess() {
         val loginSucc = findViewById<TextView>(R.id.textViewLoginSuccess)
         loginSucc.visibility = View.VISIBLE
+        val uNameView = findViewById<EditText>(R.id.editTextUsername)
+        UserData.username = uNameView.text.toString()
+        //Todo open next activity
     }
 
     override fun organiserLoginSuccess() {
         val loginSucc = findViewById<TextView>(R.id.textViewLoginSuccess)
         loginSucc.visibility = View.VISIBLE
+        val uNameView = findViewById<EditText>(R.id.editTextUsername)
+        UserData.username = uNameView.text.toString()
+        //Todo open next activity
     }
 
     override fun loginFailure() {
