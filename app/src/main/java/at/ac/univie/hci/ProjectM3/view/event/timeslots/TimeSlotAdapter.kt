@@ -70,7 +70,10 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
                 holder.status.text = "Vacant"
                 holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context,R.color.bright_green))
             } else {
-                holder.status.text = ((timeSlots[position].applicants.size) as String) + " Applicants"
+                var statusText = String()
+                statusText += timeSlots[position].applicants.size
+                statusText +=" Applicants"
+                holder.status.text = statusText
                 holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context,R.color.orange))
             }
         else {
