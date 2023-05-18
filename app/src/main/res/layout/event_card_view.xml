@@ -5,126 +5,126 @@
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     android:layout_marginTop="10dp"
-    android:background="@color/white"
-    app:cardCornerRadius="8dp">
+    app:cardCornerRadius="10dp"
+    android:backgroundTint="@color/gray_600">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="wrap_content">
 
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/ImageViewPager"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentEnd="true"
-            android:scaleType="centerInside"/>
-
-        <me.relex.circleindicator.CircleIndicator3
-            android:id="@+id/ImageCircleIndicator"
-            android:layout_below="@id/ImageViewPager"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/EventNameAndTags"
-            android:layout_width="360dp"
-            android:layout_height="120dp"
-            android:layout_below="@+id/ImageCircleIndicator"
-            app:cardCornerRadius="10dp"
-            android:backgroundTint="@color/gray_400"
-
-            android:layout_alignParentStart="true"
-            android:layout_alignParentEnd="true">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-                <TextView
-                    android:id="@+id/EventName"
-                    android:layout_width="330dp"
-                    android:layout_height="50dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_marginBottom="8dp"
-                    android:gravity="center"
-                    android:text="Event Name"
-                    android:textColor="@color/black"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
-
-                <ImageButton
-                    android:id="@+id/GpsLocation"
-                    android:layout_width="58dp"
-                    android:layout_height="58dp"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_marginBottom="4dp"
-                    android:layout_toRightOf="@id/EventName"
-                    android:background="@drawable/transparent"
-                    app:srcCompat="@drawable/gps_marker_blue" />
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/GenreTagsRecycler"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_below="@id/EventName"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_marginBottom="4dp"
-                    android:gravity="center"
-                    android:orientation="horizontal" />
-
-            </RelativeLayout>
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/DescriptionCardView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/EventNameAndTags"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="10dp"
-            android:backgroundTint="@color/gray_400">
         <RelativeLayout
-            android:layout_width="match_parent"
+            android:id="@+id/EventInfo"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content">
+
             <TextView
-                android:id="@+id/DescriptionHeader"
+                android:id="@+id/EventName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="15dp"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="10dp"
-                android:text="@string/description_header"
-                android:textColor="@color/gray_800"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/EventDescription"
-                android:layout_width="match_parent"
+                android:layout_marginLeft="30dp"
+                android:layout_marginTop="10dp"
+                android:text="Event Name"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/black"/>
+
+
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/Time"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/DescriptionHeader"
-                android:layout_marginLeft="7dp"
-                android:layout_marginBottom="5dp"
-                android:text="My very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description." />
+                android:layout_below="@id/EventName"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="50dp"
+                android:backgroundTint="#00FFFFFF">
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/Date"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="12.10.2023"
+                        android:textSize="14sp"
+                        android:textColor="@color/white"/>
+
+                    <TextView
+                        android:id="@+id/BeginTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_toRightOf="@id/Date"
+                        android:layout_marginLeft="5dp"
+                        android:text="15:00"
+                        android:textSize="14sp"
+                        android:textColor="@color/white"/>
+
+                    <TextView
+                        android:id="@+id/TimeSeperator"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_toRightOf="@id/BeginTime"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginRight="5dp"
+                        android:text="@string/time_seperator"
+                        android:textSize="14sp"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:id="@+id/EndTime"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_toRightOf="@id/TimeSeperator"
+                        android:text="20:00"
+                        android:textSize="14sp"
+                        android:textColor="@color/white"/>
+
+                </RelativeLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <TextView
+                android:id="@+id/Address"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/Time"
+                android:layout_marginLeft="60dp"
+                android:text="My cool Address 1/1/1"
+                android:textSize="18sp"
+                android:textColor="@color/white"/>
+
+            <TextView
+                android:layout_below="@id/Address"
+                android:layout_alignLeft="@id/Address"
+                android:layout_marginTop="5dp"
+                android:layout_marginLeft="15dp"
+                android:layout_marginBottom="10dp"
+                android:id="@+id/Salary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="100.00 €"
+                android:textColor="@color/bright_green"
+                android:textSize="20sp"/>
+
         </RelativeLayout>
-        </androidx.cardview.widget.CardView>
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
+
+        <TextView
+            android:id="@+id/Tags"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/DescriptionCardView">
+            android:layout_alignParentRight="true"
+            android:paddingVertical="5dp"
+            android:paddingHorizontal="10dp"
+            android:layout_toRightOf="@id/EventInfo"
+            android:gravity="right"
+            android:text="Tag1\nTag2\nTag3\n"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/TimeSlotRecycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
-
-        </androidx.cardview.widget.CardView>
     </RelativeLayout>
+
 </androidx.cardview.widget.CardView>

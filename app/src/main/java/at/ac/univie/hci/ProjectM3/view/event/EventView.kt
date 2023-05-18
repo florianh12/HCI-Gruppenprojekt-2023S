@@ -19,56 +19,74 @@ import at.ac.univie.hci.ProjectM3.view.event.genretags.GenreTagAdapter
 import at.ac.univie.hci.ProjectM3.view.event.images.EventImagePageAdapter
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotAdapter
 import me.relex.circleindicator.CircleIndicator3
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
 
-class EventView(context: Context, attrs: AttributeSet, event:  Event, private val myArtist: Artist) : CardView(context, attrs) {
-    var imageViewPager : ViewPager2
-    var imageCircleIndicator : CircleIndicator3
+class EventView(context: Context, attrs: AttributeSet, event:  Event) : CardView(context, attrs) {
+
     var eventName : TextView
-    var gpsLocation : ImageButton
-    var genreTagsRecycler : RecyclerView
-    var eventDescription : TextView
-    var timeSlotRecycler : RecyclerView
+    var date : TextView
+    var begin : TextView
+    var end : TextView
+    var addr : TextView
+    var averageSalary : TextView
+    var genreTags : TextView
 
     init {
         LayoutInflater.from(context).inflate(R.layout.event_card_view, this, true)
-        imageViewPager = findViewById(R.id.ImageViewPager)
-        imageCircleIndicator = findViewById(R.id.ImageCircleIndicator)
         eventName = findViewById(R.id.EventName)
-        gpsLocation = findViewById(R.id.GpsLocation)
-        genreTagsRecycler = findViewById(R.id.GenreTagsRecycler)
-        eventDescription = findViewById(R.id.EventDescription)
-        timeSlotRecycler = findViewById(R.id.TimeSlotRecycler)
+        date = findViewById(R.id.Date)
+        begin = findViewById(R.id.BeginTime)
+        end = findViewById(R.id.EndTime)
+        addr = findViewById(R.id.Address)
+        averageSalary = findViewById(R.id.Salary)
+        genreTags = findViewById(R.id.Tags)
 
         setEvent(event)
     }
 
     private fun setEvent(event: Event) {
 
-        imageViewPager.adapter = EventImagePageAdapter(event.images)
-        imageCircleIndicator.setViewPager(imageViewPager)
-
         eventName.text = event.name
 
-        if(event.location.latitude != null && event.location.longitude != null) {
-            gpsLocation.setOnClickListener {
-                val uri =
-                    Uri.parse("geo:" + event.location.latitude + "," + event.location.longitude + "?z=15")
-                val intent = Intent(Intent.ACTION_VIEW, uri)
-                intent.setPackage("com.google.android.apps.maps")
-                context.startActivity(intent)
-            }
-        } else {
-            gpsLocation.setImageDrawable(ContextCompat.getDrawable(context, R.drawable.location_not_found))
-        }
+        date.text = event.begin.toLocalDate().format(
+            DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
+            Locale.GERMANY))
 
-        genreTagsRecycler.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL,false)
-        genreTagsRecycler.adapter = GenreTagAdapter(event.genreTags)
+        var timeText = String()
+        timeText += event.begin.hour
+        timeText += ":" + event.begin.minute
+        begin.text = timeText
 
-        eventDescription.text = event.description
+        timeText = String()
+        timeText += event.end.hour
+        timeText += ":" + event.end.minute
+        end.text = timeText
 
-        timeSlotRecycler.layoutManager = LinearLayoutManager(context)
-        timeSlotRecycler.adapter = TimeSlotAdapter(event.timeSlots, event.name, myArtist)
+        addr.text = event.address
 
+        var average = 0 as Double
+        for(slot in event.timeSlots)
+            average += slot.salary
+        if(!event.timeSlots.isNullOrEmpty())
+            average /= event.timeSlots.size
+
+        var salaryText = String()
+        salaryText += average
+        salaryText += "€"
+        averageSalary.text = salaryText
+
+        var tagText = String()
+        var first = true
+        for (tag in event.genreTags)
+            if(first) {
+                tagText += tag
+                first = false
+            } else
+                tagText += ", " + tag
+
+        genreTags.text = tagText
     }
 
 }
