@@ -43,12 +43,12 @@ class OrganizerEventView : AppCompatActivity() {
         val daysInMonth = yearMonth.lengthOfMonth()
         val firstOfMonth = date.withDayOfMonth(1)
         val dayOfWeek: Int = firstOfMonth.dayOfWeek.value
-        for (i in 1..42) {
-            if (i < dayOfWeek || i >= daysInMonth + dayOfWeek) {
-                daysInMonthList.add("")
-            } else {
-                daysInMonthList.add((i - dayOfWeek + 1).toString())
-            }
+        //Add empty days to fill starting week
+        for (i in 1 until dayOfWeek) {
+            daysInMonthList.add("")
+        }
+        for (i in 1..daysInMonth) {
+            daysInMonthList.add(i.toString())
         }
         return daysInMonthList
     }
