@@ -1,24 +1,13 @@
 package at.ac.univie.hci.ProjectM3.view.event
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
+
 import android.util.AttributeSet
 import android.view.LayoutInflater
-import android.widget.ImageButton
 import android.widget.TextView
 import androidx.cardview.widget.CardView
-import androidx.core.content.ContextCompat
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
-import androidx.viewpager2.widget.ViewPager2
 import at.ac.univie.hci.ProjectM3.R
-import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.event.Event
-import at.ac.univie.hci.ProjectM3.view.event.genretags.GenreTagAdapter
-import at.ac.univie.hci.ProjectM3.view.event.images.EventImagePageAdapter
-import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotAdapter
-import me.relex.circleindicator.CircleIndicator3
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
@@ -54,19 +43,13 @@ class EventView(context: Context, attrs: AttributeSet, event:  Event) : CardView
             DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
             Locale.GERMANY))
 
-        var timeText = String()
-        timeText += event.begin.hour
-        timeText += ":" + event.begin.minute
-        begin.text = timeText
+        begin.text = event.begin.format(DateTimeFormatter.ofPattern("HH:mm"))
 
-        timeText = String()
-        timeText += event.end.hour
-        timeText += ":" + event.end.minute
-        end.text = timeText
+        end.text = event.end.format(DateTimeFormatter.ofPattern("HH:mm"))
 
         addr.text = event.address
 
-        var average = 0 as Double
+        var average = 0.0
         for(slot in event.timeSlots)
             average += slot.salary
         if(!event.timeSlots.isNullOrEmpty())

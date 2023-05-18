@@ -26,15 +26,9 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
         holder.date.text = timeSlots[position].begin.toLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
             Locale.GERMANY))
 
-        var timeText = String()
-        timeText += timeSlots[position].begin.hour
-        timeText += ":" + timeSlots[position].begin.minute
-        holder.beginTime.text = timeText
+        holder.beginTime.text = timeSlots[position].begin.format(DateTimeFormatter.ofPattern("HH:mm"))
 
-        timeText = String()
-        timeText += timeSlots[position].end.hour
-        timeText += ":" + timeSlots[position].end.minute
-        holder.endTime.text = timeText
+        holder.endTime.text = timeSlots[position].end.format(DateTimeFormatter.ofPattern("HH:mm"))
 
         var salaryText = String()
         salaryText += timeSlots[position].salary

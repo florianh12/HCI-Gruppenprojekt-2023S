@@ -1,0 +1,53 @@
+package at.ac.univie.hci.ProjectM3.view.chat
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.MultiAutoCompleteTextView
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.chat.Chat
+import at.ac.univie.hci.ProjectM3.model.chat.messages.Message
+import at.ac.univie.hci.ProjectM3.model.user.UserData
+import at.ac.univie.hci.ProjectM3.view.chat.messages.MessagesAdapter
+import java.time.LocalDateTime
+
+class SingleChatFragment(val chat: Chat) : Fragment() {
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) : View? {
+        super.onCreate(savedInstanceState)
+        val view = inflater.inflate(R.layout.single_chat_activity, container, false)
+        val backButton = view.findViewById<ImageButton>(R.id.BackButton)
+        val eventProfilePicture = view.findViewById<ImageView>(R.id.EventProfilePicture)
+        val eventName = view.findViewById<TextView>(R.id.ChatEventName)
+        val messagesRecycler = view.findViewById<RecyclerView>(R.id.MessagesRecycler)
+        val messageEntryField = view.findViewById<MultiAutoCompleteTextView>(R.id.MessageEntryField)
+        val sendButton = view.findViewById<ImageButton>(R.id.SendButton)
+
+        if(!chat.event.images.isNullOrEmpty())
+            eventProfilePicture.setImageBitmap(chat.event.images[0])
+
+        eventName.text = chat.event.name
+
+        messagesRecycler.layoutManager = LinearLayoutManager(view.context)
+        messagesRecycler.adapter = MessagesAdapter(chat.chatlog)
+
+        backButton.setOnClickListener {
+            requireActivity().supportFragmentManager.popBackStack()
+        }
+        sendButton.setOnClickListener {
+
+            val message = Message(LocalDateTime.now(),messageEntryField.text.toString(), UserData.user)
+            chat.chatlog.add(message)
+            messageEntryField.text.clear()
+            messageEntryField.clearFocus()
+        }
+
+        return view
+    }
+}

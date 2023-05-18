@@ -6,7 +6,7 @@ import androidx.fragment.app.Fragment
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.view.calendar.CalendarView
 import at.ac.univie.hci.ProjectM3.view.map.MapView
-import at.ac.univie.hci.ProjectM3.view.messages.MessagesView
+import at.ac.univie.hci.ProjectM3.view.chat.ChatView
 import at.ac.univie.hci.ProjectM3.view.search.SearchView
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -18,7 +18,7 @@ class NavigationContainer : AppCompatActivity() {
         val searchView = SearchView()
         val mapView = MapView()
         val calendarView = CalendarView()
-        val messagesView = MessagesView()
+        val chatView = ChatView()
 
         setCurrentFragment(searchView)
 
@@ -28,7 +28,7 @@ class NavigationContainer : AppCompatActivity() {
                 R.id.search_nav_menu_item -> setCurrentFragment(searchView)
                 R.id.map_nav_menu_item -> setCurrentFragment(mapView)
                 R.id.calendar_nav_menu_item -> setCurrentFragment(calendarView)
-                R.id.messages_nav_menu_item -> setCurrentFragment(messagesView)
+                R.id.messages_nav_menu_item -> setCurrentFragment(chatView)
             }
             true
         }
