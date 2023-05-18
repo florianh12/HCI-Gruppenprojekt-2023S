@@ -15,7 +15,7 @@
         android:icon="@drawable/calendar"
         android:title="Calendar" />
     <item
-        android:id="@+id/profile_nav_menu_item"
-        android:icon="@drawable/profile"
-        android:title="Profile" />
+        android:id="@+id/messages_nav_menu_item"
+        android:icon="@drawable/papierflieger"
+        android:title="Messages" />
 </menu>
