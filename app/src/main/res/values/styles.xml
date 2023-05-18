@@ -1,6 +1,6 @@
 <resources>
 
-    <style name="Widget.Theme.M3_HCI_Project.MyView" parent="">
+    <style name="Widget.Theme.M3_HCI_Project.MyView" parent="Theme.MaterialComponents.Light.DarkActionBar">
         <item name="android:background">@color/gray_400</item>
     </style>
 </resources>
