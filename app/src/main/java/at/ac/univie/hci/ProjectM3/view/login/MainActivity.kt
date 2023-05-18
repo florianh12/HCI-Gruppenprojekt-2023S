@@ -1,15 +1,16 @@
 package at.ac.univie.hci.ProjectM3.view.login
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.LoginController
 import at.ac.univie.hci.ProjectM3.model.user.UserData
+import at.ac.univie.hci.ProjectM3.view.organizer.calendar.OrganizerEventView
 
 class MainActivity : AppCompatActivity(), LoginViewInterface {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,6 +33,8 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
                 uNameView.text.toString(),
                 passView.text.toString().trim()
             )
+            val intent = Intent(this, OrganizerEventView::class.java)
+            startActivity(intent)
         }
         registerButton.setOnClickListener {
             val intent = Intent(this, RegisterActivity::class.java)
