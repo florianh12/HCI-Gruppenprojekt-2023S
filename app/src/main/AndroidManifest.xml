@@ -12,7 +12,7 @@
         android:theme="@style/Theme.M3_HCI_Project"
         tools:targetApi="30">
         <activity
-            android:name=".view.organizer.calendar.OrganizerEventView"
+            android:name=".view.login.RegisterActivity"
             android:exported="false" />
         <activity
             android:name=".view.login.MainActivity"
