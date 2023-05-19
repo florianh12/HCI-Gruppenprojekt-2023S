@@ -1,0 +1,49 @@
+package at.ac.univie.hci.ProjectM3.view.organizer.calendar.event
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.event.Event
+
+/**
+ * Adapter for the events on a given day in the calendar
+ * @param eventsOnDay List of all events, which the are relevant to the user on the given day
+ */
+class EventCalenderDayAdapter(private val eventsOnDay: List<Event>) :
+    RecyclerView.Adapter<EventCalenderDayViewHolder>() {
+
+    /**
+     * Create the view holder with the layout
+     * @param parent Parent view
+     * @return The view holder
+     */
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EventCalenderDayViewHolder {
+        return EventCalenderDayViewHolder(
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.calender_event_view, parent, false)
+        )
+    }
+
+    /**
+     * Get the number of events in the adapter
+     * @return Item count
+     */
+    override fun getItemCount(): Int {
+        return eventsOnDay.size
+    }
+
+    /**
+     * Bind the view holder on the element on the given position
+     * @param holder View holder
+     * @param position Position in the list
+     */
+    override fun onBindViewHolder(holder: EventCalenderDayViewHolder, position: Int) {
+        holder.event.text = eventsOnDay[position].name
+        // Set the on click listener to show the detail view of the event
+        holder.view.setOnClickListener {
+            val event = eventsOnDay[position]
+            //TODO: Start Activity
+        }
+    }
+}
