@@ -9,6 +9,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.LoginController
+import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.organizer.calendar.OrganizerEventView
 
@@ -44,7 +45,9 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         val loginSucc = findViewById<TextView>(R.id.textViewLoginSuccess)
         loginSucc.visibility = View.VISIBLE
         val uNameView = findViewById<EditText>(R.id.editTextUsername)
-        UserData.username = uNameView.text.toString()
+        val uName = uNameView.text.toString()
+        UserData.username = uName
+        UserData.user = AllSavedUsers.users[uName]!!
         //Todo open next activity
     }
 
@@ -52,7 +55,9 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         val loginSucc = findViewById<TextView>(R.id.textViewLoginSuccess)
         loginSucc.visibility = View.VISIBLE
         val uNameView = findViewById<EditText>(R.id.editTextUsername)
-        UserData.username = uNameView.text.toString()
+        val uName = uNameView.text.toString()
+        UserData.username = uName
+        UserData.user = AllSavedUsers.users[uName]!!
         //Todo open next activity
         val intent = Intent(this, OrganizerEventView::class.java)
         startActivity(intent)

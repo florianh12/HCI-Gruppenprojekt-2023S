@@ -5,10 +5,12 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.RegistrationController
+import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import java.util.LinkedList
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 
@@ -21,6 +23,7 @@ class RegisterActivity : AppCompatActivity(), RegistrationViewInterface {
         val regButton = findViewById<Button>(R.id.RegButtonReg)
         val artistLoginButton = findViewById<Button>(R.id.buttonArtistLoginReg)
         val organiserLoginButton = findViewById<Button>(R.id.buttonOrganiserLoginReg)
+        val backButton = findViewById<ImageButton>(R.id.backButtonRegister)
         val contr = RegistrationController(this)
         regButton.setOnClickListener{
             (contr).onRegistration(
@@ -29,12 +32,19 @@ class RegisterActivity : AppCompatActivity(), RegistrationViewInterface {
             )
         }
         artistLoginButton.setOnClickListener{
-            UserData.username = uNameView.text.toString()
+            val uName = uNameView.text.toString()
+            UserData.username = uName
+            UserData.user = AllSavedUsers.users[uName]!!
             //Todo open next activity
         }
         organiserLoginButton.setOnClickListener{
-            UserData.username = uNameView.text.toString()
+            val uName = uNameView.text.toString()
+            UserData.username = uName
+            UserData.user = AllSavedUsers.users[uName]!!
             //Todo open next activity
+        }
+        backButton.setOnClickListener{
+            finish()
         }
     }
 
