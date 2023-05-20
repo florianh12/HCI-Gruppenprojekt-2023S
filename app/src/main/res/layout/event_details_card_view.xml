@@ -12,26 +12,22 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/ImageViewPager"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+        <ImageView
+            android:id="@+id/EventImage"
+            android:layout_width="300dp"
+            android:layout_height="300dp"
             android:layout_alignParentStart="true"
             android:layout_alignParentTop="true"
             android:layout_alignParentEnd="true"
-            android:scaleType="centerInside"/>
+            android:scaleType="centerInside"
+            app:srcCompat="@drawable/eventpictureplaceholder" />
 
-        <me.relex.circleindicator.CircleIndicator3
-            android:id="@+id/ImageCircleIndicator"
-            android:layout_below="@id/ImageViewPager"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
 
         <androidx.cardview.widget.CardView
             android:id="@+id/EventNameAndTags"
             android:layout_width="360dp"
             android:layout_height="120dp"
-            android:layout_below="@+id/ImageCircleIndicator"
+            android:layout_below="@+id/EventImage"
             app:cardCornerRadius="10dp"
             android:backgroundTint="@color/gray_400"
 
@@ -68,8 +64,8 @@
                     android:background="@drawable/transparent"
                     app:srcCompat="@drawable/gps_marker_blue" />
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/GenreTagsRecycler"
+                <TextView
+                    android:id="@+id/GenreTags"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_below="@id/EventName"
@@ -78,7 +74,9 @@
                     android:layout_marginEnd="4dp"
                     android:layout_marginBottom="4dp"
                     android:gravity="center"
-                    android:orientation="horizontal" />
+                    android:text="Tag1, Tag2, Tag3"
+                    android:textColor="@color/white"
+                    android:textStyle="bold|italic" />
 
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
@@ -121,10 +119,10 @@
 
         </androidx.cardview.widget.CardView>
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/TimeSlotRecycler"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/DescriptionCardView"/>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/TimeSlotRecycler"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/DescriptionCardView" />
     </RelativeLayout>
 </androidx.cardview.widget.CardView>
