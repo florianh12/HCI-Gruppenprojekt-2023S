@@ -8,6 +8,7 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.fragments.SideBarNavigationDrawer
 import at.ac.univie.hci.ProjectM3.controller.login.LoginController
 import at.ac.univie.hci.ProjectM3.model.artist.AllArtists
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
@@ -41,6 +42,10 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
             val intent = Intent(this, RegisterActivity::class.java)
             startActivity(intent)
         }
+
+        // Test Navigation
+        val intent = Intent(this, SideBarNavigationDrawer::class.java)
+        startActivity(intent)
     }
 
     override fun artistLoginSuccess() {
