@@ -10,25 +10,30 @@ import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.chat.Chat
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 
-class ChatAdapter(private val myChats: MutableList<Chat>): RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
+class ChatAdapter(private val myChats: MutableList<Chat>) :
+    RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatAdapter.ChatViewHolder {
-        return ChatViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.chat_card_view,parent,false))
+        return ChatViewHolder(
+            LayoutInflater.from(parent.context).inflate(R.layout.chat_card_view, parent, false)
+        )
 
     }
 
     override fun onBindViewHolder(holder: ChatAdapter.ChatViewHolder, position: Int) {
-        holder.eventProfilePicture.setImageBitmap(myChats[position].event.images[0])
+        holder.eventProfilePicture.setImageBitmap(myChats[position].event.image)
         holder.eventName.text = myChats[position].event.name
-        val unread = myChats[position].participants.find { paricipant -> paricipant.user.username.equals(UserData.user.username) }?.unreadMessages
-        if(unread!! > 0)
-            holder.unreadMessages.text =  (unread as? String)
+        val unread = myChats[position].participants.find { paricipant ->
+            paricipant.user.username.equals(UserData.user.username)
+        }?.unreadMessages
+        if (unread!! > 0)
+            holder.unreadMessages.text = (unread as? String)
         else {
             holder.unreadMessages.visibility = View.INVISIBLE
         }
     }
 
     override fun getItemCount(): Int {
-       return myChats.size
+        return myChats.size
     }
 
     inner class ChatViewHolder(view: View) : RecyclerView.ViewHolder(view) {
