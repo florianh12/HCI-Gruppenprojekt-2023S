@@ -1,7 +1,6 @@
 package at.ac.univie.hci.ProjectM3.model.artist
 
 import android.graphics.Bitmap
-import at.ac.univie.hci.ProjectM3.model.user.User
 import java.util.EnumMap
 
 /**
@@ -13,4 +12,12 @@ import java.util.EnumMap
  * @param socialMediaLinks Link to the social media accounts of the artist
  *
  */
-data class Artist(var name:String, val genres : MutableList<String>, var profileImg:Bitmap?, val soundcloudPreviewLink:String?, val socialMediaLinks:EnumMap<SocialMediaPlatform,String>)
+data class Artist(
+    var name: String = "Name",
+    val genres: MutableList<String> = mutableListOf(),
+    var profileImg: Bitmap? = null,
+    val soundcloudPreviewLink: String? = null,
+    val socialMediaLinks: EnumMap<SocialMediaPlatform, String> = EnumMap<SocialMediaPlatform, String>(
+        SocialMediaPlatform::class.java
+    )
+)
