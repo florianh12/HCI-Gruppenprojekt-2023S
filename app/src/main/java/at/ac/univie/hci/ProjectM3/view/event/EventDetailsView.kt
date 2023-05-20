@@ -14,13 +14,15 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.artist.Artist
+import at.ac.univie.hci.ProjectM3.model.artist.SocialMediaPlatform
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.view.event.genretags.GenreTagAdapter
 import at.ac.univie.hci.ProjectM3.view.event.images.EventImagePageAdapter
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotAdapter
 import me.relex.circleindicator.CircleIndicator3
+import java.util.EnumMap
 
-class EventDetailsView(context: Context, attrs: AttributeSet, event:  Event, private val myArtist: Artist) : CardView(context, attrs) {
+class EventDetailsView(context: Context, attrs: AttributeSet) : CardView(context, attrs) {
     var imageViewPager : ViewPager2
     var imageCircleIndicator : CircleIndicator3
     var eventName : TextView
@@ -28,6 +30,7 @@ class EventDetailsView(context: Context, attrs: AttributeSet, event:  Event, pri
     var genreTagsRecycler : RecyclerView
     var eventDescription : TextView
     var timeSlotRecycler : RecyclerView
+
 
     init {
         LayoutInflater.from(context).inflate(R.layout.event_details_card_view, this, true)
@@ -39,10 +42,9 @@ class EventDetailsView(context: Context, attrs: AttributeSet, event:  Event, pri
         eventDescription = findViewById(R.id.EventDescription)
         timeSlotRecycler = findViewById(R.id.TimeSlotRecycler)
 
-        setEvent(event)
     }
 
-    private fun setEvent(event: Event) {
+    fun setEvent(event: Event) {
 
         imageViewPager.adapter = EventImagePageAdapter(event.images)
         imageCircleIndicator.setViewPager(imageViewPager)
@@ -67,7 +69,7 @@ class EventDetailsView(context: Context, attrs: AttributeSet, event:  Event, pri
         eventDescription.text = event.description
 
         timeSlotRecycler.layoutManager = LinearLayoutManager(context)
-        timeSlotRecycler.adapter = TimeSlotAdapter(event.timeSlots, event.name, myArtist)
+        // timeSlotRecycler.adapter = TimeSlotAdapter(event.timeSlots, event.name, myArtist)
 
     }
 

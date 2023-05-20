@@ -23,24 +23,61 @@
         android:label="@string/menu_calendar"
         tools:layout="@layout/fragment_calendar" />
 
-    <fragment android:id="@+id/nav_event">
+    <fragment
+        android:id="@+id/nav_event"
+        android:name="at.ac.univie.hci.ProjectM3.fragments.EventFragment"
+        >
         <argument
             android:name="eventId"
             app:argType="integer"
-            android:defaultValue="null"/>
+            />
     </fragment>
 
-    <fragment android:id="@+id/nav_artist">
+    <action
+        android:id="@+id/action_event_fragment"
+        app:destination="@id/nav_event"
+        >
+        <argument
+            android:name="eventId"
+            app:argType="integer"
+            />
+    </action>
+
+    <fragment
+        android:id="@+id/nav_artist"
+        android:name="at.ac.univie.hci.ProjectM3.fragments.ArtistFragment"
+        >
+        <argument
+            android:name="artistId"
+            app:argType="integer"/>
+    </fragment>
+
+    <action
+        android:id="@+id/action_artist_fragment"
+        app:destination="@id/nav_artist"
+        >
         <argument
             android:name="artistId"
             app:argType="integer"
-            android:defaultValue="null"/>
+            />
+    </action>
+
+    <fragment
+        android:id="@+id/nav_organizer"
+        android:name="at.ac.univie.hci.ProjectM3.fragments.OrganizerFragment"
+        >
+        <argument
+            android:name="organizerId"
+            app:argType="integer"/>
     </fragment>
 
-    <fragment android:id="@+id/nav_organizer">
+    <action
+        android:id="@+id/action_organizer_fragment"
+        app:destination="@id/nav_organizer"
+        >
         <argument
             android:name="organizerId"
             app:argType="integer"
-            android:defaultValue="null"/>
-    </fragment>
+            />
+    </action>
 </navigation>
