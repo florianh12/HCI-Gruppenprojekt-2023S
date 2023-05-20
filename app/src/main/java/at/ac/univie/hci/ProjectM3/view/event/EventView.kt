@@ -4,8 +4,10 @@ import android.content.Context
 
 import android.util.AttributeSet
 import android.view.LayoutInflater
+import android.view.View
 import android.widget.TextView
 import androidx.cardview.widget.CardView
+import androidx.navigation.findNavController
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import java.time.format.DateTimeFormatter
@@ -71,5 +73,4 @@ class EventView(context: Context, attrs: AttributeSet, event:  Event) : CardView
 
         genreTags.text = tagText
     }
-
 }
