@@ -92,7 +92,7 @@ object AllEvents {
                     TimeSlot(
                         eventDuration[0].plusHours(offset - 1),
                         eventDuration[0].plusHours(offset),
-                        Random.nextInt(250),
+                        Random.nextDouble(250.0),
                         applicants,
                         null
                     )
