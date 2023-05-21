@@ -11,6 +11,7 @@ import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.LoginController
 import at.ac.univie.hci.ProjectM3.fragments.SideBarNavigationDrawer
 import at.ac.univie.hci.ProjectM3.model.initializer.DataInitializer
+import at.ac.univie.hci.ProjectM3.model.login.LoginData
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.organizer.calendar.OrganizerEventView
@@ -19,6 +20,10 @@ class LoginActivity : AppCompatActivity(), LoginViewInterface {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         DataInitializer.initializeData(this)
+        //prints all usernames into logcat for testing purposes
+        LoginData.loginTable.forEach { user ->
+            println("Usrname: " + user.key + " Password: " + user.value)
+        }
         Thread.sleep(2000)
         setContentView(R.layout.activity_login)
         val uNameView = findViewById<EditText>(R.id.editTextUsername)
