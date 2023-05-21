@@ -9,7 +9,6 @@ import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import com.github.javafaker.Faker
-import com.google.android.gms.maps.model.LatLng
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -24,7 +23,6 @@ object AllEvents {
     private val fakeGenerator = Faker()
     private val eventDuration = mutableListOf<LocalDateTime>()
     private val timeSlots = mutableListOf<TimeSlot>()
-    private val latLngs = mutableListOf<LatLng>()
 
     @Synchronized
     fun initialize(context: Context) {
@@ -33,18 +31,6 @@ object AllEvents {
         eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event2))
         eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event3))
         eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event4))
-        latLngs.add(LatLng(48.233231, 16.314243))
-        latLngs.add(LatLng(48.144545, 16.348588))
-        latLngs.add(LatLng(48.229880, 16.461026))
-        latLngs.add(LatLng(48.280186, 16.392292))
-        latLngs.add(LatLng(48.159391, 16.290931))
-        latLngs.add(LatLng(48.133502, 16.275744))
-        latLngs.add(LatLng(48.204660, 16.442337))
-        latLngs.add(LatLng(47.786159, 13.044200))
-        latLngs.add(LatLng(46.618701, 14.324830))
-        latLngs.add(LatLng(47.270106, 11.433319))
-        latLngs.add(LatLng(47.051167, 15.451524))
-        latLngs.add(LatLng(47.852799, 16.541344))
 
         for (organizer in AllSavedUsers.users.values) {
             val limit = Random.nextInt(5)
@@ -59,7 +45,6 @@ object AllEvents {
                     eventImages[Random.nextInt(eventImages.size)],
                     fakeGenerator.funnyName().name(),
                     genres,
-                    latLngs[Random.nextInt(latLngs.size)],
                     fakeGenerator.address().fullAddress(),
                     fakeGenerator.lorem().paragraph(Random.nextInt(5)),
                     eventDuration[0], eventDuration[1],

@@ -23,7 +23,6 @@ import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotCreateActivity
-import com.google.android.gms.maps.model.LatLng
 import java.time.LocalDateTime
 import java.util.Calendar
 import java.util.LinkedList
@@ -86,7 +85,6 @@ class EventCreationActivity : AppCompatActivity() {
                     image,
                     name,
                     tags,
-                    LatLng(.0, .0),
                     address,
                     descText,
                     beginTime,
