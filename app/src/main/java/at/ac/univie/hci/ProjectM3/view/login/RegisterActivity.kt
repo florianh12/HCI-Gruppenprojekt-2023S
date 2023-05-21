@@ -39,8 +39,7 @@ class RegisterActivity : AppCompatActivity(), RegistrationViewInterface {
         artistLoginButton.setOnClickListener {
             val uName = uNameView.text.toString()
             UserData.username = uName
-            UserData.user = User(username=uName)
-            AllSavedUsers.users[uName] = UserData.user
+            UserData.user = AllSavedUsers.users[uName]!!
             //Todo open next activity
             val intent = Intent(this, SideBarNavigationDrawer::class.java)
             startActivity(intent)
