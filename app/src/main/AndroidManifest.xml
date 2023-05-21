@@ -12,6 +12,9 @@
         android:theme="@style/Theme.M3_HCI_Project"
         tools:targetApi="30">
         <activity
+            android:name=".view.event.timeslots.TimeSlotCreateActivity"
+            android:exported="false" />
+        <activity
             android:name=".view.event.EventCreationActivity"
             android:exported="false" />
         <activity

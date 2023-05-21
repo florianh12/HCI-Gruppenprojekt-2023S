@@ -21,6 +21,7 @@ import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
+import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotCreateActivity
 import com.google.android.gms.maps.model.LatLng
 import java.lang.Exception
 import java.time.LocalDate
@@ -66,7 +67,14 @@ class EventCreationActivity : AppCompatActivity() {
             }
         }
         timeSlotButton.setOnClickListener{
-
+            val start = findViewById<EditText>(R.id.editTextDateCreate)
+            val begin = start.text.toString()
+            val beginTime = LocalDateTime.parse(begin)
+            if(beginTime != null){
+                val intent = Intent(this, TimeSlotCreateActivity::class.java)
+                intent.putExtra("StartTime", beginTime)
+                startActivity(intent)
+            }
         }
         tagButton.setOnClickListener{
             val text = findViewById<EditText>(R.id.tagEditText)
