@@ -23,9 +23,9 @@
         android:label="@string/menu_settings"
         tools:layout="@layout/fragment_settings" />
 
-    <fragment
-        android:id="@+id/nav_filters"
-        android:name="at.ac.univie.hci.ProjectM3.fragments.FiltersFragment"
-        android:label="@string/menu_filters"
-        tools:layout="@layout/fragment_filters" />
+    <activity
+        android:id="@+id/nav_logout"
+        android:name="at.ac.univie.hci.ProjectM3.view.login.LoginActivity"
+        android:label="@string/menu_logout"
+        app:action="android.intent.action.MAIN" />
 </navigation>

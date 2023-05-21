@@ -15,12 +15,12 @@ import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.organizer.calendar.OrganizerEventView
 
-class MainActivity : AppCompatActivity(), LoginViewInterface {
+class LoginActivity : AppCompatActivity(), LoginViewInterface {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         DataInitializer.initializeData(this)
         Thread.sleep(2000)
-        setContentView(R.layout.activity_main)
+        setContentView(R.layout.activity_login)
         val uNameView = findViewById<EditText>(R.id.editTextUsername)
         val passView = findViewById<EditText>(R.id.editTextTextPassword)
         val artistButton = findViewById<Button>(R.id.ArtistLoginButton)
@@ -48,10 +48,6 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
             val intent = Intent(this, RegisterActivity::class.java)
             startActivity(intent)
         }
-
-        // Test Navigation
-        val intent = Intent(this, SideBarNavigationDrawer::class.java)
-        startActivity(intent)
     }
 
     //Logging in as an artist worked, starts next activity
@@ -62,7 +58,9 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         val uName = uNameView.text.toString()
         UserData.username = uName
         UserData.user = AllSavedUsers.users[uName]!!
-        //Todo open next activity
+
+        val intent = Intent(this, SideBarNavigationDrawer::class.java)
+        startActivity(intent)
     }
 
     //Logging in as an organiser worked, starts next activity
@@ -83,6 +81,4 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         val loginFail = findViewById<TextView>(R.id.textViewLoginFail)
         loginFail.visibility = View.VISIBLE
     }
-
-
 }
