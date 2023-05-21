@@ -27,18 +27,23 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         val organiserButton = findViewById<Button>(R.id.OrganiserLoginButton)
         val registerButton = findViewById<Button>(R.id.RegisterButton)
         val contr = LoginController(this)
+        //logging in as an artist
         artistButton.setOnClickListener {
+            //controller will check if logindata is valid and take according measures
             (contr).onArtistLogin(
                 uNameView.text.toString(),
                 passView.text.toString().trim()
             )
         }
+        //logging in as an organiser
         organiserButton.setOnClickListener {
+            //controller will check if logindata is valid and take according measures
             (contr).onOrganiserLogin(
                 uNameView.text.toString(),
                 passView.text.toString().trim()
             )
         }
+        //User wants to register a new user, starts the register Activity
         registerButton.setOnClickListener {
             val intent = Intent(this, RegisterActivity::class.java)
             startActivity(intent)
@@ -49,6 +54,7 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         startActivity(intent)
     }
 
+    //Logging in as an artist worked, starts next activity
     override fun artistLoginSuccess() {
         val loginSucc = findViewById<TextView>(R.id.textViewLoginSuccess)
         loginSucc.visibility = View.VISIBLE
@@ -59,6 +65,7 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         //Todo open next activity
     }
 
+    //Logging in as an organiser worked, starts next activity
     override fun organiserLoginSuccess() {
         val loginSucc = findViewById<TextView>(R.id.textViewLoginSuccess)
         loginSucc.visibility = View.VISIBLE
@@ -71,6 +78,7 @@ class MainActivity : AppCompatActivity(), LoginViewInterface {
         startActivity(intent)
     }
 
+    //Logging in failed
     override fun loginFailure() {
         val loginFail = findViewById<TextView>(R.id.textViewLoginFail)
         loginFail.visibility = View.VISIBLE
