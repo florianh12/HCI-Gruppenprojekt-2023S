@@ -12,14 +12,14 @@ import at.ac.univie.hci.ProjectM3.model.user.UserData
 
 class ChatAdapter(private val myChats: MutableList<Chat>) :
     RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatAdapter.ChatViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
         return ChatViewHolder(
             LayoutInflater.from(parent.context).inflate(R.layout.chat_card_view, parent, false)
         )
 
     }
 
-    override fun onBindViewHolder(holder: ChatAdapter.ChatViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
         holder.eventProfilePicture.setImageBitmap(myChats[position].event.image)
         holder.eventName.text = myChats[position].event.name
         val unread = myChats[position].participants.find { paricipant ->

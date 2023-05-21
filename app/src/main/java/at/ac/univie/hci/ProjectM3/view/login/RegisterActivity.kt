@@ -1,5 +1,6 @@
 package at.ac.univie.hci.ProjectM3.view.login
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -10,7 +11,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.RegistrationController
+import at.ac.univie.hci.ProjectM3.fragments.SideBarNavigationDrawer
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
+import at.ac.univie.hci.ProjectM3.model.user.User
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import java.util.LinkedList
 
@@ -34,8 +37,11 @@ class RegisterActivity : AppCompatActivity(), RegistrationViewInterface {
         artistLoginButton.setOnClickListener {
             val uName = uNameView.text.toString()
             UserData.username = uName
-            UserData.user = AllSavedUsers.users[uName]!!
+            UserData.user = User(username=uName)
+            AllSavedUsers.users[uName] = UserData.user
             //Todo open next activity
+            val intent = Intent(this, SideBarNavigationDrawer::class.java)
+            startActivity(intent)
         }
         organiserLoginButton.setOnClickListener {
             val uName = uNameView.text.toString()

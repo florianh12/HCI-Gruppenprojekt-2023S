@@ -1,5 +1,6 @@
 package at.ac.univie.hci.ProjectM3.view.event
 
+import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -7,11 +8,27 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-class EventCardViewAdapter() : RecyclerView.Adapter<EventCardViewAdapter.ViewHolder>() {
+class EventCardViewAdapter(private val allEvents: List<Event>) : RecyclerView.Adapter<EventCardViewAdapter.ViewHolder>() {
+    private var filteredEvents= allEvents.toMutableList()
+
+
+    object FilterLimits {
+        const val SALARY_LOW = 0
+        const val SALARY_HIGH = 100000
+    }
+    data class FilterArgs(
+        val salary_low_limit: Int = FilterLimits.SALARY_LOW,
+        val salary_high_limit: Int = FilterLimits.SALARY_HIGH,
+        val begin: LocalDateTime? = null,
+        val end: LocalDateTime? = null,
+        val duration: LocalDateTime? = null,
+        val genreTags: List<String> = listOf(),
+        )
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val eventName : TextView
@@ -40,10 +57,10 @@ class EventCardViewAdapter() : RecyclerView.Adapter<EventCardViewAdapter.ViewHol
         return ViewHolder(view)
     }
 
-    override fun getItemCount() = 5
+    override fun getItemCount() = filteredEvents.size
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val event = Event()
+        val event = filteredEvents[position]
 
         holder.eventName.text = event.name
 
@@ -60,7 +77,7 @@ class EventCardViewAdapter() : RecyclerView.Adapter<EventCardViewAdapter.ViewHol
         var average = 0.0
         for(slot in event.timeSlots)
             average += slot.salary
-        if(!event.timeSlots.isNullOrEmpty())
+        if(event.timeSlots.isNotEmpty())
             average /= event.timeSlots.size
 
         var salaryText = String()
@@ -75,8 +92,23 @@ class EventCardViewAdapter() : RecyclerView.Adapter<EventCardViewAdapter.ViewHol
                 tagText += tag
                 first = false
             } else
-                tagText += ", " + tag
+                tagText += ", $tag"
 
         holder.genreTags.text = tagText
+    }
+
+    @SuppressLint("NotifyDataSetChanged")
+    fun filter(text: String): Unit {
+        filteredEvents.clear()
+        if (text.isEmpty())
+            filteredEvents.addAll(allEvents)
+        else {
+            val textLowercase = text.lowercase()
+            for (event in allEvents) {
+                if (event.name.lowercase().contains(textLowercase))
+                    filteredEvents.add(event)
+            }
+        }
+        notifyDataSetChanged()
     }
 }

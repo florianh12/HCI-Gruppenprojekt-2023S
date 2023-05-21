@@ -10,7 +10,7 @@ class RegistrationController (val regView: RegistrationViewInterface) {
             regView.registrationFailure("Username already in use")
         }
         else{
-            LoginData.loginTable.put(uName, pass)
+            LoginData.loginTable[uName] = pass
             regView.registrationSuccess()
         }
     }

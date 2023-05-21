@@ -46,26 +46,6 @@ class EventFragment : Fragment() {
         binding.EventImage.setImageBitmap(event.image)
         binding.EventName.text = event.name
 
-        /*
-        if (event.location.latitude != null && event.location.longitude != null) {
-            binding.GpsLocation.setOnClickListener {
-                val uri =
-                    Uri.parse("geo:" + event.location.latitude + "," + event.location.longitude + "?z=15")
-                val intent = Intent(Intent.ACTION_VIEW, uri)
-                intent.setPackage("com.google.android.apps.maps")
-                context.startActivity(intent)
-            }
-        } else {
-
-        }
-        */
-        binding.GpsLocation.setImageDrawable(
-            ContextCompat.getDrawable(
-                requireContext(),
-                R.drawable.location_not_found
-            )
-        )
-
         var genreTagsText = String()
         var first = true
         for (tag in event.genreTags)

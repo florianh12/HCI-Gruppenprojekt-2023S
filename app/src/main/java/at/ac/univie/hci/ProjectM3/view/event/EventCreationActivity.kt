@@ -6,15 +6,12 @@ import android.app.TimePickerDialog
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.ImageDecoder
-import android.location.Geocoder
-import android.location.Location
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
 import android.view.View
 import android.widget.Button
-import android.widget.DatePicker
 import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
@@ -26,7 +23,6 @@ import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotCreateActivity
-import com.google.android.gms.maps.model.LatLng
 import java.time.LocalDateTime
 import java.util.Calendar
 import java.util.LinkedList
@@ -41,7 +37,7 @@ class EventCreationActivity : AppCompatActivity() {
     var month = cal.get(Calendar.MONTH)
     var day = cal.get(Calendar.DAY_OF_MONTH)
     var hour = cal.get(Calendar.HOUR_OF_DAY)
-    var minute =cal.get(Calendar.MINUTE)
+    var minute = cal.get(Calendar.MINUTE)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_event_creation)
@@ -58,8 +54,8 @@ class EventCreationActivity : AppCompatActivity() {
         val dateText = findViewById<TextView>(R.id.StartDateCreation)
         val timeText = findViewById<TextView>(R.id.StartTimeCreation)
 
-        dateText.text = day.toString() + ". "+month.toString()+". "+year.toString()
-        timeText.text = hour.toString()+":"+minute.toString()
+        dateText.text = day.toString() + ". " + month.toString() + ". " + year.toString()
+        timeText.text = hour.toString() + ":" + minute.toString()
 
         addButton.setOnClickListener {
             val nameView = findViewById<EditText>(R.id.EventNameEditText)
@@ -85,7 +81,7 @@ class EventCreationActivity : AppCompatActivity() {
             //it is important to check for a good name and that at least some form of address is given
             if (name != null && name != "" && address != null && address != "") {
                 val event = Event(
-                    UserData.user.eventOrganizerProfile,
+                    UserData.user,
                     image,
                     name,
                     tags,
@@ -95,11 +91,9 @@ class EventCreationActivity : AppCompatActivity() {
                     end,
                     TimeSlotList.timeslots
                 )
-                UserData.user.eventOrganizerProfile.myEvents.add(event)
                 TimeSlotList.timeslots.clear()
                 finish()
-            }
-            else{
+            } else {
                 val errorText = findViewById<TextView>(R.id.errorTextCreate)
                 errorText.visibility = View.VISIBLE
             }
@@ -125,20 +119,28 @@ class EventCreationActivity : AppCompatActivity() {
             val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
             resultLauncher.launch(intent)
         }
-        dateButton.setOnClickListener{
-            val dateDialog = DatePickerDialog(this,
-            DatePickerDialog.OnDateSetListener{view, pickedYear, pickedMonth, pickedDay ->
-                year = pickedYear
-                month = pickedMonth
-                day = pickedDay
-            }, year, month, day)
+        dateButton.setOnClickListener {
+            val dateDialog = DatePickerDialog(
+                this,
+                DatePickerDialog.OnDateSetListener { view, pickedYear, pickedMonth, pickedDay ->
+                    year = pickedYear
+                    month = pickedMonth
+                    day = pickedDay
+                }, year, month, day
+            )
             dateDialog.show()
         }
-        timeButton.setOnClickListener{
-            val timeDialog = TimePickerDialog(this, TimePickerDialog.OnTimeSetListener { view, pickedHour, pickedMinute ->
-                hour = pickedHour
-                minute = pickedMinute
-            }, hour, minute, false)
+        timeButton.setOnClickListener {
+            val timeDialog = TimePickerDialog(
+                this,
+                TimePickerDialog.OnTimeSetListener { view, pickedHour, pickedMinute ->
+                    hour = pickedHour
+                    minute = pickedMinute
+                },
+                hour,
+                minute,
+                false
+            )
             timeDialog.show()
         }
     }

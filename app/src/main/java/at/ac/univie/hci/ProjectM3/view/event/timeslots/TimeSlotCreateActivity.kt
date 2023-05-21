@@ -59,7 +59,7 @@ class TimeSlotCreateActivity : AppCompatActivity() {
                     TimeSlot(
                         currentMaxtime!!,
                         newEnd,
-                        sal,
+                        sal.toDouble(),
                         LinkedList<Artist>(),
                         null
                     )

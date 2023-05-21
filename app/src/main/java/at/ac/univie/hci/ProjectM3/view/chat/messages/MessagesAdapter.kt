@@ -10,23 +10,29 @@ import at.ac.univie.hci.ProjectM3.model.chat.messages.Message
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import java.time.format.DateTimeFormatter
 
-class MessagesAdapter(val chatLog: MutableList<Message>) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
+class MessagesAdapter(val chatLog: MutableList<Message>) :
+    RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     val my = 1
     val received = 2
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
-        if(viewType == my) {
-            return MyMessageViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.my_message,parent,false))
+        if (viewType == my) {
+            return MyMessageViewHolder(
+                LayoutInflater.from(parent.context).inflate(R.layout.my_message, parent, false)
+            )
         } else {
-            return ReceivedMessageViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.received_message,parent,false))
+            return ReceivedMessageViewHolder(
+                LayoutInflater.from(parent.context)
+                    .inflate(R.layout.received_message, parent, false)
+            )
         }
     }
 
     override fun getItemViewType(position: Int): Int {
         val currentMessage = chatLog[position]
 
-        if(currentMessage.from.equals(UserData.user))
+        if (currentMessage.from.equals(UserData.user))
             return my
 
         return received
@@ -37,20 +43,24 @@ class MessagesAdapter(val chatLog: MutableList<Message>) : RecyclerView.Adapter<
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        if(holder.javaClass == MyMessageViewHolder::class.java) {
-            val  viewHolder = holder as MyMessageViewHolder
+        if (holder.javaClass == MyMessageViewHolder::class.java) {
+            val viewHolder = holder as MyMessageViewHolder
             viewHolder.messageText.text = chatLog[position].content
-            viewHolder.timeStamp.text = chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm"))
+            viewHolder.timeStamp.text =
+                chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm"))
         } else {
-            val  viewHolder = holder as ReceivedMessageViewHolder
+            val viewHolder = holder as ReceivedMessageViewHolder
             viewHolder.messageText.text = chatLog[position].content
-            viewHolder.timeStamp.text = chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm"))
+            viewHolder.timeStamp.text =
+                chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm"))
         }
     }
+
     inner class MyMessageViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val messageText = view.findViewById<TextView>(R.id.MyMessage)
         val timeStamp = view.findViewById<TextView>(R.id.TimeStamp)
     }
+
     inner class ReceivedMessageViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val messageText = view.findViewById<TextView>(R.id.ReceivedMessage)
         val timeStamp = view.findViewById<TextView>(R.id.TimeStamp)
