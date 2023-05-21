@@ -40,14 +40,17 @@ object AllEvents {
                 val genres = mutableListOf<String>()
                 calculateEventDurationAndTimeSlots()
                 val limit2 = Random.nextInt(10)
-                for (j in 0 until limit2)
-                    genres.add(fakeGenerator.music().genre())
+                for (j in 0 until limit2) {
+                    val genre = fakeGenerator.music().genre()
+                    if (!genres.contains(genre))
+                        genres.add(genre)
+                }
                 val event = Event(
                     organizer,
                     eventImages[Random.nextInt(eventImages.size)],
                     fakeGenerator.funnyName().name(),
                     genres,
-                    fakeGenerator.address().fullAddress(),
+                    fakeGenerator.address().streetAddress(),
                     fakeGenerator.lorem().paragraph(Random.nextInt(5)),
                     eventDuration[0], eventDuration[1],
                     timeSlots.toList()

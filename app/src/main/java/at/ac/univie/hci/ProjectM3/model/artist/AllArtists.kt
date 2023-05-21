@@ -73,8 +73,12 @@ object AllArtists {
 
             //preparing genre list for artist, having random size from 0 to 10
             val genres = mutableListOf<String>()
-            for (j in 0 until Random.nextInt(10))
-                genres.add(fakeGenerator.music().genre())
+            val limit2 = Random.nextInt(10)
+            for (j in 0 until limit2) {
+                val genre = fakeGenerator.music().genre()
+                if (!genres.contains(genre))
+                    genres.add(genre)
+            }
             artists.add(
                 Artist(
                     fakeGenerator.name().fullName(),

@@ -26,7 +26,7 @@ class SingleChatFragment(val chat: Chat) : Fragment() {
     ): View? {
         super.onCreate(savedInstanceState)
         chat.participants.find { chatter -> chatter.user.equals(UserData.user) }?.unreadMessages = 0
-        val view = inflater.inflate(R.layout.single_chat_activity, container, false)
+        val view = inflater.inflate(R.layout.single_chat_fragment, container, false)
         val backButton = view.findViewById<ImageButton>(R.id.BackButton)
         val eventProfilePicture = view.findViewById<ImageView>(R.id.EventProfilePicture)
         val eventName = view.findViewById<TextView>(R.id.ChatEventName)
