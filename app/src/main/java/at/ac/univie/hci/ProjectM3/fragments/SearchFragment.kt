@@ -5,8 +5,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
-import at.ac.univie.hci.ProjectM3.R
+import androidx.recyclerview.widget.LinearLayoutManager
 import at.ac.univie.hci.ProjectM3.databinding.FragmentSearchBinding
+import at.ac.univie.hci.ProjectM3.view.event.EventCardViewAdapter
+import at.ac.univie.hci.ProjectM3.view.event.EventFragmentDirections
 
 class SearchFragment : Fragment() {
     private var _binding: FragmentSearchBinding? = null
@@ -25,6 +27,10 @@ class SearchFragment : Fragment() {
             val action = EventFragmentDirections.actionEventFragment(0)
             v.findNavController().navigate(action)
         }
+
+        val searchResults = binding.searchResultsRecyclerView
+        searchResults.adapter = EventCardViewAdapter()
+        searchResults.layoutManager = LinearLayoutManager(this.requireContext())
 
         return binding.root
     }
