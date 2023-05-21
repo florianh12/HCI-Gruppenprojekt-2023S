@@ -11,7 +11,7 @@ data class Event(
     val image: Bitmap? = null,
     val name: String = "EventName",
     val genreTags: List<String> = listOf(),
-    val location: LatLng = LatLng(0.0, 0.0),
+    //val location: LatLng = LatLng(0.0, 0.0),
     val address: String = "Address",
     val description: String = "DescriptionContent",
     val begin: LocalDateTime = LocalDateTime.now(),
