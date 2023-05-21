@@ -11,13 +11,12 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.cardview.widget.CardView
-import androidx.core.content.ContextCompat.startActivity
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.artist.SocialMediaPlatform
 
 
-class ArtistView(context:Context, attrs:AttributeSet, artist:Artist) : CardView(context, attrs) {
+class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attrs) {
     var profilePicture: ImageView
     var artistName: TextView
     var artistGenres: TextView
@@ -27,6 +26,7 @@ class ArtistView(context:Context, attrs:AttributeSet, artist:Artist) : CardView(
     var youtubeLink: ImageButton
     var instagramLink: ImageButton
     var facebookLink: ImageButton
+
     init {
         LayoutInflater.from(context).inflate(R.layout.artist_card_view, this, true)
         profilePicture = findViewById(R.id.profilePictureView)
@@ -38,25 +38,26 @@ class ArtistView(context:Context, attrs:AttributeSet, artist:Artist) : CardView(
         youtubeLink = findViewById(R.id.youtubeLink)
         instagramLink = findViewById(R.id.instagramLink)
         facebookLink = findViewById(R.id.facebookLink)
-
-        setArtist(artist)
     }
 
-    private fun setArtist(artist: Artist) {
+    fun setArtist(artist: Artist) {
         artist.profileImg?.let { profilePicture.setImageBitmap(artist.profileImg) }
         artistName.text = artist.name
         artistGenres.text = artist.genres.joinToString(separator = "/")
 
         artist.soundcloudPreviewLink?.let {
+            val html =
+                "<!DOCTYPE html><html> <head> <meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"target-densitydpi=high-dpi\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"stylesheet\" media=\"screen and (-webkit-device-pixel-ratio:1.5)\" href=\"hdpi.css\" /></head> <body style=\"background:black;margin:0 0 0 0; padding:0 0 0 0;\"> <iframe id=\"sc-widget " +
+                        "\" width=\"100%\" height=\"50%\"" +
+                        " src=\"https://w.soundcloud.com/player/?url=" + artist.soundcloudPreviewLink + "color=ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false\" frameborder=\"no\" scrolling=\"no\"></iframe>" +
+                        "<script src=\"https://w.soundcloud.com/player/api.js\" type=\"text/javascript\"></script> </body> </html> "
+            soundcloudPreview.visibility = View.VISIBLE
             soundcloudPreview.settings.javaScriptEnabled = true
-            soundcloudPreview.loadUrl(
-                """
-                    <iframe id="track" width="100%" height="166" scrolling="no" frameborder="no" 
-                    src="https://w.soundcloud.com/player/?url="""+artist.soundcloudPreviewLink
-                        +"""&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false"></iframe>
-                """.trimIndent()
-            )
-        } ?: {
+            soundcloudPreview.settings.loadWithOverviewMode = true
+            soundcloudPreview.settings.useWideViewPort = true
+            soundcloudPreview.settings.mediaPlaybackRequiresUserGesture = false
+            soundcloudPreview.loadDataWithBaseURL("", html, "text/html", "UTF-8", "")
+        } ?: run {
             soundcloudPreview.visibility = View.GONE
         }
 
@@ -65,7 +66,7 @@ class ArtistView(context:Context, attrs:AttributeSet, artist:Artist) : CardView(
                 // Navigate to the social media link, if it is provided
                 goToURL(artist.socialMediaLinks[SocialMediaPlatform.SOUNDCLOUD]!!)
             }
-        } ?: {
+        } ?: run {
             // No link for social media provided, set the button invisible and unmanaged
             soundcloudLink.visibility = View.GONE
         }
@@ -75,7 +76,7 @@ class ArtistView(context:Context, attrs:AttributeSet, artist:Artist) : CardView(
                 // Navigate to the social media link, if it is provided
                 goToURL(artist.socialMediaLinks[SocialMediaPlatform.SPOTIFY]!!)
             }
-        } ?: {
+        } ?: run {
             // No link for social media provided, set the button invisible and unmanaged
             spotifyLink.visibility = View.GONE
         }
@@ -85,7 +86,7 @@ class ArtistView(context:Context, attrs:AttributeSet, artist:Artist) : CardView(
                 // Navigate to the social media link, if it is provided
                 goToURL(artist.socialMediaLinks[SocialMediaPlatform.YOUTUBE]!!)
             }
-        } ?: {
+        } ?: run {
             // No link for social media provided, set the button invisible and unmanaged
             youtubeLink.visibility = View.GONE
         }
@@ -94,7 +95,7 @@ class ArtistView(context:Context, attrs:AttributeSet, artist:Artist) : CardView(
                 // Navigate to the social media link, if it is provided
                 goToURL(artist.socialMediaLinks[SocialMediaPlatform.INSTAGRAM]!!)
             }
-        } ?: {
+        } ?: run {
             // No link for social media provided, set the button invisible and unmanaged
             instagramLink.visibility = View.GONE
         }
@@ -103,7 +104,7 @@ class ArtistView(context:Context, attrs:AttributeSet, artist:Artist) : CardView(
                 // Navigate to the social media link, if it is provided
                 goToURL(artist.socialMediaLinks[SocialMediaPlatform.FACEBOOK]!!)
             }
-        } ?: {
+        } ?: run {
             // No link for social media provided, set the button invisible and unmanaged
             facebookLink.visibility = View.GONE
         }
