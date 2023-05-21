@@ -4,7 +4,7 @@ import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import java.time.LocalDateTime
 
 <<<<<<< HEAD
-data class TimeSlot(val begin: LocalDateTime, val end: LocalDateTime, val salary: Double, val applicants: MutableList<Artist>, var takenBy: Artist?)
+data class TimeSlot(var begin: LocalDateTime, var end: LocalDateTime, val salary: Double, val applicants: MutableList<Artist>, var takenBy: Artist?)
 =======
 data class TimeSlot(
     val begin: LocalDateTime = LocalDateTime.now(),
