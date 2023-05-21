@@ -23,28 +23,28 @@ object AllArtists {
 
     fun initialize(context: Context) {
 
-        soundcloudPreview.add("https://soundcloud.com/bros-tv-733718966/pengo-switch-x-kt-kinga-siren-dub-vip?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391&color=%23ff5500")
         soundcloud.add("https://soundcloud.com/bros-tv-733718966?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("")
         youtube.add("")
         instagram.add("https://www.instagram.com/karl.nehammer/")
         facebook.add("https://www.facebook.com/nehammerkarl/")
 
-        soundcloudPreview.add("https://soundcloud.com/dominique_2/jahseh?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391&color=%23ff5500")
         soundcloud.add("https://soundcloud.com/user-401565899?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/7KksEpdok2fNHMXn9O24lU")
         youtube.add("https://www.youtube.com/@DonaldDucc")
         instagram.add("https://www.instagram.com/realdonaldtrump/")
         facebook.add("https://www.facebook.com/DonaldTrump/")
 
-        soundcloudPreview.add("https://soundcloud.com/vladimirputin-2/sets/for-the-ls?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/170154435&color=%23ff5500")
         soundcloud.add("https://soundcloud.com/vladimirputin-2?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/7xBu5EPnT0ywaHvkAlgNth")
         youtube.add("https://www.youtube.com/@thegreatdictator2534")
         instagram.add("https://www.instagram.com/russian_kremlin/")
         facebook.add("https://www.facebook.com/events/the-lyric/the-great-dictator-pg/1358979377503701/?locale=de_DE")
 
-        soundcloudPreview.add("https://soundcloud.com/brianthesun/heroes?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391&color=%23ff5500")
         soundcloud.add("https://soundcloud.com/brianthesun?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/5CVx8gIHxBaYMuQVXr8ogM")
         youtube.add("https://www.youtube.com/@ukrainianpatrioticsongswit2552")
@@ -59,15 +59,15 @@ object AllArtists {
         for (i in 0 until 4) {
             val social = EnumMap<SocialMediaPlatform, String>(SocialMediaPlatform::class.java)
             if (soundcloud[i].isNotEmpty())
-                social.replace(SocialMediaPlatform.SOUNDCLOUD, soundcloud[i])
+                social[SocialMediaPlatform.SOUNDCLOUD] = soundcloud[i]
             if (spotify[i].isNotEmpty())
-                social.replace(SocialMediaPlatform.SPOTIFY, spotify[i])
+                social[SocialMediaPlatform.SPOTIFY] = spotify[i]
             if (youtube[i].isNotEmpty())
-                social.replace(SocialMediaPlatform.YOUTUBE, youtube[i])
+                social[SocialMediaPlatform.YOUTUBE] = youtube[i]
             if (instagram[i].isNotEmpty())
-                social.replace(SocialMediaPlatform.INSTAGRAM, instagram[i])
+                social[SocialMediaPlatform.INSTAGRAM] = instagram[i]
             if (facebook[i].isNotEmpty())
-                social.replace(SocialMediaPlatform.FACEBOOK, facebook[i])
+                social[SocialMediaPlatform.FACEBOOK] = facebook[i]
             val genres = mutableListOf<String>()
             for (j in 0 until Random.nextInt(10))
                 genres.add(fakeGenerator.music().genre())
