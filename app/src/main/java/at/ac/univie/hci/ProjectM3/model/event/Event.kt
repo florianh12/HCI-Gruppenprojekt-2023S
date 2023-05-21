@@ -14,5 +14,12 @@ data class Event(
     val description: String = "DescriptionContent",
     val begin: LocalDateTime = LocalDateTime.now(),
     val end: LocalDateTime = LocalDateTime.now(),
-    val timeSlots: List<TimeSlot> = listOf(TimeSlot())
-)
+    val timeSlots: List<TimeSlot> = listOf(TimeSlot()),
+) {
+    val id: Int = counter++
+
+    companion object {
+        var counter = 0
+    }
+
+}

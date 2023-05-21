@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
@@ -15,20 +16,6 @@ import java.util.Locale
 
 class EventCardViewAdapter(private val allEvents: List<Event>) : RecyclerView.Adapter<EventCardViewAdapter.ViewHolder>() {
     private var filteredEvents= allEvents.toMutableList()
-
-
-    object FilterLimits {
-        const val SALARY_LOW = 0
-        const val SALARY_HIGH = 100000
-    }
-    data class FilterArgs(
-        val salary_low_limit: Int = FilterLimits.SALARY_LOW,
-        val salary_high_limit: Int = FilterLimits.SALARY_HIGH,
-        val begin: LocalDateTime? = null,
-        val end: LocalDateTime? = null,
-        val duration: LocalDateTime? = null,
-        val genreTags: List<String> = listOf(),
-        )
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val eventName : TextView
@@ -95,20 +82,39 @@ class EventCardViewAdapter(private val allEvents: List<Event>) : RecyclerView.Ad
                 tagText += ", $tag"
 
         holder.genreTags.text = tagText
+
+        holder.itemView.setOnClickListener { v: View ->
+            val action = EventFragmentDirections.actionEventFragment(event.id)
+            v.findNavController().navigate(action)
+        }
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun filter(text: String): Unit {
+    fun filter(text: String, filters: FilterArgs): Unit {
         filteredEvents.clear()
-        if (text.isEmpty())
-            filteredEvents.addAll(allEvents)
-        else {
-            val textLowercase = text.lowercase()
-            for (event in allEvents) {
-                if (event.name.lowercase().contains(textLowercase))
-                    filteredEvents.add(event)
+
+        val textLowercase = text.lowercase()
+        for (event in allEvents) {
+            if (event.begin < filters.begin || event.end > filters.end)
+                continue
+            var containsGenre = false
+            for (genre in filters.genreTags) {
+                if (event.genreTags.any { it.lowercase().contains(genre.lowercase()) }) {
+                    containsGenre = true
+                    break
+                }
+            }
+            if (!containsGenre && filters.genreTags.isNotEmpty())
+                continue
+
+            if (event.timeSlots.any { it.salary < filters.salary_low_limit && it.salary > filters.salary_high_limit})
+                continue
+
+            if (text.isEmpty() || event.name.lowercase().contains(textLowercase)) {
+                filteredEvents.add(event)
             }
         }
+
         notifyDataSetChanged()
     }
 }

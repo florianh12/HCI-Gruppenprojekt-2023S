@@ -12,6 +12,7 @@ import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.view.event.EventCardViewAdapter
 import at.ac.univie.hci.ProjectM3.view.event.EventFragmentDirections
+import at.ac.univie.hci.ProjectM3.view.event.FilterArgs
 
 class SearchFragment : Fragment() {
     private var _binding: FragmentSearchBinding? = null
@@ -26,36 +27,19 @@ class SearchFragment : Fragment() {
     ): View {
         _binding = FragmentSearchBinding.inflate(inflater, container, false)
 
-        binding.buttonNavigateToEvent.setOnClickListener { v: View ->
-            val action = EventFragmentDirections.actionEventFragment(0)
-            v.findNavController().navigate(action)
-        }
-
-        val events = arrayListOf(
-            Event(name="Dio Cane"),
-            Event(name="Porco Dio"),
-            Event(name="Porco Putana"),
-            Event(name="Vaffanculo"),
-            Event(name="Hurenskind"),
-            Event(name="Wichsfresse"),
-            Event(name="Fotze"),
-            Event(name="Bitch"),
-            Event(name="Nuttensohn"),
-            Event(name="Rompecoglioni"),
-        )
         val searchResults = binding.searchResultsRecyclerView
-        val adapter = EventCardViewAdapter(events)
+        val adapter = EventCardViewAdapter(AllEvents.events)
         searchResults.adapter = adapter
         searchResults.layoutManager = LinearLayoutManager(this.requireContext())
 
         binding.searchboxForEvents.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?) : Boolean {
-                adapter.filter(query ?: "")
+                adapter.filter(query ?: "", FilterArgs())
                 return true;
             }
 
             override fun onQueryTextChange(newText: String) : Boolean {
-                adapter.filter(newText)
+                adapter.filter(newText, FilterArgs())
                 return true;
             }
         })
