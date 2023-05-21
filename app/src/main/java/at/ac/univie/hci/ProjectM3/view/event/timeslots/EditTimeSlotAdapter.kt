@@ -26,8 +26,6 @@ class EditTimeSlotAdapter : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
 
     //show the timeslot inside recyclerView
     override fun onBindViewHolder(holder: EditTimeSlotViewHolder, position: Int) {
-        val slot = TimeSlotList.timeslots.get(position)
-
         val view = holder.itemView
         val startTime = view.findViewById<TextView>(R.id.timeslotStartEditTS)
         val endTime = view.findViewById<TextView>(R.id.timeslotEndEditTS)
@@ -55,9 +53,14 @@ class EditTimeSlotAdapter : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
             val duration = Duration.between(start, end)
             TimeSlotList.timeslots.removeAt(position)
             for (tslot in TimeSlotList.timeslots) {
-                if (tslot.begin.isAfter(start)) { //What? Why do you need to change that?
-                    // tslot.begin = tslot.begin.minusSeconds(duration.seconds)
-                    // tslot.end = tslot.end.minusSeconds(duration.seconds)
+                if (tslot.begin.isAfter(start)) { //HAWI TIME SLOTS SIND FACKIN ZEITSPANNEN WILLST DU FACKIN AUFPASSEN DASS LEUTE KEINEN BLÖDSINN DA REINSCHREIBEN UND TIMSLOTS ÜBERLAPPEN ODER WAS SO FUNKTIONIERT DAS NICHT
+                    //DAS WARAT NULL FUCKIN BENUTZERFREUNDLICH
+                    //WENN WIR STARTDATUM ÄNDERN MÜSSEN WIR DIE ZEITSLOTS ÜBRIGENS AUCH ÄNDERN KÖNNEN
+                    //SCHREIB MEIN FACKIN CODE NICHT UM, OHNE MICH ZU BEFRAGEN ODER ES MIR ZUMINDEST ZU SAGEN WTF
+                    //OIDA
+                    //außerdem hätt ma kommentare lesen können, da wirds eig. halbwegs erklärt
+                    tslot.begin = tslot.begin.minusSeconds(duration.seconds)
+                    tslot.end = tslot.end.minusSeconds(duration.seconds)
                 }
             }
             notifyItemRemoved(position)

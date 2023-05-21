@@ -17,19 +17,22 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import at.ac.univie.hci.ProjectM3.model.event.TagList
 import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotCreateActivity
+import java.time.Duration
 import java.time.LocalDateTime
 import java.util.Calendar
-import java.util.LinkedList
 
 class EventCreationActivity : AppCompatActivity() {
     lateinit var image: Bitmap
-    val tags = LinkedList<String>()
 
     //initialising data for Start DateTime
     val cal = Calendar.getInstance()
@@ -57,6 +60,12 @@ class EventCreationActivity : AppCompatActivity() {
         dateText.text = day.toString() + ". " + month.toString() + ". " + year.toString()
         timeText.text = hour.toString() + ":" + minute.toString()
 
+        //initialising the RecyclerView to show set Tags
+        val tagRecView = findViewById<RecyclerView>(R.id.tagRecViewCreate)
+        tagRecView.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        tagRecView.adapter = EditTagAdapter()
+
+        //Button to add the event
         addButton.setOnClickListener {
             val nameView = findViewById<EditText>(R.id.EventNameEditText)
             val description = findViewById<EditText>(R.id.editTextDescriptionCreate)
@@ -84,7 +93,7 @@ class EventCreationActivity : AppCompatActivity() {
                     UserData.user,
                     image,
                     name,
-                    tags,
+                    TagList.tags,
                     address,
                     descText,
                     beginTime,
@@ -92,12 +101,15 @@ class EventCreationActivity : AppCompatActivity() {
                     TimeSlotList.timeslots
                 )
                 TimeSlotList.timeslots.clear()
+                TagList.tags.clear()
+                AllEvents.events.add(event)
                 finish()
             } else {
                 val errorText = findViewById<TextView>(R.id.errorTextCreate)
                 errorText.visibility = View.VISIBLE
             }
         }
+        //button to change set time Slots
         timeSlotButton.setOnClickListener {
             val beginTime = LocalDateTime.of(
                 year, month, day, hour, minute
@@ -108,34 +120,75 @@ class EventCreationActivity : AppCompatActivity() {
                 startActivity(intent)
             }
         }
+        //button to add a tag
         tagButton.setOnClickListener {
             val text = findViewById<EditText>(R.id.tagEditText)
-            tags.add(text.text.toString())
+            val tag = text.text.toString()
+            if (tag != null && tag != "") {
+                TagList.tags.add(tag)
+                tagRecView.layoutManager =
+                    LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+                tagRecView.adapter = EditTagAdapter()
+            } else {
+
+            }
         }
+        //button to go back
         backButton.setOnClickListener {
             finish()
         }
+        //button to set a picture for the event
         galleryButton.setOnClickListener {
             val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
             resultLauncher.launch(intent)
         }
+
+        //button to change the date the event starts at
         dateButton.setOnClickListener {
             val dateDialog = DatePickerDialog(
                 this,
                 DatePickerDialog.OnDateSetListener { view, pickedYear, pickedMonth, pickedDay ->
+                    val beginTime = LocalDateTime.of(
+                        year, month, day, hour, minute
+                    )
                     year = pickedYear
                     month = pickedMonth
                     day = pickedDay
+                    val newBeginTime = LocalDateTime.of(
+                        year, month, day, hour, minute
+                    )
+                    if (beginTime.isBefore(newBeginTime)) {
+                        val duration = Duration.between(beginTime, newBeginTime)
+                        setTimeSlotsBack(duration)
+                    } else {
+                        val duration = Duration.between(newBeginTime, beginTime)
+                        setTimeSlotsForward(duration)
+                    }
                 }, year, month, day
             )
             dateDialog.show()
         }
+
+        //Button to change the time the event starts
         timeButton.setOnClickListener {
             val timeDialog = TimePickerDialog(
                 this,
                 TimePickerDialog.OnTimeSetListener { view, pickedHour, pickedMinute ->
+                    val beginTime = LocalDateTime.of(
+                        year, month, day, hour, minute
+                    )
                     hour = pickedHour
                     minute = pickedMinute
+                    val newBeginTime = LocalDateTime.of(
+                        year, month, day, hour, minute
+                    )
+                    if (beginTime.isBefore(newBeginTime)) {
+                        val duration = Duration.between(beginTime, newBeginTime)
+                        setTimeSlotsBack(duration)
+                    } else {
+                        val duration = Duration.between(newBeginTime, beginTime)
+                        setTimeSlotsForward(duration)
+                    }
                 },
                 hour,
                 minute,
@@ -145,6 +198,7 @@ class EventCreationActivity : AppCompatActivity() {
         }
     }
 
+    //used to get Results from activities, specifically to get an image from gallery
     private val resultLauncher =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             val data = it.data
@@ -159,4 +213,19 @@ class EventCreationActivity : AppCompatActivity() {
                 }
             }
         }
+
+    //when the start changes, we have to adjust the timeslots accordingly
+    fun setTimeSlotsBack(duration: Duration) {
+        for (tslot in TimeSlotList.timeslots) {
+            tslot.begin = tslot.begin.plusMinutes(duration.toMinutes())
+            tslot.end = tslot.end.plusMinutes(duration.toMinutes())
+        }
+    }
+
+    fun setTimeSlotsForward(duration: Duration) {
+        for (tslot in TimeSlotList.timeslots) {
+            tslot.begin = tslot.begin.minusMinutes(duration.toMinutes())
+            tslot.end = tslot.end.minusMinutes(duration.toMinutes())
+        }
+    }
 }
