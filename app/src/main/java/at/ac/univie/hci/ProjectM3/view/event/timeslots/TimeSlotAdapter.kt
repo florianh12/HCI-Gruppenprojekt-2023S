@@ -14,19 +14,29 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val myArtist: Artist) : RecyclerView.Adapter<TimeSlotAdapter.TimeSlotViewHolder>() {
+class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val myArtist: Artist) :
+    RecyclerView.Adapter<TimeSlotAdapter.TimeSlotViewHolder>() {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TimeSlotAdapter.TimeSlotViewHolder {
-       return TimeSlotViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.event_images_viewpager_page,parent,false))
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): TimeSlotAdapter.TimeSlotViewHolder {
+        return TimeSlotViewHolder(
+            LayoutInflater.from(parent.context).inflate(R.layout.time_slot_card_view, parent, false)
+        )
     }
 
     override fun onBindViewHolder(holder: TimeSlotAdapter.TimeSlotViewHolder, position: Int) {
         holder.eventName.text = eventName
 
-        holder.date.text = timeSlots[position].begin.toLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
-            Locale.GERMANY))
+        holder.date.text = timeSlots[position].begin.toLocalDate().format(
+            DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
+                Locale.GERMANY
+            )
+        )
 
-        holder.beginTime.text = timeSlots[position].begin.format(DateTimeFormatter.ofPattern("HH:mm"))
+        holder.beginTime.text =
+            timeSlots[position].begin.format(DateTimeFormatter.ofPattern("HH:mm"))
 
         holder.endTime.text = timeSlots[position].end.format(DateTimeFormatter.ofPattern("HH:mm"))
 
@@ -36,15 +46,15 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
         holder.salary.text = salaryText
 
 
-        if(timeSlots[position].applicants.contains(myArtist)) {
+        if (timeSlots[position].applicants.contains(myArtist)) {
             holder.applyCancelButton.text = "Cancel"
             holder.applyCancelButton.setBackgroundResource(R.color.red)
         }
 
-        updateTimeslot(holder,position)
+        updateTimeslot(holder, position)
 
         holder.applyCancelButton.setOnClickListener {
-            if(timeSlots[position].applicants.contains(myArtist)) {
+            if (timeSlots[position].applicants.contains(myArtist)) {
                 timeSlots[position].applicants.remove(myArtist)
                 holder.applyCancelButton.text = "Apply"
                 holder.applyCancelButton.setBackgroundResource(R.color.green)
@@ -53,26 +63,36 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
                 timeSlots[position].applicants.add(myArtist)
                 holder.applyCancelButton.text = "Cancel"
                 holder.applyCancelButton.setBackgroundResource(R.color.red)
-                updateTimeslot(holder,position)
+                updateTimeslot(holder, position)
             }
         }
     }
 
-    private fun updateTimeslot(holder : TimeSlotAdapter.TimeSlotViewHolder, position: Int) {
-        if(timeSlots[position].takenBy == null)
-            if(timeSlots[position].applicants.isEmpty()) {
+    private fun updateTimeslot(holder: TimeSlotAdapter.TimeSlotViewHolder, position: Int) {
+        if (timeSlots[position].takenBy == null)
+            if (timeSlots[position].applicants.isEmpty()) {
                 holder.status.text = "Vacant"
-                holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context,R.color.bright_green))
+                holder.status.setTextColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.bright_green
+                    )
+                )
             } else {
                 var statusText = String()
                 statusText += timeSlots[position].applicants.size
-                statusText +=" Applicants"
+                statusText += " Applicants"
                 holder.status.text = statusText
-                holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context,R.color.orange))
+                holder.status.setTextColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.orange
+                    )
+                )
             }
         else {
             holder.status.text = "Taken"
-            holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context,R.color.red))
+            holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.red))
         }
     }
 

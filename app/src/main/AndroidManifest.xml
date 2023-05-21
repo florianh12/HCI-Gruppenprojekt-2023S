@@ -18,6 +18,11 @@
             android:name=".view.event.EventCreationActivity"
             android:exported="false" />
         <activity
+            android:name=".fragments.SideBarNavigationDrawer"
+            android:exported="false"
+            android:label="@string/title_activity_side_bar_navigation_drawer"
+            android:theme="@style/Theme.M3_HCI_Project.NoActionBar" />
+        <activity
             android:name=".view.organizer.calendar.OrganizerEventView"
             android:exported="false" />
         <activity

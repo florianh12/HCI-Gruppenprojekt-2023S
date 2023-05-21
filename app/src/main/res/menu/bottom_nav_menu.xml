@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/search_nav_menu_item"
+        android:id="@+id/nav_search"
         android:icon="@drawable/ic_search_black_24dp"
-        android:title="Search"></item>
+        android:title="@string/menu_search"/>
     <item
-        android:id="@+id/map_nav_menu_item"
+        android:id="@+id/nav_map"
         android:icon="@drawable/pin_on_map"
-        android:title="Map" />
+        android:title="@string/menu_map" />
     <item
-        android:id="@+id/calendar_nav_menu_item"
+        android:id="@+id/nav_calendar"
         android:icon="@drawable/calendar"
-        android:title="Calendar" />
+        android:title="@string/menu_calendar" />
     <item
-        android:id="@+id/messages_nav_menu_item"
+        android:id="@+id/nav_messages"
         android:icon="@drawable/papierflieger"
-        android:title="Messages" />
+        android:title="@string/menu_messages" />
 </menu>

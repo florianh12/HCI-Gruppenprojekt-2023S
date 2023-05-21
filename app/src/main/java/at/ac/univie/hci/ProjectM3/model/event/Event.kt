@@ -6,4 +6,15 @@ import at.ac.univie.hci.ProjectM3.model.eventorganizer.EventOrganizer
 import com.google.android.gms.maps.model.LatLng
 import java.time.LocalDateTime
 
-data class Event(val organizer: EventOrganizer, val images: List<Bitmap>, val name: String, val genreTags: List<String>, val location: LatLng, val address: String, val description: String, val begin: LocalDateTime, val end: LocalDateTime, val timeSlots: List<TimeSlot>)
+data class Event(
+    val organizer: EventOrganizer = EventOrganizer(),
+    val image: Bitmap? = null,
+    val name: String = "EventName",
+    val genreTags: List<String> = listOf(),
+    val location: LatLng = LatLng(0.0, 0.0),
+    val address: String = "Address",
+    val description: String = "DescriptionContent",
+    val begin: LocalDateTime = LocalDateTime.now(),
+    val end: LocalDateTime = LocalDateTime.now(),
+    val timeSlots: List<TimeSlot> = listOf(TimeSlot())
+)

@@ -19,7 +19,11 @@ import at.ac.univie.hci.ProjectM3.view.chat.messages.MessagesAdapter
 import java.time.LocalDateTime
 
 class SingleChatFragment(val chat: Chat) : Fragment() {
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) : View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         super.onCreate(savedInstanceState)
         chat.participants.find { chatter -> chatter.user.equals(UserData.user) }?.unreadMessages = 0
         val view = inflater.inflate(R.layout.single_chat_activity, container, false)
@@ -30,8 +34,7 @@ class SingleChatFragment(val chat: Chat) : Fragment() {
         val messageEntryField = view.findViewById<MultiAutoCompleteTextView>(R.id.MessageEntryField)
         val sendButton = view.findViewById<ImageButton>(R.id.SendButton)
 
-        if(!chat.event.images.isNullOrEmpty())
-            eventProfilePicture.setImageBitmap(chat.event.images[0])
+        eventProfilePicture.setImageBitmap(chat.event.image)
 
         eventName.text = chat.event.name
 
@@ -43,11 +46,12 @@ class SingleChatFragment(val chat: Chat) : Fragment() {
         }
         sendButton.setOnClickListener {
 
-            val message = Message(LocalDateTime.now(),messageEntryField.text.toString(), UserData.user)
+            val message =
+                Message(LocalDateTime.now(), messageEntryField.text.toString(), UserData.user)
             chat.chatlog.add(message)
             messageEntryField.text.clear()
             messageEntryField.clearFocus()
-            for(participant in chat.participants.filter { chatter -> !chatter.user.equals(UserData.user) }) {
+            for (participant in chat.participants.filter { chatter -> !chatter.user.equals(UserData.user) }) {
                 participant.unreadMessages += 1
             }
         }
