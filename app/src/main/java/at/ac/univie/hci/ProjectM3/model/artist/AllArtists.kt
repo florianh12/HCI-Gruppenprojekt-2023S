@@ -23,7 +23,8 @@ object AllArtists {
 
     @Synchronized
     fun initialize(context: Context) {
-
+        //initialize prepared example data to populate the app
+        //entries are done manually, but are easily scaleable
         soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391&color=%23ff5500")
         soundcloud.add("https://soundcloud.com/bros-tv-733718966?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("")
@@ -56,6 +57,7 @@ object AllArtists {
         pictures.add(BitmapFactory.decodeResource(context.resources, R.drawable.artistpicture1))
         pictures.add(BitmapFactory.decodeResource(context.resources, R.drawable.artistpicture2))
         pictures.add(BitmapFactory.decodeResource(context.resources, R.drawable.artistpicture3))
+        //prepare the enum map before assigning it to the artist
         for (i in 0 until 4) {
             val social = EnumMap<SocialMediaPlatform, String>(SocialMediaPlatform::class.java)
             if (soundcloud[i].isNotEmpty())
@@ -68,6 +70,8 @@ object AllArtists {
                 social[SocialMediaPlatform.INSTAGRAM] = instagram[i]
             if (facebook[i].isNotEmpty())
                 social[SocialMediaPlatform.FACEBOOK] = facebook[i]
+
+            //preparing genre list for artist, having random size from 0 to 10
             val genres = mutableListOf<String>()
             for (j in 0 until Random.nextInt(10))
                 genres.add(fakeGenerator.music().genre())
@@ -81,6 +85,7 @@ object AllArtists {
                 )
             )
         }
+        //Confirms to the debugger, that everything has gone as planned
         println("Artists done!")
     }
 }

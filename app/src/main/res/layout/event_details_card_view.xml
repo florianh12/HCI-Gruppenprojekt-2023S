@@ -22,7 +22,7 @@
             android:scaleType="centerInside"
             app:srcCompat="@drawable/eventpictureplaceholder" />
 
-
+        <!--Seperates Name and Tags from Description-->
         <androidx.cardview.widget.CardView
             android:id="@+id/EventNameAndTags"
             android:layout_width="360dp"
@@ -69,6 +69,7 @@
             </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
+        <!--Clusters header and description body in one CardView-->
         <androidx.cardview.widget.CardView
             android:id="@+id/DescriptionCardView"
             android:layout_width="match_parent"
@@ -107,6 +108,7 @@
 
         </androidx.cardview.widget.CardView>
 
+        <!--Lists the TimeSlots belonging to the event-->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/TimeSlotRecycler"
             android:layout_width="match_parent"

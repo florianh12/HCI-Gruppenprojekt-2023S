@@ -7,6 +7,7 @@ import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 
 object DataInitializer {
+    //orchestrates the initialistion of all data objects
     fun initializeData(context: Context) {
         AllArtists.initialize(context)
         AllSavedUsers.initialize()

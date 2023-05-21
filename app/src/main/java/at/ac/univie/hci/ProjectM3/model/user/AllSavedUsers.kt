@@ -9,6 +9,7 @@ object AllSavedUsers {
 
     @Synchronized
     fun initialize() {
+        //Relies on pre-initialized artists to generate users from them
         for (artist in AllArtists.artists) {
             val username = fakeGenerator.name().username()
             users.put(username, User(username, artist))
