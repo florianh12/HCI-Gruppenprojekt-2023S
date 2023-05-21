@@ -20,20 +20,16 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.model.event.TagList
 import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotCreateActivity
-<<<<<<< HEAD
-import com.google.android.gms.maps.model.LatLng
 import java.time.Duration
-=======
->>>>>>> origin/main
 import java.time.LocalDateTime
 import java.util.Calendar
-import java.util.LinkedList
 
 class EventCreationActivity : AppCompatActivity() {
     lateinit var image: Bitmap
@@ -97,12 +93,7 @@ class EventCreationActivity : AppCompatActivity() {
                     UserData.user,
                     image,
                     name,
-<<<<<<< HEAD
                     TagList.tags,
-                    LatLng(.0, .0),
-=======
-                    tags,
->>>>>>> origin/main
                     address,
                     descText,
                     beginTime,
@@ -111,6 +102,7 @@ class EventCreationActivity : AppCompatActivity() {
                 )
                 TimeSlotList.timeslots.clear()
                 TagList.tags.clear()
+                AllEvents.events.add(event)
                 finish()
             } else {
                 val errorText = findViewById<TextView>(R.id.errorTextCreate)
