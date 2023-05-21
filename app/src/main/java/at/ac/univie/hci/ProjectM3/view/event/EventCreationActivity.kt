@@ -26,14 +26,9 @@ import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotCreateActivity
-<<<<<<< HEAD
-import com.google.android.gms.maps.model.LatLng
 import java.time.Duration
-=======
->>>>>>> origin/main
 import java.time.LocalDateTime
 import java.util.Calendar
-import java.util.LinkedList
 
 class EventCreationActivity : AppCompatActivity() {
     lateinit var image: Bitmap
@@ -97,12 +92,7 @@ class EventCreationActivity : AppCompatActivity() {
                     UserData.user,
                     image,
                     name,
-<<<<<<< HEAD
                     TagList.tags,
-                    LatLng(.0, .0),
-=======
-                    tags,
->>>>>>> origin/main
                     address,
                     descText,
                     beginTime,
@@ -132,12 +122,12 @@ class EventCreationActivity : AppCompatActivity() {
         tagButton.setOnClickListener {
             val text = findViewById<EditText>(R.id.tagEditText)
             val tag = text.text.toString()
-            if(tag != null && tag != "") {
+            if (tag != null && tag != "") {
                 TagList.tags.add(tag)
-                tagRecView.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+                tagRecView.layoutManager =
+                    LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
                 tagRecView.adapter = EditTagAdapter()
-            }
-            else{
+            } else {
 
             }
         }
@@ -165,11 +155,10 @@ class EventCreationActivity : AppCompatActivity() {
                     val newBeginTime = LocalDateTime.of(
                         year, month, day, hour, minute
                     )
-                    if(beginTime.isBefore(newBeginTime)){
+                    if (beginTime.isBefore(newBeginTime)) {
                         val duration = Duration.between(beginTime, newBeginTime)
                         setTimeSlotsBack(duration)
-                    }
-                    else{
+                    } else {
                         val duration = Duration.between(newBeginTime, beginTime)
                         setTimeSlotsForward(duration)
                     }
@@ -191,11 +180,10 @@ class EventCreationActivity : AppCompatActivity() {
                     val newBeginTime = LocalDateTime.of(
                         year, month, day, hour, minute
                     )
-                    if(beginTime.isBefore(newBeginTime)){
+                    if (beginTime.isBefore(newBeginTime)) {
                         val duration = Duration.between(beginTime, newBeginTime)
                         setTimeSlotsBack(duration)
-                    }
-                    else{
+                    } else {
                         val duration = Duration.between(newBeginTime, beginTime)
                         setTimeSlotsForward(duration)
                     }
@@ -225,14 +213,15 @@ class EventCreationActivity : AppCompatActivity() {
         }
 
     //when the start changes, we have to adjust the timeslots accordingly
-    fun setTimeSlotsBack(duration: Duration){
-        for(tslot in TimeSlotList.timeslots){
+    fun setTimeSlotsBack(duration: Duration) {
+        for (tslot in TimeSlotList.timeslots) {
             tslot.begin = tslot.begin.plusMinutes(duration.toMinutes())
             tslot.end = tslot.end.plusMinutes(duration.toMinutes())
         }
     }
-    fun setTimeSlotsForward(duration: Duration){
-        for(tslot in TimeSlotList.timeslots){
+
+    fun setTimeSlotsForward(duration: Duration) {
+        for (tslot in TimeSlotList.timeslots) {
             tslot.begin = tslot.begin.minusMinutes(duration.toMinutes())
             tslot.end = tslot.end.minusMinutes(duration.toMinutes())
         }
