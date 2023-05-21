@@ -1,15 +1,11 @@
 package at.ac.univie.hci.ProjectM3.view.event
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.util.AttributeSet
 import android.view.LayoutInflater
-import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.cardview.widget.CardView
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
@@ -25,7 +21,6 @@ class EventDetailsView(
 ) : CardView(context, attrs) {
     var image: ImageView
     var eventName: TextView
-    var gpsLocation: ImageButton
     var genreTags: TextView
     var eventDescription: TextView
     var timeSlotRecycler: RecyclerView
@@ -34,7 +29,6 @@ class EventDetailsView(
         LayoutInflater.from(context).inflate(R.layout.event_details_card_view, this, true)
         image = findViewById(R.id.EventImage)
         eventName = findViewById(R.id.EventName)
-        gpsLocation = findViewById(R.id.GpsLocation)
         genreTags = findViewById(R.id.GenreTags)
         eventDescription = findViewById(R.id.EventDescription)
         timeSlotRecycler = findViewById(R.id.TimeSlotRecycler)
@@ -47,23 +41,6 @@ class EventDetailsView(
         image.setImageBitmap(event.image)
 
         eventName.text = event.name
-
-        if (event.location.latitude != null && event.location.longitude != null) {
-            gpsLocation.setOnClickListener {
-                val uri =
-                    Uri.parse("geo:" + event.location.latitude + "," + event.location.longitude + "?z=15")
-                val intent = Intent(Intent.ACTION_VIEW, uri)
-                intent.setPackage("com.google.android.apps.maps")
-                context.startActivity(intent)
-            }
-        } else {
-            gpsLocation.setImageDrawable(
-                ContextCompat.getDrawable(
-                    context,
-                    R.drawable.location_not_found
-                )
-            )
-        }
 
         var genreTagsText = String()
         var first = true

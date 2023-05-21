@@ -26,8 +26,11 @@ import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotCreateActivity
+<<<<<<< HEAD
 import com.google.android.gms.maps.model.LatLng
 import java.time.Duration
+=======
+>>>>>>> origin/main
 import java.time.LocalDateTime
 import java.util.Calendar
 import java.util.LinkedList
@@ -91,18 +94,21 @@ class EventCreationActivity : AppCompatActivity() {
             //it is important to check for a good name and that at least some form of address is given
             if (name != null && name != "" && address != null && address != "") {
                 val event = Event(
-                    UserData.user.eventOrganizerProfile,
+                    UserData.user,
                     image,
                     name,
+<<<<<<< HEAD
                     TagList.tags,
                     LatLng(.0, .0),
+=======
+                    tags,
+>>>>>>> origin/main
                     address,
                     descText,
                     beginTime,
                     end,
                     TimeSlotList.timeslots
                 )
-                UserData.user.eventOrganizerProfile.myEvents.add(event)
                 TimeSlotList.timeslots.clear()
                 TagList.tags.clear()
                 finish()
@@ -147,7 +153,8 @@ class EventCreationActivity : AppCompatActivity() {
 
         //button to change the date the event starts at
         dateButton.setOnClickListener {
-            val dateDialog = DatePickerDialog(this,
+            val dateDialog = DatePickerDialog(
+                this,
                 DatePickerDialog.OnDateSetListener { view, pickedYear, pickedMonth, pickedDay ->
                     val beginTime = LocalDateTime.of(
                         year, month, day, hour, minute
