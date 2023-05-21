@@ -21,6 +21,7 @@ object AllArtists {
     private val facebook = mutableListOf<String>()
 
 
+    @Synchronized
     fun initialize(context: Context) {
 
         soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391&color=%23ff5500")
@@ -55,7 +56,6 @@ object AllArtists {
         pictures.add(BitmapFactory.decodeResource(context.resources, R.drawable.artistpicture1))
         pictures.add(BitmapFactory.decodeResource(context.resources, R.drawable.artistpicture2))
         pictures.add(BitmapFactory.decodeResource(context.resources, R.drawable.artistpicture3))
-        println("Pictures:" + pictures.size)
         for (i in 0 until 4) {
             val social = EnumMap<SocialMediaPlatform, String>(SocialMediaPlatform::class.java)
             if (soundcloud[i].isNotEmpty())
@@ -81,5 +81,6 @@ object AllArtists {
                 )
             )
         }
+        println("Artists done!")
     }
 }

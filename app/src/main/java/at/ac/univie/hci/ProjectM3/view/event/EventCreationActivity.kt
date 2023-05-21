@@ -82,7 +82,7 @@ class EventCreationActivity : AppCompatActivity() {
             //it is important to check for a good name and that at least some form of address is given
             if (name != null && name != "" && address != null && address != "") {
                 val event = Event(
-                    UserData.user.eventOrganizerProfile,
+                    UserData.user,
                     image,
                     name,
                     tags,
@@ -93,7 +93,6 @@ class EventCreationActivity : AppCompatActivity() {
                     end,
                     TimeSlotList.timeslots
                 )
-                UserData.user.eventOrganizerProfile.myEvents.add(event)
                 TimeSlotList.timeslots.clear()
                 finish()
             } else {
@@ -123,7 +122,8 @@ class EventCreationActivity : AppCompatActivity() {
             resultLauncher.launch(intent)
         }
         dateButton.setOnClickListener {
-            val dateDialog = DatePickerDialog(this,
+            val dateDialog = DatePickerDialog(
+                this,
                 DatePickerDialog.OnDateSetListener { view, pickedYear, pickedMonth, pickedDay ->
                     year = pickedYear
                     month = pickedMonth
