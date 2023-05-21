@@ -28,17 +28,19 @@ class RegisterActivity : AppCompatActivity(), RegistrationViewInterface {
         val organiserLoginButton = findViewById<Button>(R.id.buttonOrganiserLoginReg)
         val backButton = findViewById<ImageButton>(R.id.backButtonRegister)
         val contr = RegistrationController(this)
+        //clicked if user wants to register with given values, controller takes according action
         regButton.setOnClickListener {
             (contr).onRegistration(
                 uNameView.text.toString(),
                 passView.text.toString().trim()
             )
         }
+        //if user is registered they can log in with this new data as either artist or organiser
         artistLoginButton.setOnClickListener {
             val uName = uNameView.text.toString()
             UserData.username = uName
             UserData.user = User(username=uName)
-            AllSavedUsers.users[uName] = UserData.user
+            UserData.user = AllSavedUsers.users[uName]!!
             //Todo open next activity
             val intent = Intent(this, SideBarNavigationDrawer::class.java)
             startActivity(intent)
@@ -49,11 +51,13 @@ class RegisterActivity : AppCompatActivity(), RegistrationViewInterface {
             UserData.user = AllSavedUsers.users[uName]!!
             //Todo open next activity
         }
+        //button to leave activity
         backButton.setOnClickListener {
             finish()
         }
     }
 
+    //used if registration failed
     override fun registrationFailure(message: String) {
         val messageView = findViewById<TextView>(R.id.textViewRegMessage)
         messageView.visibility = View.VISIBLE
@@ -61,6 +65,7 @@ class RegisterActivity : AppCompatActivity(), RegistrationViewInterface {
         messageView.text = message
     }
 
+    //used if registration worked
     override fun registrationSuccess() {
         val viewList = LinkedList<View>()
         viewList.add(findViewById<EditText>(R.id.editTextUNameRegister))
@@ -71,6 +76,7 @@ class RegisterActivity : AppCompatActivity(), RegistrationViewInterface {
         val artistLoginButton = findViewById<Button>(R.id.buttonArtistLoginReg)
         val organiserLoginButton = findViewById<Button>(R.id.buttonOrganiserLoginReg)
         val messageView = findViewById<TextView>(R.id.textViewRegMessage)
+        //making all now needless views invisible and showing only the new possible buttons
         for (view: View in viewList) {
             view.visibility = View.GONE
         }

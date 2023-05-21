@@ -29,6 +29,7 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
     override fun onBindViewHolder(holder: TimeSlotAdapter.TimeSlotViewHolder, position: Int) {
         holder.eventName.text = eventName
 
+        //formats time as String based on LocalDateTime Library Methods
         holder.date.text = timeSlots[position].begin.toLocalDate().format(
             DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
                 Locale.GERMANY
@@ -51,8 +52,10 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
             holder.applyCancelButton.setBackgroundResource(R.color.red)
         }
 
+        // updates timeslot status (graphically)
         updateTimeslot(holder, position)
 
+        //Adds/Removes applicants from timeslot applicant list
         holder.applyCancelButton.setOnClickListener {
             if (timeSlots[position].applicants.contains(myArtist)) {
                 timeSlots[position].applicants.remove(myArtist)

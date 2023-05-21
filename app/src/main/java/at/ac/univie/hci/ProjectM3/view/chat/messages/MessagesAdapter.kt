@@ -17,6 +17,7 @@ class MessagesAdapter(val chatLog: MutableList<Message>) :
     val received = 2
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        //switch between viewholder creation method based on viewType, based on getItemViewType function
         if (viewType == my) {
             return MyMessageViewHolder(
                 LayoutInflater.from(parent.context).inflate(R.layout.my_message, parent, false)
@@ -29,6 +30,7 @@ class MessagesAdapter(val chatLog: MutableList<Message>) :
         }
     }
 
+    //function switches between id for viewholder type based on who sent the message
     override fun getItemViewType(position: Int): Int {
         val currentMessage = chatLog[position]
 
@@ -43,6 +45,7 @@ class MessagesAdapter(val chatLog: MutableList<Message>) :
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
+        //implements different bind strategy based on viewholder type
         if (holder.javaClass == MyMessageViewHolder::class.java) {
             val viewHolder = holder as MyMessageViewHolder
             viewHolder.messageText.text = chatLog[position].content
