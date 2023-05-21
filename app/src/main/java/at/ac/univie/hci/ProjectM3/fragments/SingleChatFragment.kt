@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.view.chat
+package at.ac.univie.hci.ProjectM3.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
