@@ -26,12 +26,14 @@ object AllEvents {
 
     @Synchronized
     fun initialize(context: Context) {
+        //load event pictures as bitmaps
         eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event0))
         eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event1))
         eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event2))
         eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event3))
         eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event4))
 
+        //create events with pre-initialized users as organizers
         for (organizer in AllSavedUsers.users.values) {
             val limit = Random.nextInt(5)
             for (i in 0 until limit) {
@@ -57,6 +59,8 @@ object AllEvents {
         println("Events done!")
     }
 
+
+    //function calculates event boundries and generates timeslots from them
     @Synchronized
     private fun calculateEventDurationAndTimeSlots() {
         eventDuration.clear()
@@ -74,6 +78,7 @@ object AllEvents {
             )
         )
 
+        //Code to resolve edgecase of the event taking longer than midnight
         if ((hour + duration) > 23) {
             betterDate.dayOfMonth.plus(1)
             eventDuration.add(
@@ -90,6 +95,7 @@ object AllEvents {
                 )
             )
         }
+        //creating timeslots with the duration of 1h
         var offset = 1L
         while (eventDuration[1].isAfter(eventDuration[0].plusHours(offset))) {
             for (i in 0 until Random.nextInt(7)) {

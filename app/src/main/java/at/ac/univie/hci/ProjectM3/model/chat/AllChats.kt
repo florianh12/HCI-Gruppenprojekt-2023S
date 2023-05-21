@@ -21,40 +21,51 @@ object AllChats {
     val fakeGenerator = Faker()
 
     fun initialize() {
+        //creates non-empty example chats with lorem ipsum like text
         for (event in AllEvents.events)
             createChatWithContent(event)
         println("Chats done!")
     }
 
     fun createChatWithContent(event: Event) {
-
+        // find all artists participating in the event without duplicates
         val artists = mutableListOf<Artist>()
         for (timeSlot in event.timeSlots) {
             for (applicant in timeSlot.applicants)
                 if (!artists.contains(applicant)) {
                     artists.add(applicant)
                 }
+            //find the corresponding User profiles and create chats between them and the organizer
             for (artist in AllSavedUsers.users.values.filter { user -> artists.contains(user.artistProfile) }) {
+                //generate chatter list
                 val chatters = mutableListOf<Chatter>()
                 chatters.add(Chatter(artist))
                 chatters.add(Chatter(event.organizer))
+                //generate message log
                 val messages = mutableListOf<Message>()
-                var lastMessage = generatePastDate(null)
+                var lastMessage = generateMessageDate(null)
                 for (i in 0 until Random.nextInt(10)) {
-                    lastMessage = generatePastDate(lastMessage)
+                    lastMessage = generateMessageDate(lastMessage)
+                    val from = if (Random.nextBoolean()) artist else event.organizer
                     messages.add(
                         Message(
                             lastMessage, fakeGenerator.lorem().paragraph(
                                 Random.nextInt(5)
-                            ), if (Random.nextBoolean()) artist else event.organizer
+                            ), from
                         )
                     )
+                    // Increase unread messages for the chatter that didn't write it
+                    for (chatter in chatters)
+                        if (!chatter.user.username.equals(from.username))
+                            chatter.unreadMessages++
+
                 }
                 chats.add(Chat(chatters, event, messages))
             }
         }
     }
 
+    //utility function, that is supposed to help create a new chat
     fun createEmptyChat(artist: User, event: Event): Chat {
         val participants = mutableListOf<Chatter>()
         participants.add(Chatter(artist))
@@ -64,7 +75,8 @@ object AllChats {
         return chat
     }
 
-    fun generatePastDate(last: LocalDateTime?): LocalDateTime {
+    fun generateMessageDate(last: LocalDateTime?): LocalDateTime {
+        //create date, that is more recent than the last
         if (last == null) {
             val date = fakeGenerator.date().past(365, TimeUnit.DAYS)
             val hour = Random.nextInt(24)
