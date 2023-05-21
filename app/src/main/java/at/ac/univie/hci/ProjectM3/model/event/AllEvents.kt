@@ -2,6 +2,10 @@ package at.ac.univie.hci.ProjectM3.model.event
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.artist.AllArtists
+import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.eventorganizer.AllEventOrganizers
 import com.github.javafaker.Faker
@@ -18,10 +22,16 @@ object AllEvents {
     private val fakeGenerator = Faker()
     private val eventDuration = mutableListOf<LocalDateTime>()
     private val timeSlots = mutableListOf<TimeSlot>()
+    private val latLngs = mutableListOf<LatLng>()
 
     fun initialize(context: Context) {
+        eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event0))
+        eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event1))
+        eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event2))
+        eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event3))
+        eventImages.add(BitmapFactory.decodeResource(context.resources, R.drawable.event4))
         for (organizer in AllEventOrganizers.organizers) {
-            for (i in 0 until Random.nextInt(10)) {
+            for (i in 0 until Random.nextInt(5)) {
                 val genres = mutableListOf<String>()
                 calculateEventDurationAndTimeSlots()
                 for (j in 0 until Random.nextInt(10))
@@ -32,18 +42,19 @@ object AllEvents {
                         eventImages[Random.nextInt(eventImages.size)],
                         fakeGenerator.funnyName().name(),
                         genres,
-                        LatLng(.0, .0),
+                        latLngs[Random.nextInt(latLngs.size)],
                         fakeGenerator.address().fullAddress(),
                         fakeGenerator.lorem().paragraph(Random.nextInt(5)),
                         eventDuration[0], eventDuration[1],
-                        timeSlots
+                        timeSlots.toList()
                     )
                 )
+                organizer.myEvents.add(events[(events.size - 1)])
             }
         }
     }
 
-    fun calculateEventDurationAndTimeSlots() {
+    private fun calculateEventDurationAndTimeSlots() {
         eventDuration.clear()
         timeSlots.clear()
         val date = fakeGenerator.date().future(365, TimeUnit.DAYS)
@@ -73,12 +84,16 @@ object AllEvents {
         val offset = 1L
         while (eventDuration[1].isAfter(eventDuration[0].plusHours(offset))) {
             for (i in 0 until Random.nextInt(7)) {
+                val applicants = mutableListOf<Artist>()
+                val min = Random.nextInt(AllArtists.artists.size)
+                for (j in min until Random.nextInt(min, AllArtists.artists.size))
+                    applicants.add(AllArtists.artists[i])
                 timeSlots.add(
                     TimeSlot(
                         eventDuration[0].plusHours(offset - 1),
                         eventDuration[0].plusHours(offset),
                         Random.nextInt(250),
-                        mutableListOf(),
+                        applicants,
                         null
                     )
                 )

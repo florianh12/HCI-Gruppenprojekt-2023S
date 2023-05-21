@@ -8,9 +8,8 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import at.ac.univie.hci.ProjectM3.R
-import at.ac.univie.hci.ProjectM3.fragments.SideBarNavigationDrawer
 import at.ac.univie.hci.ProjectM3.controller.login.LoginController
-import at.ac.univie.hci.ProjectM3.model.artist.AllArtists
+import at.ac.univie.hci.ProjectM3.fragments.SideBarNavigationDrawer
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.organizer.calendar.OrganizerEventView
@@ -18,7 +17,7 @@ import at.ac.univie.hci.ProjectM3.view.organizer.calendar.OrganizerEventView
 class MainActivity : AppCompatActivity(), LoginViewInterface {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        AllArtists.initialize(this)
+        AllSavedUsers.initialize(this)
         setContentView(R.layout.activity_main)
         val uNameView = findViewById<EditText>(R.id.editTextUsername)
         val passView = findViewById<EditText>(R.id.editTextTextPassword)

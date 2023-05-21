@@ -1,0 +1,84 @@
+package at.ac.univie.hci.ProjectM3.view.event.timeslots
+
+import android.os.Build
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.View
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageButton
+import android.widget.TextView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.artist.Artist
+import at.ac.univie.hci.ProjectM3.model.artist.SocialMediaPlatform
+import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
+import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
+import at.ac.univie.hci.ProjectM3.model.user.UserData
+import java.sql.Time
+import java.time.LocalDateTime
+import java.util.EnumMap
+import java.util.LinkedList
+
+class TimeSlotCreateActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.time_slot_create)
+
+        var currentMaxtime = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableExtra("StartTime", LocalDateTime::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra("StartTime")
+        }
+        if(currentMaxtime == null)
+            finish()
+
+        for(slot in TimeSlotList.timeslots){
+            if(slot.end.isAfter(currentMaxtime)){
+                currentMaxtime = slot.end
+            }
+        }
+
+        val length = findViewById<EditText>(R.id.editTextLengthTCreate)
+        val salary = findViewById<EditText>(R.id.editTextLengthTCreate)
+        val addButton = findViewById<Button>(R.id.addButtonTCreate)
+        val backButton = findViewById<ImageButton>(R.id.backButtonCreateT)
+        val recView = findViewById<RecyclerView>(R.id.currentSlotsRecView)
+        recView.layoutManager = LinearLayoutManager(this)
+        recView.adapter = EditTimeSlotAdapter()
+
+        //adding a Timeslot and reloading the RecyclerView
+        addButton.setOnClickListener{
+            val slotLength = Integer.parseInt(length.text.toString())
+            val newEnd = currentMaxtime!!.plusMinutes(slotLength.toLong())
+            val sal = salary.text.toString().toDouble()
+            if(slotLength != null && sal != null) {
+                TimeSlotList.timeslots.add(
+                    TimeSlot(
+                        currentMaxtime!!,
+                        newEnd,
+                        sal,
+                        LinkedList<Artist>(),
+                        null
+                    )
+                )
+
+                recView.layoutManager = LinearLayoutManager(this)
+                recView.adapter = EditTimeSlotAdapter()
+
+                currentMaxtime = newEnd
+            }
+            else{
+                val errorText = findViewById<TextView>(R.id.errorTextTScreate)
+                errorText.visibility = View.VISIBLE
+            }
+        }
+        backButton.setOnClickListener{
+            finish()
+        }
+
+
+    }
+}
