@@ -5,8 +5,8 @@ import java.time.LocalDateTime
 
 
 data class TimeSlot(
-    val begin: LocalDateTime = LocalDateTime.now(),
-    val end: LocalDateTime = LocalDateTime.now(),
+    var begin: LocalDateTime = LocalDateTime.now(),
+    var end: LocalDateTime = LocalDateTime.now(),
     val salary: Double = .0,
     val applicants: MutableList<Artist> = mutableListOf(),
     var takenBy: Artist? = null
