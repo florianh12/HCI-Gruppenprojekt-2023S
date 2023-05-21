@@ -101,7 +101,7 @@ object AllEvents {
         //creating timeslots with the duration of 1h
         var offset = 1L
         while (eventDuration[1].isAfter(eventDuration[0].plusHours(offset))) {
-            for (i in 0 until Random.nextInt(7)) {
+            for (i in 0 until Random.nextInt(1, 7)) {
                 val applicants = mutableListOf<Artist>()
                 val min = Random.nextInt(AllArtists.artists.size)
                 for (j in min until Random.nextInt(min, AllArtists.artists.size))

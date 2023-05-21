@@ -12,34 +12,37 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <ImageButton
-            android:id="@+id/BackButton"
-            android:layout_width="wrap_content"
+        <FrameLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:layout_marginLeft="10dp"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentStart="true"
-            android:background="@drawable/transparent"
-            app:srcCompat="@drawable/back_arrow" />
+            android:id="@+id/Frame">
 
-        <ImageView
-            android:id="@+id/EventImage"
-            android:layout_width="300dp"
-            android:layout_height="300dp"
-            android:layout_above="@id/EventImage"
+            <ImageView
+                android:id="@+id/EventImage"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                android:layout_gravity="center"
+                android:scaleType="centerInside"
+                app:srcCompat="@drawable/eventpictureplaceholder" />
 
-            android:layout_alignParentStart="true"
-            android:layout_alignParentEnd="true"
-            android:scaleType="centerInside"
-            app:srcCompat="@drawable/eventpictureplaceholder" />
+            <ImageButton
+                android:id="@+id/BackButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/back_button_background"
+                app:srcCompat="@drawable/back_arrow" />
+
+        </FrameLayout>
+
 
         <!--Seperates Name and Tags from Description-->
         <androidx.cardview.widget.CardView
             android:id="@+id/EventNameAndTags"
             android:layout_width="360dp"
             android:layout_height="120dp"
-            android:layout_below="@+id/EventImage"
+            android:layout_below="@+id/Frame"
             app:cardCornerRadius="10dp"
             android:backgroundTint="@color/gray_400"
 
