@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.view.organizer.calendar.event
+package at.ac.univie.hci.ProjectM3.view.event.calendar
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -8,9 +8,15 @@ import at.ac.univie.hci.ProjectM3.model.event.Event
 
 /**
  * Adapter for the events on a given day in the calendar
+ * @author Philipp Steininger
+ *
  * @param eventsOnDay List of all events, which the are relevant to the user on the given day
+ * @param artistCalendar True, if calendar is used in the artist calendar. Is necessary to link to correct page on click
  */
-class EventCalenderDayAdapter(private val eventsOnDay: List<Event>) :
+class EventCalenderDayAdapter(
+    private val eventsOnDay: List<Event>,
+    private val artistCalendar: Boolean
+) :
     RecyclerView.Adapter<EventCalenderDayViewHolder>() {
 
     /**
@@ -43,7 +49,11 @@ class EventCalenderDayAdapter(private val eventsOnDay: List<Event>) :
         // Set the on click listener to show the detail view of the event
         holder.view.setOnClickListener {
             val event = eventsOnDay[position]
-            //TODO: Start Activity
+            if (artistCalendar) {
+                //TODO: Start Activity Artist
+            } else {
+                //TODO: Start Activity Organizer
+            }
         }
     }
 }

@@ -7,17 +7,19 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
-import at.ac.univie.hci.ProjectM3.model.event.UserDateEventHolder
 import at.ac.univie.hci.ProjectM3.model.user.UserData
+import at.ac.univie.hci.ProjectM3.view.event.calendar.CalendarAdapter
+import at.ac.univie.hci.ProjectM3.view.event.calendar.CalenderView
 import java.time.LocalDate
 import java.time.YearMonth
-import java.time.format.DateTimeFormatter
+import kotlin.streams.toList
 
 /**
  * Calender inspired by https://www.youtube.com/watch?v=Ba0Q-cK1fJo
  */
-class OrganizerEventView : AppCompatActivity() {
+class OrganizerEventView : AppCompatActivity(), CalenderView {
     lateinit var monthYear: TextView
     lateinit var calender: RecyclerView
     lateinit var date: LocalDate
@@ -35,31 +37,18 @@ class OrganizerEventView : AppCompatActivity() {
         val daysInMonth = daysInMonth(date)
 
         val adapter =
-            OrganizerCalendarAdapter(daysInMonth, date.withDayOfMonth(1).dayOfWeek.value - 1)
+            CalendarAdapter(daysInMonth, date.withDayOfMonth(1).dayOfWeek.value - 1, false)
         val layoutManager = GridLayoutManager(applicationContext, 7)
         calender.layoutManager = layoutManager
         calender.adapter = adapter
     }
 
-    private fun daysInMonth(date: LocalDate): Map<String, List<Event>> {
-        val yearMonth = YearMonth.from(date)
-        val daysInMonth = yearMonth.lengthOfMonth()
-        val dailyEvents = UserDateEventHolder.events[UserData.username]?.filterKeys {
-            YearMonth.from(it) == yearMonth
-        }?.mapKeys { it.key.dayOfMonth.toString() }
-        val dailyEventsNotNull = dailyEvents?.toMutableMap() ?: mutableMapOf()
-        for (i in 1..daysInMonth) {
-            dailyEventsNotNull[i.toString()] ?: kotlin.run {
-                dailyEventsNotNull[i.toString()] = listOf()
-            }
-        }
 
-        return dailyEventsNotNull
-    }
-
-    private fun monthYearFromDate(date: LocalDate): String {
-        val formatter: DateTimeFormatter = DateTimeFormatter.ofPattern("MMMM.yyyy")
-        return date.format(formatter)
+    override fun getDailyEvents(yearMonth: YearMonth?): Map<String, List<Event>> {
+        val eventsInMonth = AllEvents.events.stream()
+            .filter { it.organizer.username == UserData.username && YearMonth.from(it.begin) == yearMonth }
+            .toList()
+        return eventsInMonth.groupBy { it.begin.dayOfMonth.toString() }
     }
 
     fun previousMonthClicked(view: View) {
