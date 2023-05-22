@@ -3,7 +3,7 @@
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
+    android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     android:elevation="8dp"
@@ -26,11 +26,11 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentTop="true"
                 android:layout_alignParentEnd="true"
+                android:clickable="true"
+                android:visibility="invisible"
                 app:icon="@android:drawable/ic_menu_edit"
                 app:iconGravity="end"
-                android:clickable="true"
-                app:shapeAppearanceOverlay="@style/TopRightCornerEdit"
-                android:visibility="invisible" />
+                app:shapeAppearanceOverlay="@style/TopRightCornerEdit" />
 
             <ImageView
                 android:id="@+id/profilePictureView"
@@ -47,22 +47,42 @@
         </RelativeLayout>
 
 
-        <TextView
-            android:id="@+id/artistName"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/artistNameLayout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/layoutPicture"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentEnd="true"
-            android:text="ArtistName"
-            android:textAlignment="center"
-            android:textSize="24sp" />
+            android:gravity="center_horizontal"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/artistName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:inputType="text"
+                android:text="ArtistName"
+                android:textAlignment="center"
+                android:textSize="24sp" />
+
+            <ImageButton
+                android:id="@+id/editArtistName"
+                android:layout_width="32sp"
+                android:layout_height="32sp"
+                android:backgroundTint="@color/white"
+                android:scaleType="centerCrop"
+                android:visibility="gone"
+                app:srcCompat="@drawable/edit" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/artistGenres"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/artistName"
+            android:layout_below="@+id/artistNameLayout"
             android:layout_alignParentStart="true"
             android:layout_alignParentEnd="true"
             android:text="Genres"
@@ -84,11 +104,11 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentTop="true"
                 android:layout_alignParentEnd="true"
+                android:clickable="true"
+                android:visibility="gone"
                 app:icon="@android:drawable/ic_menu_edit"
                 app:iconGravity="end"
-                android:clickable="true"
-                app:shapeAppearanceOverlay="@style/TopRightCornerEdit"
-                android:visibility="gone" />
+                app:shapeAppearanceOverlay="@style/TopRightCornerEdit" />
 
             <WebView
                 android:id="@+id/soundcloudWebView"
@@ -117,11 +137,11 @@
 
                 <EditText
                     android:id="@+id/soundcloudEdit"
-                    android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
-                    android:inputType="textNoSuggestions"
-                    android:hint="API ID here" />
+                    android:layout_weight="1"
+                    android:hint="API ID here"
+                    android:inputType="textNoSuggestions" />
 
                 <ImageButton
                     android:id="@+id/confirmSCEdit"

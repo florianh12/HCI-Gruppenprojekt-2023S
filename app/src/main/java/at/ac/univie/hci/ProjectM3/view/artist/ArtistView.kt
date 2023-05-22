@@ -11,7 +11,9 @@ import android.view.View
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.ImageButton
+import android.widget.TextView
 import androidx.cardview.widget.CardView
+import androidx.core.widget.addTextChangedListener
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.databinding.ArtistCardViewBinding
 import at.ac.univie.hci.ProjectM3.model.artist.Artist
@@ -47,6 +49,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         if (showEdit) {
             binding.editImage.visibility = View.VISIBLE
             binding.editSoundcloud.visibility = View.VISIBLE
+            binding.editArtistName.visibility = View.VISIBLE
         }
     }
 
@@ -60,7 +63,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         }
 
         artist.profileImg?.let { binding.profilePictureView.setImageBitmap(artist.profileImg) }
-        binding.artistName.text = artist.name
+        binding.artistName.setText(artist.name, TextView.BufferType.EDITABLE)
         binding.artistGenres.text = artist.genres.joinToString(separator = "/")
 
         artist.soundcloudPreviewLink?.let {
@@ -108,6 +111,11 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         binding.editSoundcloud.setOnClickListener {
             if (binding.editSoundcloudBox.visibility == GONE) {
                 binding.editSoundcloudBox.visibility = VISIBLE
+                if (artist.soundcloudPreviewLink != null)
+                    binding.soundcloudEdit.setText(
+                        artist.soundcloudPreviewLink!!.removePrefix("https%3A//api.soundcloud.com/tracks/"),
+                        TextView.BufferType.EDITABLE
+                    )
             } else {
                 binding.editSoundcloudBox.visibility = GONE
             }
@@ -132,6 +140,14 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
             artist.soundcloudPreviewLink = fullLink
             setSoundCloudLink(fullLink)
             binding.editSoundcloudBox.visibility = GONE
+        }
+        binding.editArtistName.setOnClickListener {
+            binding.artistName.clearFocus()
+            binding.artistName.isFocusableInTouchMode =
+                !binding.artistName.isFocusableInTouchMode
+        }
+        binding.artistName.addTextChangedListener {
+            artist.name = it.toString()
         }
     }
 
