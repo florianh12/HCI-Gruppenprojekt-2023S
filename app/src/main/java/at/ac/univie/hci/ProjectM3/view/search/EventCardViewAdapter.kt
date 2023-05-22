@@ -98,15 +98,21 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
         for (event in allEvents) {
             if (event.begin < FilterArgs.begin || event.end > FilterArgs.end)
                 continue
-            var containsGenre = false
-            for (genre in FilterArgs.genreTags) {
-                if (event.genreTags.any { it.lowercase().contains(genre.lowercase()) }) {
-                    containsGenre = true
-                    break
+
+            if (!FilterArgs.genreTagsAllSelected) {
+                var containsGenre = false
+                for ((genre, selected) in FilterArgs.genreTags) {
+                    if (!selected)
+                        continue
+
+                    if (event.genreTags.any { it.lowercase().contains(genre.lowercase()) }) {
+                        containsGenre = true
+                        break
+                    }
                 }
+                if (!containsGenre && FilterArgs.genreTags.isNotEmpty())
+                    continue
             }
-            if (!containsGenre && FilterArgs.genreTags.isNotEmpty())
-                continue
 
             if (event.timeSlots.any { it.salary < FilterArgs.salary_low_limit || it.salary > FilterArgs.salary_high_limit })
                 continue

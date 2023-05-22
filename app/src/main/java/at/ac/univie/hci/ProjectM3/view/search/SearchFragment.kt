@@ -47,15 +47,10 @@ class SearchFragment : Fragment() {
             v.findNavController().navigate(action)
         }
 
+        // Forces to filter- the list.
+        // Todo: this is a shitty workaround. fix this
+        adapter.filter("")
+
         return binding.root
-    }
-
-    // forces to filter the list again, after coming back from FiltersFragment
-    override fun onResume() {
-        super.onResume()
-
-        val adapter = binding.searchResultsRecyclerView.adapter as EventCardViewAdapter
-        val searchText = binding.searchboxForEvents.query.toString()
-        adapter.filter(searchText)
     }
 }

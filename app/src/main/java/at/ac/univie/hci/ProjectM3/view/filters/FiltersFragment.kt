@@ -4,8 +4,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.CheckBox
 import androidx.fragment.app.Fragment
 import androidx.navigation.findNavController
+import androidx.recyclerview.widget.LinearLayoutManager
 import at.ac.univie.hci.ProjectM3.databinding.FragmentFiltersBinding
 
 class FiltersFragment : Fragment() {
@@ -25,6 +27,14 @@ class FiltersFragment : Fragment() {
         binding.buttonDateBegin.setOnClickListener(DatePickerListener(requireContext(), binding.buttonDateBegin))
         binding.buttonDateEnd.setOnClickListener(DatePickerListener(requireContext(), binding.buttonDateEnd))
 
+        val adapter = GenreAdapter()
+        binding.recyclerViewGenres.adapter = adapter
+        binding.recyclerViewGenres.layoutManager = LinearLayoutManager(requireContext())
+
+        binding.checkBoxAllGenres.setOnCheckedChangeListener() { _, checked ->
+            adapter.setDisableItems(checked)
+        }
+
         binding.buttonApply.setOnClickListener(::applyFilters)
 
         return binding.root
@@ -35,6 +45,8 @@ class FiltersFragment : Fragment() {
         binding.editTextMaximumPay.setText(FilterArgs.salary_high_limit.toString())
         binding.buttonDateBegin.text = DateStringConverter.localDateTimeToString(FilterArgs.begin)
         binding.buttonDateEnd.text = DateStringConverter.localDateTimeToString(FilterArgs.end)
+        binding.checkBoxAllGenres.isChecked = FilterArgs.genreTagsAllSelected
+        (binding.recyclerViewGenres.adapter as GenreAdapter).setDisableItems(FilterArgs.genreTagsAllSelected)
     }
 
     private fun applyFilters(v: View) {
@@ -48,6 +60,9 @@ class FiltersFragment : Fragment() {
 
         FilterArgs.begin = DateStringConverter.localDateTimeFromString(binding.buttonDateBegin.text.toString())
         FilterArgs.end = DateStringConverter.localDateTimeFromString(binding.buttonDateEnd.text.toString())
+
+        // genre filters are being applied directly.
+        FilterArgs.genreTagsAllSelected = binding.checkBoxAllGenres.isChecked
 
         val action = FiltersFragmentDirections.actionSearchFragment()
         v.findNavController().navigate(action)

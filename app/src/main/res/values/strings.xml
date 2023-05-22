@@ -43,5 +43,6 @@
     <string name="filters_minimum">Minimum:</string>
     <string name="filters_maximum">Maximum:</string>
     <string name="filters_genres">Genres:</string>
+    <string name="filters_all_genres">All genres</string>
     <string name="filters_apply">Filter anwenden</string>
 </resources>
