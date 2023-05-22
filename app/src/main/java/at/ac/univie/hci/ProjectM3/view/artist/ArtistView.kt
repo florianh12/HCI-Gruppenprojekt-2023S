@@ -8,6 +8,9 @@ import android.provider.MediaStore
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.ImageButton
 import androidx.cardview.widget.CardView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.databinding.ArtistCardViewBinding
@@ -37,12 +40,20 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
 
         if (showEdit) {
             binding.editImage.visibility = View.VISIBLE
+            binding.editSoundcloud.visibility = View.VISIBLE
         }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     fun setArtist(artist: Artist) {
         if (showEdit) {
+            binding.editSoundcloud.setOnClickListener {
+                if (binding.editSoundcloudBox.visibility == View.GONE) {
+                    binding.editSoundcloudBox.visibility = View.VISIBLE
+                } else {
+                    binding.editSoundcloudBox.visibility = View.GONE
+                }
+            }
             binding.editImage.setOnClickListener {
                 ImagePickActivityHolder.pickListener = object : ImagePickListener {
                     override fun imageSelected() {
@@ -57,6 +68,13 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
                 ImagePickActivityHolder.resultLauncher.launch(intent)
             }
 
+            binding.confirmSCEdit.setOnClickListener {
+                val fullLink =
+                    binding.lblSoundCloud.text.toString() + binding.soundcloudEdit.text.toString()
+                artist.soundcloudPreviewLink = fullLink
+                setSoundCloudLink(fullLink)
+                binding.editSoundcloudBox.visibility = View.GONE
+            }
         }
 
         artist.profileImg?.let { binding.profilePictureView.setImageBitmap(artist.profileImg) }
@@ -64,69 +82,63 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         binding.artistGenres.text = artist.genres.joinToString(separator = "/")
 
         artist.soundcloudPreviewLink?.let {
-            val html =
-                "<!DOCTYPE html><html> <head> <meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"target-densitydpi=high-dpi\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"stylesheet\" media=\"screen and (-webkit-device-pixel-ratio:1.5)\" href=\"hdpi.css\" /></head> <body style=\"background:black;margin:0 0 0 0; padding:0 0 0 0;\"> <iframe id=\"sc-widget " +
-                        "\" width=\"100%\" height=\"50%\"" +
-                        " src=\"https://w.soundcloud.com/player/?url=" + artist.soundcloudPreviewLink + "color=ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=true&amp;show_user=true&amp;show_reposts=false\" frameborder=\"no\" scrolling=\"no\"></iframe>" +
-                        "<script src=\"https://w.soundcloud.com/player/api.js\" type=\"text/javascript\"></script> </body> </html> "
-            binding.soundcloudWebView.visibility = View.VISIBLE
-            binding.soundcloudWebView.settings.javaScriptEnabled = true
-            binding.soundcloudWebView.settings.loadWithOverviewMode = true
-            binding.soundcloudWebView.settings.useWideViewPort = true
-            binding.soundcloudWebView.settings.mediaPlaybackRequiresUserGesture = false
-            binding.soundcloudWebView.loadDataWithBaseURL("", html, "text/html", "UTF-8", "")
+            setSoundCloudLink(artist.soundcloudPreviewLink!!)
         } ?: run {
-            binding.soundcloudWebView.visibility = View.GONE
+            if (!showEdit) {
+                binding.soundcloudWebView.visibility = View.GONE
+            }
         }
+        binding.soundcloudWebView.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                binding.layoutSoundcloud.requestLayout()
+            }
+        }
+        setupSocialMediaLink(
+            artist.socialMediaLinks[SocialMediaPlatform.SOUNDCLOUD],
+            binding.soundcloudLink
+        )
+        setupSocialMediaLink(
+            artist.socialMediaLinks[SocialMediaPlatform.SPOTIFY],
+            binding.spotifyLink
+        )
+        setupSocialMediaLink(
+            artist.socialMediaLinks[SocialMediaPlatform.YOUTUBE],
+            binding.youtubeLink
+        )
+        setupSocialMediaLink(
+            artist.socialMediaLinks[SocialMediaPlatform.INSTAGRAM],
+            binding.instagramLink
+        )
+        setupSocialMediaLink(
+            artist.socialMediaLinks[SocialMediaPlatform.FACEBOOK],
+            binding.facebookLink
+        )
+    }
 
-        artist.socialMediaLinks[SocialMediaPlatform.SOUNDCLOUD]?.let {
-            binding.soundcloudLink.setOnClickListener {
-                // Navigate to the social media link, if it is provided
-                goToURL(artist.socialMediaLinks[SocialMediaPlatform.SOUNDCLOUD]!!)
-            }
-        } ?: run {
-            // No link for social media provided, set the button invisible and unmanaged
-            binding.soundcloudLink.visibility = View.GONE
-        }
+    private fun setSoundCloudLink(link: String) {
+        val html =
+            "<!DOCTYPE html><html> <head> <meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"target-densitydpi=high-dpi\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"stylesheet\" media=\"screen and (-webkit-device-pixel-ratio:1.5)\" href=\"hdpi.css\" /></head> <body style=\"background:black;margin:0 0 0 0; padding:0 0 0 0;\"> <iframe id=\"sc-widget " +
+                    "\" width=\"100%\" height=\"50%\"" +
+                    " src=\"https://w.soundcloud.com/player/?url=" + link + "&color=ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false\" frameborder=\"no\" scrolling=\"no\"></iframe>" +
+                    "<script src=\"https://w.soundcloud.com/player/api.js\" type=\"text/javascript\"></script> </body> </html> "
+        binding.soundcloudWebView.settings.javaScriptEnabled = true
+        binding.soundcloudWebView.settings.loadWithOverviewMode = true
+        binding.soundcloudWebView.settings.useWideViewPort = true
+        binding.soundcloudWebView.settings.mediaPlaybackRequiresUserGesture = false
+        binding.soundcloudWebView.loadDataWithBaseURL("", html, "text/html", "UTF-8", "")
+    }
 
-        artist.socialMediaLinks[SocialMediaPlatform.SPOTIFY]?.let {
-            binding.spotifyLink.setOnClickListener {
+    private fun setupSocialMediaLink(link: String?, button: ImageButton) {
+        link?.let {
+            button.setOnClickListener {
                 // Navigate to the social media link, if it is provided
-                goToURL(artist.socialMediaLinks[SocialMediaPlatform.SPOTIFY]!!)
+                goToURL(link!!)
             }
         } ?: run {
             // No link for social media provided, set the button invisible and unmanaged
-            binding.spotifyLink.visibility = View.GONE
+            button.visibility = GONE
         }
-
-        artist.socialMediaLinks[SocialMediaPlatform.YOUTUBE]?.let {
-            binding.youtubeLink.setOnClickListener {
-                // Navigate to the social media link, if it is provided
-                goToURL(artist.socialMediaLinks[SocialMediaPlatform.YOUTUBE]!!)
-            }
-        } ?: run {
-            // No link for social media provided, set the button invisible and unmanaged
-            binding.youtubeLink.visibility = View.GONE
-        }
-        artist.socialMediaLinks[SocialMediaPlatform.INSTAGRAM]?.let {
-            binding.instagramLink.setOnClickListener {
-                // Navigate to the social media link, if it is provided
-                goToURL(artist.socialMediaLinks[SocialMediaPlatform.INSTAGRAM]!!)
-            }
-        } ?: run {
-            // No link for social media provided, set the button invisible and unmanaged
-            binding.instagramLink.visibility = View.GONE
-        }
-        artist.socialMediaLinks[SocialMediaPlatform.FACEBOOK]?.let {
-            binding.facebookLink.setOnClickListener {
-                // Navigate to the social media link, if it is provided
-                goToURL(artist.socialMediaLinks[SocialMediaPlatform.FACEBOOK]!!)
-            }
-        } ?: run {
-            // No link for social media provided, set the button invisible and unmanaged
-            binding.facebookLink.visibility = View.GONE
-        }
-
     }
 
     /**
