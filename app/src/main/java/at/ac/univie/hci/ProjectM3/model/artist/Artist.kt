@@ -13,11 +13,11 @@ import java.util.EnumMap
  *
  */
 data class Artist(
-    var name: String = "Name",
-    val genres: MutableList<String> = mutableListOf(),
+    var name: String,
+    var genres: MutableList<String> = mutableListOf(),
     var profileImg: Bitmap? = null,
-    val soundcloudPreviewLink: String? = null,
-    val socialMediaLinks: EnumMap<SocialMediaPlatform, String> = EnumMap<SocialMediaPlatform, String>(
+    var soundcloudPreviewLink: String? = null,
+    var socialMediaLinks: EnumMap<SocialMediaPlatform, String> = EnumMap<SocialMediaPlatform, String>(
         SocialMediaPlatform::class.java
     )
 )

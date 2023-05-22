@@ -3,8 +3,8 @@ package at.ac.univie.hci.ProjectM3.model.user
 import at.ac.univie.hci.ProjectM3.model.artist.Artist
 
 data class User(
-    var username: String = "Username",
-    val artistProfile: Artist = Artist()
+    var username: String,
+    val artistProfile: Artist
 ) {
     override fun equals(other: Any?): Boolean {
         if (other is User) {

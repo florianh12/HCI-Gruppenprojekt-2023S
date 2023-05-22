@@ -3,4 +3,10 @@
     <style name="Widget.Theme.M3_HCI_Project.MyView" parent="Theme.MaterialComponents.Light.DarkActionBar">
         <item name="android:background">@color/gray_400</item>
     </style>
+
+    <style name="TopRightCornerEdit" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">0dp</item>
+        <item name="cornerSizeBottomLeft">80%</item>
+    </style>
 </resources>
