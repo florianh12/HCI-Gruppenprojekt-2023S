@@ -10,8 +10,4 @@ data class TimeSlot(
     val salary: Double = .0,
     val applicants: MutableList<Artist> = mutableListOf(),
     var takenBy: Artist? = null
-) {
-    init {
-        applicants.add(Artist())
-    }
-}
+)

@@ -1,30 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:layout_marginTop="10dp"
+    android:background="@color/white"
+    app:cardCornerRadius="8dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <ImageView
-            android:id="@+id/EventImage"
-            android:layout_width="300dp"
-            android:layout_height="300dp"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentEnd="true"
-            android:scaleType="centerInside"
-            app:srcCompat="@drawable/eventpictureplaceholder" />
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/Frame">
+
+            <ImageView
+                android:id="@+id/EventImage"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_gravity="center"
+                android:scaleType="centerCrop"
+                app:srcCompat="@drawable/eventpictureplaceholder" />
+
+            <ImageButton
+                android:id="@+id/BackButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/back_button_background"
+                app:srcCompat="@drawable/back_arrow" />
+
+        </FrameLayout>
 
 
+        <!--Seperates EventInfos from TimeSlot Recycler-->
         <androidx.cardview.widget.CardView
             android:id="@+id/EventNameAndTags"
-            android:layout_width="360dp"
-            android:layout_height="120dp"
-            android:layout_below="@+id/EventImage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/Frame"
             app:cardCornerRadius="10dp"
             android:backgroundTint="@color/gray_400"
 
@@ -37,7 +55,7 @@
 
                 <TextView
                     android:id="@+id/EventName"
-                    android:layout_width="330dp"
+                    android:layout_width="match_parent"
                     android:layout_height="50dp"
                     android:layout_marginStart="8dp"
                     android:layout_marginTop="8dp"
@@ -49,24 +67,12 @@
                     android:textSize="24sp"
                     android:textStyle="bold" />
 
-                <ImageButton
-                    android:id="@+id/GpsLocation"
-                    android:layout_width="58dp"
-                    android:layout_height="58dp"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_marginBottom="4dp"
-                    android:layout_toRightOf="@id/EventName"
-                    android:background="@drawable/transparent" />
-
                 <TextView
                     android:id="@+id/GenreTags"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:layout_below="@id/EventName"
                     android:layout_marginStart="4dp"
-                    android:layout_marginTop="4dp"
                     android:layout_marginEnd="4dp"
                     android:layout_marginBottom="4dp"
                     android:gravity="center"
@@ -74,51 +80,25 @@
                     android:textColor="@color/white"
                     android:textStyle="bold|italic" />
 
-            </RelativeLayout>
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/DescriptionCardView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/EventNameAndTags"
-            android:layout_marginTop="5dp"
-            app:cardCornerRadius="10dp"
-            android:backgroundTint="@color/gray_400">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:id="@+id/DescriptionHeader"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="15dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginBottom="10dp"
-                    android:text="@string/description_header"
-                    android:textColor="@color/gray_800"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
                 <TextView
                     android:id="@+id/EventDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/DescriptionHeader"
+                    android:layout_below="@id/GenreTags"
+                    android:layout_marginTop="5dp"
                     android:layout_marginLeft="7dp"
                     android:layout_marginBottom="5dp"
                     android:text="My very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description." />
 
-            </RelativeLayout>
 
+            </RelativeLayout>
         </androidx.cardview.widget.CardView>
 
+        <!--Lists the TimeSlots belonging to the event-->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/TimeSlotRecycler"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/DescriptionCardView" />
+            android:layout_height="match_parent"
+            android:layout_below="@id/EventNameAndTags" />
     </RelativeLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

@@ -9,13 +9,11 @@ import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import com.github.javafaker.Faker
-import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 import kotlin.random.Random
-import kotlin.time.Duration.Companion.days
-import kotlin.time.DurationUnit
 
 object AllEvents {
     val events = mutableListOf<Event>()
@@ -39,15 +37,19 @@ object AllEvents {
             for (i in 0 until limit) {
                 val genres = mutableListOf<String>()
                 calculateEventDurationAndTimeSlots()
+
                 val limit2 = Random.nextInt(10)
-                for (j in 0 until limit2)
-                    genres.add(fakeGenerator.music().genre())
+                for (j in 0 until limit2) {
+                    val genre = fakeGenerator.music().genre()
+                    if (!genres.contains(genre))
+                        genres.add(genre)
+                }
                 val event = Event(
                     organizer,
                     eventImages[Random.nextInt(eventImages.size)],
                     fakeGenerator.funnyName().name(),
                     genres,
-                    fakeGenerator.address().fullAddress(),
+                    fakeGenerator.address().streetAddress(),
                     fakeGenerator.lorem().paragraph(Random.nextInt(5)),
                     eventDuration[0], eventDuration[1],
                     timeSlots.toList()
@@ -65,12 +67,12 @@ object AllEvents {
     private fun calculateEventDurationAndTimeSlots() {
         eventDuration.clear()
         timeSlots.clear()
-        val date = fakeGenerator.date().future(365, TimeUnit.DAYS)
+        val date = fakeGenerator.date().future(30, TimeUnit.DAYS)
         val hour = Random.nextInt(24)
         val minute = (Random.nextInt(2)) * 30
         val duration = Random.nextInt(2, 7)
         val betterDate =
-            LocalDate.of(date.year, (date.month + 1), date.date.days.toInt(DurationUnit.DAYS))
+            date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
         eventDuration.add(
             LocalDateTime.of(
                 betterDate,
@@ -80,10 +82,9 @@ object AllEvents {
 
         //Code to resolve edgecase of the event taking longer than midnight
         if ((hour + duration) > 23) {
-            betterDate.dayOfMonth.plus(1)
             eventDuration.add(
                 LocalDateTime.of(
-                    betterDate,
+                    betterDate.plusDays(1L),
                     LocalTime.of((hour + duration - 23), minute % Random.nextInt(1, 3))
                 )
             )
@@ -98,11 +99,13 @@ object AllEvents {
         //creating timeslots with the duration of 1h
         var offset = 1L
         while (eventDuration[1].isAfter(eventDuration[0].plusHours(offset))) {
-            for (i in 0 until Random.nextInt(7)) {
+            for (i in 0 until Random.nextInt(1, 7)) {
                 val applicants = mutableListOf<Artist>()
                 val min = Random.nextInt(AllArtists.artists.size)
-                for (j in min until Random.nextInt(min, AllArtists.artists.size))
-                    applicants.add(AllArtists.artists[j])
+                val max = Random.nextInt(min, AllArtists.artists.size)
+                if (max > min)
+                    for (j in min until max)
+                        applicants.add(AllArtists.artists[j])
                 timeSlots.add(
                     TimeSlot(
                         eventDuration[0].plusHours(offset - 1),
@@ -115,5 +118,6 @@ object AllEvents {
             }
             offset++
         }
+
     }
 }

@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.view.search
+package at.ac.univie.hci.ProjectM3.view.event
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -15,17 +15,18 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-class EventCardViewAdapter(private val allEvents: List<Event>) : RecyclerView.Adapter<EventCardViewAdapter.ViewHolder>() {
-    private var filteredEvents= allEvents.toMutableList()
+class EventCardViewAdapter(private val allEvents: List<Event>) :
+    RecyclerView.Adapter<EventCardViewAdapter.ViewHolder>() {
+    private var filteredEvents = allEvents.toMutableList()
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val eventName : TextView
-        val date : TextView
-        val begin : TextView
-        val end : TextView
-        val addr : TextView
-        val averageSalary : TextView
-        val genreTags : TextView
+        val eventName: TextView
+        val date: TextView
+        val begin: TextView
+        val end: TextView
+        val addr: TextView
+        val averageSalary: TextView
+        val genreTags: TextView
 
         init {
             eventName = view.findViewById(R.id.EventName)
@@ -54,7 +55,9 @@ class EventCardViewAdapter(private val allEvents: List<Event>) : RecyclerView.Ad
 
         holder.date.text = event.begin.toLocalDate().format(
             DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
-                Locale.GERMANY))
+                Locale.GERMANY
+            )
+        )
 
         holder.begin.text = event.begin.format(DateTimeFormatter.ofPattern("HH:mm"))
 
@@ -63,20 +66,17 @@ class EventCardViewAdapter(private val allEvents: List<Event>) : RecyclerView.Ad
         holder.addr.text = event.address
 
         var average = 0.0
-        for(slot in event.timeSlots)
+        for (slot in event.timeSlots)
             average += slot.salary
-        if(event.timeSlots.isNotEmpty())
+        if (event.timeSlots.isNotEmpty())
             average /= event.timeSlots.size
 
-        var salaryText = String()
-        salaryText += average
-        salaryText += "€"
-        holder.averageSalary.text = salaryText
+        holder.averageSalary.text = String.format("%.2f €", average)
 
         var tagText = String()
         var first = true
         for (tag in event.genreTags)
-            if(first) {
+            if (first) {
                 tagText += tag
                 first = false
             } else

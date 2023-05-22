@@ -4,16 +4,15 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
-import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.databinding.FragmentEventBinding
 import at.ac.univie.hci.ProjectM3.view.event.EventFragmentArgs
 import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotAdapter
 
 class EventFragment : Fragment() {
@@ -36,7 +35,7 @@ class EventFragment : Fragment() {
         val eventId = args.eventId
 
         // get event from list
-        val event = AllEvents.events.find { it.id == eventId} !!
+        val event = AllEvents.events.find { it.id == eventId }!!
         setEvent(event)
 
         return binding.root
@@ -44,6 +43,10 @@ class EventFragment : Fragment() {
 
 
     private fun setEvent(event: Event) {
+        binding.BackButton.setOnClickListener {
+            requireActivity().supportFragmentManager.popBackStack()
+        }
+
         binding.EventImage.setImageBitmap(event.image)
         binding.EventName.text = event.name
 
@@ -60,6 +63,7 @@ class EventFragment : Fragment() {
         binding.EventDescription.text = event.description
 
         binding.TimeSlotRecycler.layoutManager = LinearLayoutManager(context)
-        binding.TimeSlotRecycler.adapter = TimeSlotAdapter(event.timeSlots, event.name, Artist())
+        binding.TimeSlotRecycler.adapter =
+            TimeSlotAdapter(event.timeSlots, event.name, UserData.user.artistProfile)
     }
 }

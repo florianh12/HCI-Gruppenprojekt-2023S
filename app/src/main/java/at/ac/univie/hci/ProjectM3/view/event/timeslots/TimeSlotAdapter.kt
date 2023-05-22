@@ -41,16 +41,10 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
 
         holder.endTime.text = timeSlots[position].end.format(DateTimeFormatter.ofPattern("HH:mm"))
 
-        var salaryText = String()
-        salaryText += timeSlots[position].salary
-        salaryText += "€"
-        holder.salary.text = salaryText
 
+        holder.salary.text = String.format("%.2f €", timeSlots[position].salary)
 
-        if (timeSlots[position].applicants.contains(myArtist)) {
-            holder.applyCancelButton.text = "Cancel"
-            holder.applyCancelButton.setBackgroundResource(R.color.red)
-        }
+        updateButton(holder, position)
 
         // updates timeslot status (graphically)
         updateTimeslot(holder, position)
@@ -59,13 +53,11 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
         holder.applyCancelButton.setOnClickListener {
             if (timeSlots[position].applicants.contains(myArtist)) {
                 timeSlots[position].applicants.remove(myArtist)
-                holder.applyCancelButton.text = "Apply"
-                holder.applyCancelButton.setBackgroundResource(R.color.green)
+                updateButton(holder, position)
                 updateTimeslot(holder, position)
             } else {
                 timeSlots[position].applicants.add(myArtist)
-                holder.applyCancelButton.text = "Cancel"
-                holder.applyCancelButton.setBackgroundResource(R.color.red)
+                updateButton(holder, position)
                 updateTimeslot(holder, position)
             }
         }
@@ -101,6 +93,26 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
 
     override fun getItemCount(): Int {
         return timeSlots.size
+    }
+
+    private fun updateButton(holder: TimeSlotViewHolder, position: Int) {
+        if (timeSlots[position].applicants.contains(myArtist)) {
+            holder.applyCancelButton.text = "Cancel"
+            holder.applyCancelButton.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.itemView.context,
+                    R.color.red
+                )
+            )
+        } else {
+            holder.applyCancelButton.text = "Apply"
+            holder.applyCancelButton.setBackgroundColor(
+                ContextCompat.getColor(
+                    holder.itemView.context,
+                    R.color.green
+                )
+            )
+        }
     }
 
 
