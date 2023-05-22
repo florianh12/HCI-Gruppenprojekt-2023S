@@ -6,6 +6,7 @@
 
     <at.ac.univie.hci.ProjectM3.view.artist.ArtistView
         android:id="@+id/artistProfile"
+        app:showEdit="true"
         android:layout_width="409dp"
         android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
