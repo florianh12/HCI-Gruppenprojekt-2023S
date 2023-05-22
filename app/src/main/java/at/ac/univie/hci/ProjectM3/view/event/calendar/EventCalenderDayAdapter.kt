@@ -1,10 +1,13 @@
 package at.ac.univie.hci.ProjectM3.view.event.calendar
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import at.ac.univie.hci.ProjectM3.view.search.SearchFragmentDirections
 
 /**
  * Adapter for the events on a given day in the calendar
@@ -47,10 +50,11 @@ class EventCalenderDayAdapter(
     override fun onBindViewHolder(holder: EventCalenderDayViewHolder, position: Int) {
         holder.event.text = eventsOnDay[position].name
         // Set the on click listener to show the detail view of the event
-        holder.view.setOnClickListener {
+        holder.view.setOnClickListener { v: View ->
             val event = eventsOnDay[position]
             if (artistCalendar) {
-                //TODO: Start Activity Artist
+                val action = SearchFragmentDirections.actionEventFragment(event.id)
+                v.findNavController().navigate(action)
             } else {
                 //TODO: Start Activity Organizer
             }

@@ -66,7 +66,6 @@ object AllChats {
             }
             chats.add(Chat(chatters, event, messages))
         }
-        println("done")
     }
 
     //utility function, that is supposed to help create a new chat
