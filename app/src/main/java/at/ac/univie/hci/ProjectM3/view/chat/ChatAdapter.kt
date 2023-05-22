@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.chat.Chat
@@ -29,6 +30,10 @@ class ChatAdapter(private val myChats: MutableList<Chat>) :
             holder.unreadMessages.text = (unread as? String)
         else {
             holder.unreadMessages.visibility = View.INVISIBLE
+        }
+        holder.itemView.setOnClickListener { v: View ->
+            val action = ChatFragmentDirections.actionChatFragment(myChats[position].id)
+            v.findNavController().navigate(action)
         }
     }
 

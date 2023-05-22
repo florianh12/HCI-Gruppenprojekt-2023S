@@ -30,6 +30,7 @@
     <string name="menu_search">Search</string>
     <string name="menu_messages">Messages</string>
     <string name="menu_filters">Filters</string>
+    <string name="menu_chat">Chat</string>
     <string name="search_set_filters">Filter setzten</string>
     <string name="title_activity_bottom_navigation_views">BottomNavigationViewsActivity</string>
     <string name="title_home">Home</string>

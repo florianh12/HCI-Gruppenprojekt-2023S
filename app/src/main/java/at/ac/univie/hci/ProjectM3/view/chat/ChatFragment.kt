@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.fragments
+package at.ac.univie.hci.ProjectM3.view.chat
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,15 +8,20 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.chat.AllChats
 import at.ac.univie.hci.ProjectM3.model.chat.Chat
+import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.chat.ChatAdapter
 
-class ChatFragment(val myChats: MutableList<Chat>) : Fragment() {
+class ChatFragment() : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        val chats = AllChats.chats.filter { chat -> chat.participants.any { it.user == UserData.user} }
+        val myChats: MutableList<Chat> = chats.toMutableList()
+
         val view = inflater.inflate(R.layout.chat_view, container, false)
         val chatRecycler = view.findViewById<RecyclerView>(R.id.ChatRecycler)
         chatRecycler.layoutManager = LinearLayoutManager(view.context)

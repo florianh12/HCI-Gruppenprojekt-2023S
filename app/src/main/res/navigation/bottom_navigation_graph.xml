@@ -29,6 +29,32 @@
         tools:layout="@layout/fragment_calendar" />
 
     <fragment
+        android:id="@+id/nav_messages"
+        android:name="at.ac.univie.hci.ProjectM3.view.chat.ChatFragment"
+        android:label="@string/menu_messages">
+        <action
+            android:id="@+id/action_chat_fragment"
+            app:destination="@id/nav_chat"
+            >
+            <argument
+                android:name="chatId"
+                app:argType="integer"
+                />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_chat"
+        android:name="at.ac.univie.hci.ProjectM3.view.chat.SingleChatFragment"
+        android:label="@string/menu_chat">
+        <argument
+            android:name="chatId"
+            app:argType="integer"
+            />
+    </fragment>
+
+
+    <fragment
         android:id="@+id/nav_event"
         android:name="at.ac.univie.hci.ProjectM3.view.event.EventFragment"
         >

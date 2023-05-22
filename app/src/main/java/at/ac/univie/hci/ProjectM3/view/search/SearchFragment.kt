@@ -9,6 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import at.ac.univie.hci.ProjectM3.databinding.FragmentSearchBinding
 import at.ac.univie.hci.ProjectM3.view.search.SearchFragmentDirections
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
+import at.ac.univie.hci.ProjectM3.view.event.EventCardViewAdapter
 
 class SearchFragment : Fragment() {
     private var _binding: FragmentSearchBinding? = null
