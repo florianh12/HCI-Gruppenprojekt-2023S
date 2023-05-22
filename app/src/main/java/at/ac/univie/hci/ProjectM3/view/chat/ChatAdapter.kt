@@ -23,11 +23,11 @@ class ChatAdapter(private val myChats: MutableList<Chat>) :
     override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
         holder.eventProfilePicture.setImageBitmap(myChats[position].event.image)
         holder.eventName.text = myChats[position].event.name
-        val unread = myChats[position].participants.find { paricipant ->
-            paricipant.user.username.equals(UserData.user.username)
-        }?.unreadMessages
+        val unread = myChats[position].participants.find { participant ->
+            participant.user.equals(UserData.user)
+        }!!.unreadMessages
         if (unread!! > 0)
-            holder.unreadMessages.text = (unread as? String)
+            holder.unreadMessages.text = String() + unread
         else {
             holder.unreadMessages.visibility = View.INVISIBLE
         }

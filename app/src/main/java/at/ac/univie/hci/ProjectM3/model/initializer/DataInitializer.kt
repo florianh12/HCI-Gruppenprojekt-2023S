@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.model.initializer
 
+/**
+ * @author Florian Hejze
+ * */
 import android.content.Context
 import at.ac.univie.hci.ProjectM3.model.artist.AllArtists
 import at.ac.univie.hci.ProjectM3.model.chat.AllChats

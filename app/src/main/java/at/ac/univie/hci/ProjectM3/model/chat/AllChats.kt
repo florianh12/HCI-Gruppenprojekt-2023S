@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.model.chat
 
+/**
+ * @author Florian Hejze
+ * */
 import at.ac.univie.hci.ProjectM3.model.chat.chatters.Chatter
 import at.ac.univie.hci.ProjectM3.model.chat.messages.Message
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
@@ -34,7 +37,7 @@ object AllChats {
                     artists.add(applicant)
                 }
         }
-        artists = artists.filter { artist -> !artists.equals(event.organizer) }!!
+        artists = artists.filter { myartist -> !myartist.equals(event.organizer) }!!
             .toMutableList()
         //find the corresponding User profiles and create chats between them and the organizer
         for (artist in artists) {

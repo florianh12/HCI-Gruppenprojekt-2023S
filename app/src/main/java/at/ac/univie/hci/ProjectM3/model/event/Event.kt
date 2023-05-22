@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.model.event
 
+/**
+ * @author Florian Hejze, David Wild
+ * */
 import android.graphics.Bitmap
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.User

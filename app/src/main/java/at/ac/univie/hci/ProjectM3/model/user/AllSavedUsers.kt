@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.model.user
 
+/**
+ * @author Florian Hejze
+ * */
 import at.ac.univie.hci.ProjectM3.model.artist.AllArtists
 
 object AllSavedUsers {

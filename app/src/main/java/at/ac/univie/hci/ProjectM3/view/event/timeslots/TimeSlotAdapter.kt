@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.view.event.timeslots
 
+/**
+ * @author Florian Hejze
+ * */
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup

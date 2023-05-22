@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.model.chat
 
+/**
+ * @author Florian Hejze, David Wild
+ * */
 import at.ac.univie.hci.ProjectM3.model.chat.chatters.Chatter
 import at.ac.univie.hci.ProjectM3.model.chat.messages.Message
 import at.ac.univie.hci.ProjectM3.model.event.Event
@@ -9,7 +12,7 @@ data class Chat(
     val participants: MutableList<Chatter> = mutableListOf(),
     val event: Event,
     val chatlog: MutableList<Message> = mutableListOf()
-){
+) {
     val id: Int = counter++
 
     companion object {

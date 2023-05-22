@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.model.event
 
+/**
+ * @author Florian Hejze
+ * */
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory

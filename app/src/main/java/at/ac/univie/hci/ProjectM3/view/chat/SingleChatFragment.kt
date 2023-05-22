@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.view.chat
 
+/**
+ * @author Florian Hejze
+ * */
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -18,7 +21,6 @@ import at.ac.univie.hci.ProjectM3.model.chat.Chat
 import at.ac.univie.hci.ProjectM3.model.chat.messages.Message
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.chat.messages.MessagesAdapter
-import at.ac.univie.hci.ProjectM3.view.event.EventFragmentArgs
 import java.time.LocalDateTime
 
 class SingleChatFragment() : Fragment() {
@@ -31,7 +33,7 @@ class SingleChatFragment() : Fragment() {
     ): View? {
         super.onCreate(savedInstanceState)
 
-        val chat: Chat = AllChats.chats.find { it.id == args.chatId } !!
+        val chat: Chat = AllChats.chats.find { it.id == args.chatId }!!
         chat.participants.find { chatter -> chatter.user.equals(UserData.user) }?.unreadMessages = 0
         val view = inflater.inflate(R.layout.single_chat_fragment, container, false)
         val backButton = view.findViewById<ImageButton>(R.id.BackButton)

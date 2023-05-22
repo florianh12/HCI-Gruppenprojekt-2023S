@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.model.login
 
+/**
+ * @author Florian Hejze
+ * */
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 
 object LoginData {
