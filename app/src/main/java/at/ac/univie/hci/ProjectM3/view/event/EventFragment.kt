@@ -12,6 +12,7 @@ import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.databinding.FragmentEventBinding
 import at.ac.univie.hci.ProjectM3.view.event.EventFragmentArgs
 import at.ac.univie.hci.ProjectM3.model.artist.Artist
+import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotAdapter
 
@@ -35,7 +36,7 @@ class EventFragment : Fragment() {
         val eventId = args.eventId
 
         // get event from list
-        val event = Event()
+        val event = AllEvents.events.find { it.id == eventId} !!
         setEvent(event)
 
         return binding.root

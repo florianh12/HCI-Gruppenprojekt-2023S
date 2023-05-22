@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.view.event
+package at.ac.univie.hci.ProjectM3.view.search
 
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -9,7 +9,8 @@ import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
-import java.time.LocalDateTime
+import at.ac.univie.hci.ProjectM3.view.event.EventFragmentDirections
+import at.ac.univie.hci.ProjectM3.view.filters.FilterArgs
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
@@ -90,31 +91,30 @@ class EventCardViewAdapter(private val allEvents: List<Event>) : RecyclerView.Ad
     }
 
     @SuppressLint("NotifyDataSetChanged")
-    fun filter(text: String, filters: FilterArgs): Unit {
+    fun filter(text: String): Unit {
         filteredEvents.clear()
 
         val textLowercase = text.lowercase()
         for (event in allEvents) {
-            if (event.begin < filters.begin || event.end > filters.end)
+            if (event.begin < FilterArgs.begin || event.end > FilterArgs.end)
                 continue
             var containsGenre = false
-            for (genre in filters.genreTags) {
+            for (genre in FilterArgs.genreTags) {
                 if (event.genreTags.any { it.lowercase().contains(genre.lowercase()) }) {
                     containsGenre = true
                     break
                 }
             }
-            if (!containsGenre && filters.genreTags.isNotEmpty())
+            if (!containsGenre && FilterArgs.genreTags.isNotEmpty())
                 continue
 
-            if (event.timeSlots.any { it.salary < filters.salary_low_limit && it.salary > filters.salary_high_limit})
+            if (event.timeSlots.any { it.salary < FilterArgs.salary_low_limit || it.salary > FilterArgs.salary_high_limit })
                 continue
 
             if (text.isEmpty() || event.name.lowercase().contains(textLowercase)) {
                 filteredEvents.add(event)
             }
         }
-
         notifyDataSetChanged()
     }
 }
