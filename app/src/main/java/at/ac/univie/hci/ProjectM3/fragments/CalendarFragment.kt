@@ -56,7 +56,7 @@ class CalendarFragment : Fragment(), CalenderView {
         val daysInMonth = daysInMonth(date)
 
         val adapter =
-            CalendarAdapter(daysInMonth, date.withDayOfMonth(1).dayOfWeek.value - 1, false)
+            CalendarAdapter(daysInMonth, date.withDayOfMonth(1).dayOfWeek.value - 1, true)
         val layoutManager = GridLayoutManager(context, 7)
         calender.layoutManager = layoutManager
         calender.adapter = adapter
