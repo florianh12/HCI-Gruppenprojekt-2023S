@@ -11,7 +11,6 @@ import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.chat.AllChats
 import at.ac.univie.hci.ProjectM3.model.chat.Chat
 import at.ac.univie.hci.ProjectM3.model.user.UserData
-import at.ac.univie.hci.ProjectM3.view.chat.ChatAdapter
 
 class ChatFragment() : Fragment() {
     override fun onCreateView(
@@ -19,13 +18,14 @@ class ChatFragment() : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val chats = AllChats.chats.filter { chat -> chat.participants.any { it.user == UserData.user} }
+        val chats =
+            AllChats.chats.filter { chat -> chat.participants.any { it.user == UserData.user } && chat.event.organizer != UserData.user } as MutableList<Chat>
         val myChats: MutableList<Chat> = chats.toMutableList()
 
         val view = inflater.inflate(R.layout.chat_view, container, false)
         val chatRecycler = view.findViewById<RecyclerView>(R.id.ChatRecycler)
         chatRecycler.layoutManager = LinearLayoutManager(view.context)
-        chatRecycler.adapter = ChatAdapter(myChats)
+        chatRecycler.adapter = ChatAdapter(chats)
 
         return view
     }

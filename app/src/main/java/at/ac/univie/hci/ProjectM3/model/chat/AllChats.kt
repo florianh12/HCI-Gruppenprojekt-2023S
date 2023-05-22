@@ -1,11 +1,9 @@
 package at.ac.univie.hci.ProjectM3.model.chat
 
-import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.chat.chatters.Chatter
 import at.ac.univie.hci.ProjectM3.model.chat.messages.Message
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
-import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.User
 import com.github.javafaker.Faker
 import java.time.LocalDate
@@ -29,40 +27,43 @@ object AllChats {
 
     fun createChatWithContent(event: Event) {
         // find all artists participating in the event without duplicates
-        val artists = mutableListOf<Artist>()
+        var artists = mutableListOf<User>()
         for (timeSlot in event.timeSlots) {
             for (applicant in timeSlot.applicants)
                 if (!artists.contains(applicant)) {
                     artists.add(applicant)
                 }
-            //find the corresponding User profiles and create chats between them and the organizer
-            for (artist in AllSavedUsers.users.values.filter { user -> artists.contains(user.artistProfile) }) {
-                //generate chatter list
-                val chatters = mutableListOf<Chatter>()
-                chatters.add(Chatter(artist))
-                chatters.add(Chatter(event.organizer))
-                //generate message log
-                val messages = mutableListOf<Message>()
-                var lastMessage = generateMessageDate(null)
-                for (i in 0 until Random.nextInt(10)) {
-                    lastMessage = generateMessageDate(lastMessage)
-                    val from = if (Random.nextBoolean()) artist else event.organizer
-                    messages.add(
-                        Message(
-                            lastMessage, fakeGenerator.lorem().paragraph(
-                                Random.nextInt(5)
-                            ), from
-                        )
-                    )
-                    // Increase unread messages for the chatter that didn't write it
-                    for (chatter in chatters)
-                        if (!chatter.user.username.equals(from.username))
-                            chatter.unreadMessages++
-
-                }
-                chats.add(Chat(chatters, event, messages))
-            }
         }
+        artists = artists.filter { artist -> !artists.equals(event.organizer) }!!
+            .toMutableList()
+        //find the corresponding User profiles and create chats between them and the organizer
+        for (artist in artists) {
+            //generate chatter list
+            val chatters = mutableListOf<Chatter>()
+            chatters.add(Chatter(artist))
+            chatters.add(Chatter(event.organizer))
+            //generate message log
+            val messages = mutableListOf<Message>()
+            var lastMessage = generateMessageDate(null)
+            for (i in 0 until Random.nextInt(10)) {
+                lastMessage = generateMessageDate(lastMessage)
+                val from = if (Random.nextBoolean()) artist else event.organizer
+                messages.add(
+                    Message(
+                        lastMessage, fakeGenerator.lorem().paragraph(
+                            Random.nextInt(5)
+                        ), from
+                    )
+                )
+                // Increase unread messages for the chatter that didn't write it
+                for (chatter in chatters)
+                    if (!chatter.user.username.equals(from.username))
+                        chatter.unreadMessages++
+
+            }
+            chats.add(Chat(chatters, event, messages))
+        }
+        println("done")
     }
 
     //utility function, that is supposed to help create a new chat

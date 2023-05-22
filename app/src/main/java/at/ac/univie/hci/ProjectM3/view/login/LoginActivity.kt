@@ -24,6 +24,7 @@ class LoginActivity : AppCompatActivity(), LoginViewInterface {
         LoginData.loginTable.forEach { user ->
             println("Username: " + user.key + " Password: " + user.value)
         }
+
         setContentView(R.layout.activity_login)
         val uNameView = findViewById<EditText>(R.id.editTextUsername)
         val passView = findViewById<EditText>(R.id.editTextTextPassword)

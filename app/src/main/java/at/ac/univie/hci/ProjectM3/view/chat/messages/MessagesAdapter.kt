@@ -41,7 +41,7 @@ class MessagesAdapter(val chatLog: MutableList<Message>) :
     }
 
     override fun getItemCount(): Int {
-        TODO("Not yet implemented")
+        return chatLog.size
     }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
@@ -50,12 +50,12 @@ class MessagesAdapter(val chatLog: MutableList<Message>) :
             val viewHolder = holder as MyMessageViewHolder
             viewHolder.messageText.text = chatLog[position].content
             viewHolder.timeStamp.text =
-                chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm"))
+                chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm dd.MM.yyyy"))
         } else {
             val viewHolder = holder as ReceivedMessageViewHolder
             viewHolder.messageText.text = chatLog[position].content
             viewHolder.timeStamp.text =
-                chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm"))
+                chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm dd.MM.yyyy"))
         }
     }
 

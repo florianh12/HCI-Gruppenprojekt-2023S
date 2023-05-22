@@ -4,10 +4,9 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import at.ac.univie.hci.ProjectM3.R
-import at.ac.univie.hci.ProjectM3.model.artist.AllArtists
-import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
+import at.ac.univie.hci.ProjectM3.model.user.User
 import com.github.javafaker.Faker
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -100,12 +99,12 @@ object AllEvents {
         var offset = 1L
         while (eventDuration[1].isAfter(eventDuration[0].plusHours(offset))) {
             for (i in 0 until Random.nextInt(1, 7)) {
-                val applicants = mutableListOf<Artist>()
-                val min = Random.nextInt(AllArtists.artists.size)
-                val max = Random.nextInt(min, AllArtists.artists.size)
+                val applicants = mutableListOf<User>()
+                val min = Random.nextInt(AllSavedUsers.users.size)
+                val max = Random.nextInt(min, AllSavedUsers.users.size)
                 if (max > min)
                     for (j in min until max)
-                        applicants.add(AllArtists.artists[j])
+                        applicants.add(AllSavedUsers.users.values.toList()[j])
                 timeSlots.add(
                     TimeSlot(
                         eventDuration[0].plusHours(offset - 1),

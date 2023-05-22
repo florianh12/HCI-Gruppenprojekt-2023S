@@ -66,8 +66,8 @@ class CalendarFragment : Fragment(), CalenderView {
         val eventsInMonth = AllEvents.events.stream()
             .filter { it ->
                 it.timeSlots.any { it ->
-                    it.takenBy?.equals(UserData.user.artistProfile.name)
-                        ?: it.applicants.any { it.name == UserData.user.artistProfile.name }
+                    it.takenBy?.equals(UserData.user)
+                        ?: it.applicants.any { it == UserData.user }
                 } && YearMonth.from(it.begin) == yearMonth
             }
             .toList()
