@@ -9,6 +9,7 @@ import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 
 object DataInitializer {
     //orchestrates the initialistion of all data objects
+    @Synchronized
     fun initializeData(context: Context) {
         AllArtists.initialize(context)
         AllSavedUsers.initialize()
