@@ -9,11 +9,14 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.databinding.FragmentCalendarBinding
+import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.calendar.CalendarAdapter
 import at.ac.univie.hci.ProjectM3.view.event.calendar.CalenderView
 import java.time.LocalDate
 import java.time.YearMonth
+import kotlin.streams.toList
 
 class CalendarFragment : Fragment(), CalenderView {
     private var _binding: FragmentCalendarBinding? = null
@@ -31,10 +34,19 @@ class CalendarFragment : Fragment(), CalenderView {
     ): View {
         _binding = FragmentCalendarBinding.inflate(inflater, container, false)
 
-        monthYear = _binding!!.monthYear
-        calender = _binding!!.calendarArtist
+        monthYear = binding.monthYear
+        calender = binding.calendarArtist
         date = LocalDate.now()
         setMonth()
+
+        binding.previousMonth.setOnClickListener {
+            date = date.minusMonths(1)
+            setMonth()
+        }
+        binding.nextMonth.setOnClickListener {
+            date = date.plusMonths(1)
+            setMonth()
+        }
 
         return binding.root
     }
@@ -51,16 +63,14 @@ class CalendarFragment : Fragment(), CalenderView {
     }
 
     override fun getDailyEvents(yearMonth: YearMonth?): Map<String, List<Event>> {
-        return mapOf()
-    }
-
-    fun artistPreviousMonthClicked(view: View) {
-        date = date.minusMonths(1)
-        setMonth()
-    }
-
-    fun artistNextMonthClicked(view: View) {
-        date = date.plusMonths(1)
-        setMonth()
+        val eventsInMonth = AllEvents.events.stream()
+            .filter { it ->
+                it.timeSlots.any { it ->
+                    it.takenBy?.equals(UserData.user.artistProfile.name)
+                        ?: it.applicants.any { it.name == UserData.user.artistProfile.name }
+                } && YearMonth.from(it.begin) == yearMonth
+            }
+            .toList()
+        return eventsInMonth.groupBy { it.begin.dayOfMonth.toString() }
     }
 }

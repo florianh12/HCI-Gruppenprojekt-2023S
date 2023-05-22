@@ -12,5 +12,6 @@
         android:background="@color/design_default_color_primary"
         android:minLines="2"
         android:text="TextView"
+        android:paddingLeft="2dp"
         android:textColor="@color/design_default_color_on_primary" />
 </androidx.cardview.widget.CardView>
