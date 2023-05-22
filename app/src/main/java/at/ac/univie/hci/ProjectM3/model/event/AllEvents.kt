@@ -9,13 +9,11 @@ import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import com.github.javafaker.Faker
-import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 import kotlin.random.Random
-import kotlin.time.Duration.Companion.days
-import kotlin.time.DurationUnit
 
 object AllEvents {
     val events = mutableListOf<Event>()
@@ -68,12 +66,12 @@ object AllEvents {
     private fun calculateEventDurationAndTimeSlots() {
         eventDuration.clear()
         timeSlots.clear()
-        val date = fakeGenerator.date().future(365, TimeUnit.DAYS)
+        val date = fakeGenerator.date().future(30, TimeUnit.DAYS)
         val hour = Random.nextInt(24)
         val minute = (Random.nextInt(2)) * 30
         val duration = Random.nextInt(2, 7)
         val betterDate =
-            LocalDate.of(date.year, (date.month + 1), date.date.days.toInt(DurationUnit.DAYS))
+            date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
         eventDuration.add(
             LocalDateTime.of(
                 betterDate,
