@@ -23,7 +23,6 @@ class FiltersFragment : Fragment() {
     ): View {
         _binding = FragmentFiltersBinding.inflate(inflater, container, false)
 
-        syncFilters()
         binding.buttonDateBegin.setOnClickListener(DatePickerListener(requireContext(), binding.buttonDateBegin))
         binding.buttonDateEnd.setOnClickListener(DatePickerListener(requireContext(), binding.buttonDateEnd))
 
@@ -37,6 +36,7 @@ class FiltersFragment : Fragment() {
 
         binding.buttonApply.setOnClickListener(::applyFilters)
 
+        syncFilters()
         return binding.root
     }
 
