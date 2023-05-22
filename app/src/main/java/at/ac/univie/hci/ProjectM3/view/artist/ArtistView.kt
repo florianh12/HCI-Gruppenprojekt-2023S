@@ -18,7 +18,11 @@ import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.artist.SocialMediaPlatform
 import kotlin.properties.Delegates
 
-
+/**
+ * Reuseable view for the artist profile
+ * Uses the attribute showEdit, to determine, if the content is editable
+ * @author Steininger Philipp
+ */
 class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attrs) {
     private var binding: ArtistCardViewBinding
     private var showEdit by Delegates.notNull<Boolean>()
@@ -26,6 +30,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
     init {
         binding = ArtistCardViewBinding.inflate(LayoutInflater.from(context), this, true)
 
+        // Retrieve the attribute showEdit from the styled attributes
         context.theme.obtainStyledAttributes(
             attrs,
             R.styleable.ArtistView,
@@ -38,43 +43,20 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
             }
         }
 
+        // If the view is editable, make all relevant components visible. Normally they are gone
         if (showEdit) {
             binding.editImage.visibility = View.VISIBLE
             binding.editSoundcloud.visibility = View.VISIBLE
         }
     }
 
+    /**
+     * Set the artist from outside of the view
+     */
     @SuppressLint("SetJavaScriptEnabled")
     fun setArtist(artist: Artist) {
         if (showEdit) {
-            binding.editSoundcloud.setOnClickListener {
-                if (binding.editSoundcloudBox.visibility == View.GONE) {
-                    binding.editSoundcloudBox.visibility = View.VISIBLE
-                } else {
-                    binding.editSoundcloudBox.visibility = View.GONE
-                }
-            }
-            binding.editImage.setOnClickListener {
-                ImagePickActivityHolder.pickListener = object : ImagePickListener {
-                    override fun imageSelected() {
-                        artist.profileImg = ImagePickActivityHolder.image
-                        artist.profileImg?.let {
-                            binding.profilePictureView.setImageBitmap(artist.profileImg); binding.profilePictureView.postInvalidate()
-                        }
-                    }
-                }
-                val intent =
-                    Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-                ImagePickActivityHolder.resultLauncher.launch(intent)
-            }
-
-            binding.confirmSCEdit.setOnClickListener {
-                val fullLink =
-                    binding.lblSoundCloud.text.toString() + binding.soundcloudEdit.text.toString()
-                artist.soundcloudPreviewLink = fullLink
-                setSoundCloudLink(fullLink)
-                binding.editSoundcloudBox.visibility = View.GONE
-            }
+            setupEditableComponents(artist)
         }
 
         artist.profileImg?.let { binding.profilePictureView.setImageBitmap(artist.profileImg) }
@@ -91,6 +73,8 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         binding.soundcloudWebView.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
+                //Hacky way to resize the layout to wrap the web view, which does not work,
+                // because content is loaded after initialization of android view
                 binding.layoutSoundcloud.requestLayout()
             }
         }
@@ -116,11 +100,55 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         )
     }
 
+    /**
+     * Set all the event listeners for the edit functionality
+     * Requires the artist, so it can only be done, when the artist is set
+     */
+    private fun setupEditableComponents(artist: Artist) {
+        binding.editSoundcloud.setOnClickListener {
+            if (binding.editSoundcloudBox.visibility == GONE) {
+                binding.editSoundcloudBox.visibility = VISIBLE
+            } else {
+                binding.editSoundcloudBox.visibility = GONE
+            }
+        }
+        binding.editImage.setOnClickListener {
+            ImagePickActivityHolder.pickListener = object : ImagePickListener {
+                override fun imageSelected() {
+                    artist.profileImg = ImagePickActivityHolder.image
+                    artist.profileImg?.let {
+                        binding.profilePictureView.setImageBitmap(artist.profileImg); binding.profilePictureView.postInvalidate()
+                    }
+                }
+            }
+            val intent =
+                Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
+            ImagePickActivityHolder.resultLauncher.launch(intent)
+        }
+
+        binding.confirmSCEdit.setOnClickListener {
+            val fullLink =
+                binding.lblSoundCloud.text.toString() + binding.soundcloudEdit.text.toString()
+            artist.soundcloudPreviewLink = fullLink
+            setSoundCloudLink(fullLink)
+            binding.editSoundcloudBox.visibility = GONE
+        }
+    }
+
+    /**
+     * Setup the webview for soundcloud
+     */
     private fun setSoundCloudLink(link: String) {
         val html =
-            "<!DOCTYPE html><html> <head> <meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"target-densitydpi=high-dpi\" /> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <link rel=\"stylesheet\" media=\"screen and (-webkit-device-pixel-ratio:1.5)\" href=\"hdpi.css\" /></head> <body style=\"background:black;margin:0 0 0 0; padding:0 0 0 0;\"> <iframe id=\"sc-widget " +
+            "<!DOCTYPE html><html> <head> <meta charset=\"UTF-8\"><meta name=\"viewport\" " +
+                    "content=\"target-densitydpi=high-dpi\" /> <meta name=\"viewport\" " +
+                    "content=\"width=device-width, initial-scale=1\"> <link rel=\"stylesheet\" " +
+                    "media=\"screen and (-webkit-device-pixel-ratio:1.5)\" href=\"hdpi.css\" /></head> " +
+                    "<body style=\"background:black;margin:0 0 0 0; padding:0 0 0 0;\"> <iframe id=\"sc-widget " +
                     "\" width=\"100%\" height=\"50%\"" +
-                    " src=\"https://w.soundcloud.com/player/?url=" + link + "&color=ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false\" frameborder=\"no\" scrolling=\"no\"></iframe>" +
+                    " src=\"https://w.soundcloud.com/player/?url=" + link +
+                    "&color=ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=false&amp;" +
+                    "show_user=true&amp;show_reposts=false\" frameborder=\"no\" scrolling=\"no\"></iframe>" +
                     "<script src=\"https://w.soundcloud.com/player/api.js\" type=\"text/javascript\"></script> </body> </html> "
         binding.soundcloudWebView.settings.javaScriptEnabled = true
         binding.soundcloudWebView.settings.loadWithOverviewMode = true
@@ -129,6 +157,11 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         binding.soundcloudWebView.loadDataWithBaseURL("", html, "text/html", "UTF-8", "")
     }
 
+    /**
+     * Setup one of the social media links
+     * @param link Link to the profile
+     * @param button Button, which leads to the profile
+     */
     private fun setupSocialMediaLink(link: String?, button: ImageButton) {
         link?.let {
             button.setOnClickListener {

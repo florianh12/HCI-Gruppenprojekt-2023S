@@ -18,6 +18,7 @@ import kotlin.streams.toList
 
 /**
  * Calender inspired by https://www.youtube.com/watch?v=Ba0Q-cK1fJo
+ * @author Philipp Steininger
  */
 class OrganizerEventView : AppCompatActivity(), CalenderView {
     lateinit var monthYear: TextView
