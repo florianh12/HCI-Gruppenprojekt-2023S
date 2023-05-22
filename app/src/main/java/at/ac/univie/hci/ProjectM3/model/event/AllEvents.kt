@@ -102,8 +102,11 @@ object AllEvents {
             for (i in 0 until Random.nextInt(1, 7)) {
                 val applicants = mutableListOf<Artist>()
                 val min = Random.nextInt(AllArtists.artists.size)
-                for (j in min until Random.nextInt(min, AllArtists.artists.size))
-                    applicants.add(AllArtists.artists[j])
+                val max = Random.nextInt(min, AllArtists.artists.size)
+                if (max > min)
+                    for (j in min until max)
+                        applicants.add(AllArtists.artists[j])
+                println("Applicants: " + applicants.toString())
                 timeSlots.add(
                     TimeSlot(
                         eventDuration[0].plusHours(offset - 1),
