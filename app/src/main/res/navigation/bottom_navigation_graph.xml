@@ -7,9 +7,14 @@
 
     <fragment
         android:id="@+id/nav_search"
-        android:name="at.ac.univie.hci.ProjectM3.fragments.SearchFragment"
+        android:name="at.ac.univie.hci.ProjectM3.view.search.SearchFragment"
         android:label="@string/menu_search"
-        tools:layout="@layout/fragment_search" />
+        tools:layout="@layout/fragment_search">
+        <action
+            android:id="@+id/action_filters_fragment"
+            app:destination="@+id/nav_filters"
+            />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_map"
@@ -22,6 +27,32 @@
         android:name="at.ac.univie.hci.ProjectM3.fragments.CalendarFragment"
         android:label="@string/menu_calendar"
         tools:layout="@layout/fragment_calendar" />
+
+    <fragment
+        android:id="@+id/nav_messages"
+        android:name="at.ac.univie.hci.ProjectM3.view.chat.ChatFragment"
+        android:label="@string/menu_messages">
+        <action
+            android:id="@+id/action_chat_fragment"
+            app:destination="@id/nav_chat"
+            >
+            <argument
+                android:name="chatId"
+                app:argType="integer"
+                />
+        </action>
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_chat"
+        android:name="at.ac.univie.hci.ProjectM3.view.chat.SingleChatFragment"
+        android:label="@string/menu_chat">
+        <argument
+            android:name="chatId"
+            app:argType="integer"
+            />
+    </fragment>
+
 
     <fragment
         android:id="@+id/nav_event"
@@ -80,4 +111,15 @@
             app:argType="integer"
             />
     </action>
+
+    <fragment
+        android:id="@+id/nav_filters"
+        android:name="at.ac.univie.hci.ProjectM3.view.filters.FiltersFragment"
+        android:label="@string/menu_filters"
+        tools:layout="@layout/fragment_filters">
+        <action
+            android:id="@+id/action_search_fragment"
+            app:destination="@+id/nav_search"
+            />
+    </fragment>
 </navigation>

@@ -37,6 +37,7 @@ object AllEvents {
             for (i in 0 until limit) {
                 val genres = mutableListOf<String>()
                 calculateEventDurationAndTimeSlots()
+
                 val limit2 = Random.nextInt(10)
                 for (j in 0 until limit2) {
                     val genre = fakeGenerator.music().genre()
@@ -81,10 +82,9 @@ object AllEvents {
 
         //Code to resolve edgecase of the event taking longer than midnight
         if ((hour + duration) > 23) {
-            betterDate.dayOfMonth.plus(1)
             eventDuration.add(
                 LocalDateTime.of(
-                    betterDate,
+                    betterDate.plusDays(1L),
                     LocalTime.of((hour + duration - 23), minute % Random.nextInt(1, 3))
                 )
             )
@@ -106,7 +106,6 @@ object AllEvents {
                 if (max > min)
                     for (j in min until max)
                         applicants.add(AllArtists.artists[j])
-                println("Applicants: " + applicants.toString())
                 timeSlots.add(
                     TimeSlot(
                         eventDuration[0].plusHours(offset - 1),
@@ -119,5 +118,6 @@ object AllEvents {
             }
             offset++
         }
+
     }
 }

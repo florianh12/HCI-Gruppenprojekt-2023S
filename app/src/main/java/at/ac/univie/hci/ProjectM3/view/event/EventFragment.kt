@@ -8,6 +8,8 @@ import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import at.ac.univie.hci.ProjectM3.databinding.FragmentEventBinding
+import at.ac.univie.hci.ProjectM3.view.event.EventFragmentArgs
+import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.model.user.UserData
@@ -41,10 +43,10 @@ class EventFragment : Fragment() {
 
 
     private fun setEvent(event: Event) {
-
         binding.BackButton.setOnClickListener {
             requireActivity().supportFragmentManager.popBackStack()
         }
+
         binding.EventImage.setImageBitmap(event.image)
         binding.EventName.text = event.name
 

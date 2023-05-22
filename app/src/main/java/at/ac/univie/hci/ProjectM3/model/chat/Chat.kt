@@ -9,4 +9,11 @@ data class Chat(
     val participants: MutableList<Chatter> = mutableListOf(),
     val event: Event,
     val chatlog: MutableList<Message> = mutableListOf()
-)
+){
+    val id: Int = counter++
+
+    companion object {
+        var counter = 0
+    }
+
+}
