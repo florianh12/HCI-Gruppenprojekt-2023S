@@ -133,7 +133,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         link?.let {
             button.setOnClickListener {
                 // Navigate to the social media link, if it is provided
-                goToURL(link!!)
+                goToURL(link)
             }
         } ?: run {
             // No link for social media provided, set the button invisible and unmanaged

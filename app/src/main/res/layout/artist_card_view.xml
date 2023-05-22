@@ -120,13 +120,16 @@
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
+                    android:inputType="textNoSuggestions"
                     android:hint="API ID here" />
 
                 <ImageButton
                     android:id="@+id/confirmSCEdit"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    app:srcCompat="?android:attr/textCheckMark" />
+                    android:backgroundTint="@color/white"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/checkmark" />
 
             </LinearLayout>
 

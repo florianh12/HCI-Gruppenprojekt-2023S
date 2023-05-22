@@ -19,7 +19,7 @@ interface CalenderView {
         val yearMonth = YearMonth.from(date)
         val daysInMonth = yearMonth.lengthOfMonth()
         val dailyEvents = getDailyEvents(yearMonth)
-        val dailyEventsNotNull = dailyEvents?.toMutableMap() ?: mutableMapOf()
+        val dailyEventsNotNull = dailyEvents.toMutableMap()
         for (i in 1..daysInMonth) {
             dailyEventsNotNull[i.toString()] ?: kotlin.run {
                 dailyEventsNotNull[i.toString()] = listOf()
