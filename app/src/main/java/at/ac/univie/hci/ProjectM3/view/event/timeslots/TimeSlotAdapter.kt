@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.view.event.timeslots
 
+/**
+ * @author Florian Hejze
+ * */
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,13 +11,13 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
-import at.ac.univie.hci.ProjectM3.model.artist.Artist
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
+import at.ac.univie.hci.ProjectM3.model.user.UserData
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val myArtist: Artist) :
+class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String) :
     RecyclerView.Adapter<TimeSlotAdapter.TimeSlotViewHolder>() {
 
     override fun onCreateViewHolder(
@@ -51,12 +54,12 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
 
         //Adds/Removes applicants from timeslot applicant list
         holder.applyCancelButton.setOnClickListener {
-            if (timeSlots[position].applicants.contains(myArtist)) {
-                timeSlots[position].applicants.remove(myArtist)
+            if (timeSlots[position].applicants.contains(UserData.user)) {
+                timeSlots[position].applicants.remove(UserData.user)
                 updateButton(holder, position)
                 updateTimeslot(holder, position)
             } else {
-                timeSlots[position].applicants.add(myArtist)
+                timeSlots[position].applicants.add(UserData.user)
                 updateButton(holder, position)
                 updateTimeslot(holder, position)
             }
@@ -96,7 +99,7 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String, val 
     }
 
     private fun updateButton(holder: TimeSlotViewHolder, position: Int) {
-        if (timeSlots[position].applicants.contains(myArtist)) {
+        if (timeSlots[position].applicants.contains(UserData.user)) {
             holder.applyCancelButton.text = "Cancel"
             holder.applyCancelButton.setBackgroundColor(
                 ContextCompat.getColor(

@@ -22,9 +22,9 @@ class LoginActivity : AppCompatActivity(), LoginViewInterface {
         DataInitializer.initializeData(this)
         //prints all usernames into logcat for testing purposes
         LoginData.loginTable.forEach { user ->
-            println("Usrname: " + user.key + " Password: " + user.value)
+            println("Username: " + user.key + " Password: " + user.value)
         }
-        Thread.sleep(2000)
+
         setContentView(R.layout.activity_login)
         val uNameView = findViewById<EditText>(R.id.editTextUsername)
         val passView = findViewById<EditText>(R.id.editTextTextPassword)

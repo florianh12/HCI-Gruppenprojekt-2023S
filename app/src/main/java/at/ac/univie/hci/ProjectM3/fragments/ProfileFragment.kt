@@ -6,7 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import at.ac.univie.hci.ProjectM3.databinding.FragmentProfileBinding
-import at.ac.univie.hci.ProjectM3.model.artist.AllArtists
+import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.artist.ArtistView
 
 class ProfileFragment : Fragment() {
@@ -23,7 +23,7 @@ class ProfileFragment : Fragment() {
     ): View {
         _binding = FragmentProfileBinding.inflate(inflater, container, false)
         profileCard = _binding!!.artistProfile
-        profileCard.setArtist(AllArtists.artists[2])
+        profileCard.setArtist(UserData.user.artistProfile)
 
         return binding.root
     }

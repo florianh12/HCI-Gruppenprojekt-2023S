@@ -13,107 +13,126 @@
         android:layout_height="wrap_content">
 
         <!--Wrapper Layout  to align tags TextView-->
-        <RelativeLayout
-            android:id="@+id/EventInfo"
+
+        <TextView
+            android:id="@+id/EventName"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="30dp"
+            android:layout_marginTop="10dp"
+            android:layout_alignParentLeft="true"
+            android:layout_toLeftOf="@id/Tags"
+            android:text="Event Name"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/black" />
+
+
+        <!--Wrapper Layout for date and time-->
+        <RelativeLayout
+            android:id="@+id/Time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/EventName"
+            android:layout_alignLeft="@id/EventName"
+            android:layout_toLeftOf="@id/Tags"
+            android:layout_marginTop="5dp">
+
 
             <TextView
-                android:id="@+id/EventName"
+                android:id="@+id/Date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="30dp"
-                android:layout_marginTop="10dp"
-                android:text="Event Name"
-                android:textSize="26sp"
-                android:textStyle="bold"
-                android:textColor="@color/black" />
-
-
-            <!--Wrapper CardView for date and time-->
-            <RelativeLayout
-                android:id="@+id/Time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/EventName"
-                android:layout_marginLeft="50dp"
-                android:layout_marginTop="5dp">
-
-
-                <TextView
-                    android:id="@+id/Date"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="12.10.2023"
-                    android:textColor="@color/white"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/BeginTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="5dp"
-                    android:layout_toRightOf="@id/Date"
-                    android:text="15:00"
-                    android:textColor="@color/white"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/TimeSeperator"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="5dp"
-                    android:layout_marginRight="5dp"
-                    android:layout_toRightOf="@id/BeginTime"
-                    android:text="@string/time_seperator"
-                    android:textColor="@color/white"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/EndTime"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_toRightOf="@id/TimeSeperator"
-                    android:text="20:00"
-                    android:textColor="@color/white"
-                    android:textSize="14sp" />
-
-            </RelativeLayout>
+                android:text="12.10.2023"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
 
             <TextView
-                android:id="@+id/Address"
+                android:id="@+id/BeginTime"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/Time"
-                android:layout_marginLeft="60dp"
-                android:text="My cool Address 1/1/1"
-                android:textSize="18sp"
-                android:textColor="@color/white" />
+                android:layout_marginLeft="5dp"
+                android:layout_toRightOf="@id/Date"
+                android:text="15:00"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
 
             <TextView
-                android:layout_below="@id/Address"
-                android:layout_alignLeft="@id/Address"
-                android:layout_marginTop="5dp"
-                android:layout_marginLeft="15dp"
-                android:layout_marginBottom="10dp"
-                android:id="@+id/Salary"
+                android:id="@+id/TimeSeperator"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="100.00 €"
-                android:textColor="@color/bright_green"
-                android:textSize="20sp" />
+                android:layout_marginLeft="5dp"
+                android:layout_marginRight="5dp"
+                android:layout_toRightOf="@id/BeginTime"
+                android:text="@string/time_seperator"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/EndTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toRightOf="@id/TimeSeperator"
+                android:text="20:00"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
 
         </RelativeLayout>
 
         <TextView
-            android:id="@+id/Tags"
+            android:id="@+id/Address"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/Time"
+            android:layout_alignLeft="@id/Time"
+            android:layout_toLeftOf="@id/Salary"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="5dp"
+            android:layout_marginBottom="5dp"
+            android:gravity="left"
+            android:text="My cool Address 1/1/1"
+            android:textColor="@color/white"
+            android:textSize="24sp" />
+
+        <TextView
+
+            android:id="@+id/Salary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignBaseline="@id/Address"
+            android:layout_alignParentRight="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginLeft="20dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="20dp"
+            android:text="100.00 €"
+            android:textColor="@color/bright_green"
+            android:textSize="24sp" />
+
+        <TextView
+
+            android:id="@+id/AverageTag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
-            android:paddingVertical="5dp"
-            android:paddingHorizontal="10dp"
-            android:layout_toRightOf="@id/EventInfo"
+            android:layout_below="@id/Salary"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="20dp"
+            android:text="@string/on_average"
+            android:textColor="@color/bright_green"
+            android:textSize="18sp" />
+
+
+        <TextView
+            android:id="@+id/Tags"
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:paddingTop="10dp"
+            android:paddingRight="10dp"
+            android:layout_above="@id/Address"
             android:gravity="right"
             android:text="Tag1\nTag2\nTag3\n"
             android:textColor="@color/white"

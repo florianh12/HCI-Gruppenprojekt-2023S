@@ -1,5 +1,8 @@
-package at.ac.univie.hci.ProjectM3.fragments
+package at.ac.univie.hci.ProjectM3.view.chat
 
+/**
+ * @author Florian Hejze
+ * */
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -9,22 +12,28 @@ import android.widget.ImageView
 import android.widget.MultiAutoCompleteTextView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.chat.AllChats
 import at.ac.univie.hci.ProjectM3.model.chat.Chat
 import at.ac.univie.hci.ProjectM3.model.chat.messages.Message
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.chat.messages.MessagesAdapter
 import java.time.LocalDateTime
 
-class SingleChatFragment(val chat: Chat) : Fragment() {
+class SingleChatFragment() : Fragment() {
+    val args: SingleChatFragmentArgs by navArgs()
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         super.onCreate(savedInstanceState)
+
+        val chat: Chat = AllChats.chats.find { it.id == args.chatId }!!
         chat.participants.find { chatter -> chatter.user.equals(UserData.user) }?.unreadMessages = 0
         val view = inflater.inflate(R.layout.single_chat_fragment, container, false)
         val backButton = view.findViewById<ImageButton>(R.id.BackButton)

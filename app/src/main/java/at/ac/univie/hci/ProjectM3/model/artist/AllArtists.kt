@@ -1,5 +1,8 @@
 package at.ac.univie.hci.ProjectM3.model.artist
 
+/**
+ * @author Florian Hejze
+ * */
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -25,28 +28,28 @@ object AllArtists {
     fun initialize(context: Context) {
         //initialize prepared example data to populate the app
         //entries are done manually, but are easily scaleable
-        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391&color=%23ff5500")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391")
         soundcloud.add("https://soundcloud.com/bros-tv-733718966?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("")
         youtube.add("")
         instagram.add("https://www.instagram.com/karl.nehammer/")
         facebook.add("https://www.facebook.com/nehammerkarl/")
 
-        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391&color=%23ff5500")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391")
         soundcloud.add("https://soundcloud.com/user-401565899?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/7KksEpdok2fNHMXn9O24lU")
         youtube.add("https://www.youtube.com/@DonaldDucc")
         instagram.add("https://www.instagram.com/realdonaldtrump/")
         facebook.add("https://www.facebook.com/DonaldTrump/")
 
-        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/170154435&color=%23ff5500")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/170154435")
         soundcloud.add("https://soundcloud.com/vladimirputin-2?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/7xBu5EPnT0ywaHvkAlgNth")
         youtube.add("https://www.youtube.com/@thegreatdictator2534")
         instagram.add("https://www.instagram.com/russian_kremlin/")
         facebook.add("https://www.facebook.com/events/the-lyric/the-great-dictator-pg/1358979377503701/?locale=de_DE")
 
-        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391&color=%23ff5500")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391")
         soundcloud.add("https://soundcloud.com/brianthesun?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/5CVx8gIHxBaYMuQVXr8ogM")
         youtube.add("https://www.youtube.com/@ukrainianpatrioticsongswit2552")

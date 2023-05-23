@@ -1,12 +1,15 @@
 package at.ac.univie.hci.ProjectM3.model.event
 
+/**
+ * @author Florian Hejze, David Wild
+ * */
 import android.graphics.Bitmap
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.User
 import java.time.LocalDateTime
 
 data class Event(
-    val organizer: User = User(),
+    val organizer: User,
     val image: Bitmap? = null,
     val name: String = "EventName",
     val genreTags: List<String> = listOf(),
