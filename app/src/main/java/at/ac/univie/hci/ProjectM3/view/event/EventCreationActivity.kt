@@ -135,6 +135,8 @@ class EventCreationActivity : AppCompatActivity() {
         }
         //button to go back
         backButton.setOnClickListener {
+            TimeSlotList.timeslots.clear()
+            TagList.tags.clear()
             finish()
         }
         //button to set a picture for the event
@@ -203,13 +205,15 @@ class EventCreationActivity : AppCompatActivity() {
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             val data = it.data
             if (it.resultCode == Activity.RESULT_OK && data != null) {
-                if (data is Uri) {
+                if (data.data!=null && data.data is Uri) {
                     if (Build.VERSION.SDK_INT < 28) {
-                        image = MediaStore.Images.Media.getBitmap(this.contentResolver, data)
+                        image = MediaStore.Images.Media.getBitmap(this.contentResolver, data.data)
                     } else {
-                        val source = ImageDecoder.createSource(this.contentResolver, data)
+                        val source = ImageDecoder.createSource(this.contentResolver, data.data!!)
                         image = ImageDecoder.decodeBitmap(source)
                     }
+                    val imgButton = findViewById<ImageButton>(R.id.GalleryButtonCreateEvent)
+                    imgButton.setImageBitmap(image)
                 }
             }
         }

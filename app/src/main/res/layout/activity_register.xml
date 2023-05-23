@@ -65,7 +65,7 @@
         android:id="@+id/buttonOrganiserLoginReg"
         android:layout_width="215dp"
         android:layout_height="wrap_content"
-        android:text="Log in as artist"
+        android:text="Log in as organiser"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
