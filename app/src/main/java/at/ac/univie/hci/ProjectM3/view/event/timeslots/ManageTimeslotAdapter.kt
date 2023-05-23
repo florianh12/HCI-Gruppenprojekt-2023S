@@ -1,2 +1,102 @@
 package at.ac.univie.hci.ProjectM3.view.event.timeslots
 
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.event.AllEvents
+import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
+import java.time.Duration
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
+
+class ManageTimeSlotAdapter (val eventId: Int) : RecyclerView.Adapter<ManageTimeSlotViewHolder>(), TimeSlotManagementInterface {
+    private lateinit var view: View
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ManageTimeSlotViewHolder {
+        val layoutInflater = LayoutInflater.from(parent.context)
+        val timeslot_row = layoutInflater.inflate(R.layout.timeslot_management_layout, parent, false)
+        return ManageTimeSlotViewHolder(timeslot_row)
+    }
+
+    override fun getItemCount(): Int {
+        val event = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}
+        if(event!=null)
+            return event.timeSlots.size
+        else
+            return 0
+    }
+
+    //show the timeslot inside recyclerView
+    override fun onBindViewHolder(holder: ManageTimeSlotViewHolder, position: Int) {
+        view = holder.itemView
+        val startTime = view.findViewById<TextView>(R.id.manageTSStartTime)
+        val endTime = view.findViewById<TextView>(R.id.manageTSEndTime)
+        val payment = view.findViewById<TextView>(R.id.manageTSPayment)
+        val artist = view.findViewById<TextView>(R.id.manageTSArtistName)
+
+        val artistButton = view.findViewById<Button>(R.id.manageTSArtistButton)
+        val deleteButton = view.findViewById<Button>(R.id.manageTSDeleteButton)
+
+        val event = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}
+
+        if(event!=null) {
+            //writing the associated values into textViews
+            startTime.text = event.timeSlots[position].begin.format(
+                DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
+                    Locale.GERMANY
+                )
+            )
+            endTime.text = event.timeSlots[position].end.format(
+                DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
+                    Locale.GERMANY
+                )
+            )
+            payment.text = event.timeSlots[position].salary.toString() + '€'
+            if(event.timeSlots[position].takenBy!=null){
+                artist.text = event.timeSlots[position].takenBy!!.username
+            }
+            else{
+                artist.text = "No artist selected yet"
+            }
+            //Start new fragment to choose Artist
+            artistButton.setOnClickListener {
+                //TODO
+            }
+
+            //Setting onClickListener so that Timeslots get deleted when clicked
+            //Timeslots after get adjusted accordingly with their length retained
+            deleteButton.setOnClickListener {
+                val start = event.timeSlots[position].begin
+                val end = event.timeSlots[position].end
+                val duration = Duration.between(start, end)
+                AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}!!.timeSlots.removeAt(position)
+                for (tslot in TimeSlotList.timeslots) {
+                    if (tslot.begin.isAfter(start)) {
+                        tslot.begin = tslot.begin.minusSeconds(duration.seconds)
+                        tslot.end = tslot.end.minusSeconds(duration.seconds)
+                    }
+                }
+                notifyItemRemoved(position)
+                notifyItemRangeChanged(position, TimeSlotList.timeslots.size)
+            }
+        }
+    }
+
+    override fun changeArtistName(name: String) {
+        if(view!=null){
+            val artist = view.findViewById<TextView>(R.id.manageTSArtistName)
+            artist.text  = name
+        }
+    }
+
+}
+
+
+class ManageTimeSlotViewHolder(v: View) : RecyclerView.ViewHolder(v) {
+
+}

@@ -65,7 +65,8 @@ class TimeSlotCreateActivity : AppCompatActivity() {
                 recView.adapter = EditTimeSlotAdapter()
 
                 currentMaxtime = newEnd
-            } else {
+            }
+            else {
                 val errorText = findViewById<TextView>(R.id.errorTextTScreate)
                 errorText.visibility = View.VISIBLE
             }
