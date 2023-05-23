@@ -20,4 +20,9 @@ Dauer der Entwicklung:
 ca. 80-90 Stunden
 
 Weitere Anmerkungen:
-[...]
+
+Logins für Prototyp:
+Username: designmaster63 Password: lntovd
+Username: icestone02 Password: 5cflhh
+flawlessstudent8 Password: ox7dpu
+Username: thewilddude1 Password: 3stg16
