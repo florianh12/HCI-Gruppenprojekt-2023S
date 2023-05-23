@@ -7,10 +7,6 @@
         android:icon="@drawable/loupe"
         android:title="@string/menu_search"/>
     <item
-        android:id="@+id/nav_map"
-        android:icon="@drawable/pin_on_map"
-        android:title="@string/menu_map" />
-    <item
         android:id="@+id/nav_calendar"
         android:icon="@drawable/calendar"
         android:title="@string/menu_calendar" />

@@ -11,7 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.RegistrationController
-import at.ac.univie.hci.ProjectM3.fragments.SideBarNavigationDrawer
+import at.ac.univie.hci.ProjectM3.fragments.UserActivity
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import java.util.LinkedList
@@ -39,15 +39,19 @@ class RegisterActivity : AppCompatActivity(), RegistrationViewInterface {
             val uName = uNameView.text.toString()
             UserData.username = uName
             UserData.user = AllSavedUsers.users[uName]!!
-            //Todo open next activity
-            val intent = Intent(this, SideBarNavigationDrawer::class.java)
-            startActivity(intent)
+
+            // open user activity
+            UserActivity.startActivity(this, true)
+            finish()
         }
         organiserLoginButton.setOnClickListener {
             val uName = uNameView.text.toString()
             UserData.username = uName
             UserData.user = AllSavedUsers.users[uName]!!
-            //Todo open next activity
+
+            // open next activity
+            UserActivity.startActivity(this, false)
+            finish()
         }
         //button to leave activity
         backButton.setOnClickListener {

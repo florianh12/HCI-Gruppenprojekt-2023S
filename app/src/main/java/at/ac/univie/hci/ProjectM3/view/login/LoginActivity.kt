@@ -9,7 +9,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.LoginController
-import at.ac.univie.hci.ProjectM3.fragments.SideBarNavigationDrawer
+import at.ac.univie.hci.ProjectM3.fragments.UserActivity
 import at.ac.univie.hci.ProjectM3.model.initializer.DataInitializer
 import at.ac.univie.hci.ProjectM3.model.login.LoginData
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
@@ -64,8 +64,8 @@ class LoginActivity : AppCompatActivity(), LoginViewInterface {
         UserData.username = uName
         UserData.user = AllSavedUsers.users[uName]!!
 
-        val intent = Intent(this, SideBarNavigationDrawer::class.java)
-        startActivity(intent)
+        UserActivity.startActivity(this, true)
+        finish()
     }
 
     //Logging in as an organiser worked, starts next activity
@@ -76,9 +76,9 @@ class LoginActivity : AppCompatActivity(), LoginViewInterface {
         val uName = uNameView.text.toString()
         UserData.username = uName
         UserData.user = AllSavedUsers.users[uName]!!
-        //Todo open next activity
-        val intent = Intent(this, OrganizerEventView::class.java)
-        startActivity(intent)
+
+        UserActivity.startActivity(this, false)
+        finish()
     }
 
     //Logging in failed

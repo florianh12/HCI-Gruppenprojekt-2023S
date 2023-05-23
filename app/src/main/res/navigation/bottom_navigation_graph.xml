@@ -87,20 +87,12 @@
     </action>
 
     <fragment
-        android:id="@+id/nav_organizer"
-        android:name="at.ac.univie.hci.ProjectM3.fragments.OrganizerFragment">
-        <argument
-            android:name="organizerId"
-            app:argType="integer" />
-    </fragment>
+        android:id="@+id/nav_organizer_event"
+        android:name="at.ac.univie.hci.ProjectM3.view.event.OrganiserEventFragment"/>
 
     <action
-        android:id="@+id/action_organizer_fragment"
-        app:destination="@id/nav_organizer">
-        <argument
-            android:name="organizerId"
-            app:argType="integer" />
-    </action>
+        android:id="@+id/action_organizer_event_fragment"
+        app:destination="@id/nav_organizer_event"/>
 
     <fragment
         android:id="@+id/nav_filters"
@@ -111,4 +103,12 @@
     <action
         android:id="@+id/action_filters_fragment"
         app:destination="@+id/nav_filters" />
+
+    <fragment
+        android:id="@+id/nav_timeslot_management"
+        android:name="at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeslotManagementFragment" />
+
+    <action
+        android:id="@+id/action_timeslot_management_fragment"
+        app:destination="@+id/nav_timeslot_management" />
 </navigation>
