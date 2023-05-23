@@ -43,7 +43,7 @@ object AllArtists {
         instagram.add("https://www.instagram.com/realdonaldtrump/")
         facebook.add("https://www.facebook.com/DonaldTrump/")
 
-        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/385971671")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/597146499")
         soundcloud.add("https://soundcloud.com/vladimirputin-2?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/7xBu5EPnT0ywaHvkAlgNth")
         youtube.add("https://www.youtube.com/@thegreatdictator2534")
