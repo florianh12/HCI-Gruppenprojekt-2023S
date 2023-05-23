@@ -1,0 +1,81 @@
+package at.ac.univie.hci.ProjectM3.view.event
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.ImageButton
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.NavHostFragment.Companion.findNavController
+import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.event.AllEvents
+
+class OrganiserEventFragment : Fragment() {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        val view = inflater!!.inflate(R.layout.activity_fragment_organiser, container, false)
+
+        val eventId = requireArguments().getInt("event_id")
+        val event = AllEvents.events.firstOrNull{event -> event.id.equals(eventId)}
+        if(event == null)
+            findNavController(this).popBackStack()
+        else {
+            //finding all views needed
+            val titleText = view.findViewById<TextView>(R.id.viewEventTitleOrganiser)
+            val tagText = view.findViewById<TextView>(R.id.tagListEventViewOrganiser)
+            val startTime = view.findViewById<TextView>(R.id.startTimeViewOrganiser)
+            val endTime = view.findViewById<TextView>(R.id.endTimeViewOrganiser)
+            val addressText = view.findViewById<TextView>(R.id.AddressTextEventViewOrganiser)
+            val descText = view.findViewById<TextView>(R.id.DescriptionEventViewOrganiser)
+
+            val imageView = view.findViewById<ImageView>(R.id.EventImageViewOrganiser)
+
+            val timeslotButton = view.findViewById<Button>(R.id.timeSlotButtonEventViewOrganiser)
+            val cancelButton = view.findViewById<Button>(R.id.cancelEventButton)
+
+            val backButton = view.findViewById<ImageButton>(R.id.backButtonViewEventOrganiser)
+
+            //creating strings to put into text fields
+            var first = true
+            var tags = ""
+            for(tg in event.genreTags){
+                if(!first){
+                    tags+="/"
+                }
+                else{
+                    first = false
+                }
+                tags+=tg
+            }
+
+            titleText.text = event.name
+            tagText.text = tags
+            startTime.text = event.begin.toString()
+            endTime.text = event.end.toString()
+            addressText.text = event.address
+            descText.text = event.description
+
+            if(event.image!=null)
+                imageView.setImageBitmap(event.image)
+
+            timeslotButton.setOnClickListener {
+                //TODO Tmeslots bearbeiten
+            }
+            cancelButton.setOnClickListener {
+                val index = AllEvents.events.indexOf(event)
+                findNavController(this).popBackStack()
+            }
+            backButton.setOnClickListener {
+                findNavController(this).popBackStack()
+            }
+            return view
+        }
+        return view
+    }
+}

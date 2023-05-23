@@ -166,6 +166,7 @@ class EventCreationActivity : AppCompatActivity() {
                         val duration = Duration.between(newBeginTime, beginTime)
                         setTimeSlotsForward(duration)
                     }
+                    dateText.text = day.toString() + ". " + month.toString() + ". " + year.toString()
                 }, year, month, day
             )
             dateDialog.show()
@@ -191,6 +192,7 @@ class EventCreationActivity : AppCompatActivity() {
                         val duration = Duration.between(newBeginTime, beginTime)
                         setTimeSlotsForward(duration)
                     }
+                    timeText.text = hour.toString() + ":" + minute.toString()
                 },
                 hour,
                 minute,

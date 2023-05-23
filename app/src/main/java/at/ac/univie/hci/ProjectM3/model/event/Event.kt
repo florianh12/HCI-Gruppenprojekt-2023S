@@ -25,4 +25,12 @@ data class Event(
         var counter = 0
     }
 
+    override fun equals(other: Any?): Boolean {
+        if(other is Event){
+            return id == other.id
+        }
+        else {
+            return super.equals(other)
+        }
+    }
 }
