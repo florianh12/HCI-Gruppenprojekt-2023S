@@ -9,11 +9,10 @@
         android:id="@+id/nav_search"
         android:name="at.ac.univie.hci.ProjectM3.view.search.SearchFragment"
         android:label="@string/menu_search"
-        tools:layout="@layout/fragment_search"/>
+        tools:layout="@layout/fragment_search" />
     <action
         android:id="@+id/action_search_fragment"
-        app:destination="@+id/nav_search"
-        />
+        app:destination="@+id/nav_search" />
 
     <fragment
         android:id="@+id/nav_map"
@@ -30,7 +29,7 @@
     <fragment
         android:id="@+id/nav_messages"
         android:name="at.ac.univie.hci.ProjectM3.view.chat.ChatFragment"
-        android:label="@string/menu_messages"/>
+        android:label="@string/menu_messages" />
 
     <fragment
         android:id="@+id/nav_chat"
@@ -38,86 +37,78 @@
         android:label="@string/menu_chat">
         <argument
             android:name="chatId"
-            app:argType="integer"
-            />
+            app:argType="integer" />
     </fragment>
 
     <action
         android:id="@+id/action_chat_fragment"
-        app:destination="@id/nav_chat"
-        >
+        app:destination="@id/nav_chat">
         <argument
             android:name="chatId"
-            app:argType="integer"
-            />
+            app:argType="integer" />
     </action>
 
     <fragment
         android:id="@+id/nav_event"
-        android:name="at.ac.univie.hci.ProjectM3.view.event.EventFragment"
-        >
+        android:name="at.ac.univie.hci.ProjectM3.view.event.EventFragment">
         <argument
             android:name="eventId"
-            app:argType="integer"
-            />
+            app:argType="integer" />
+        <argument
+            android:name="fromCalendar"
+            app:argType="boolean" />
     </fragment>
 
     <action
         android:id="@+id/action_event_fragment"
-        app:destination="@id/nav_event"
-        >
+        app:destination="@id/nav_event">
         <argument
             android:name="eventId"
-            app:argType="integer"
-            />
+            app:argType="integer" />
+        <argument
+            android:name="fromCalendar"
+            app:argType="boolean" />
     </action>
 
     <fragment
         android:id="@+id/nav_artist"
-        android:name="at.ac.univie.hci.ProjectM3.fragments.ArtistFragment"
-        >
+        android:name="at.ac.univie.hci.ProjectM3.fragments.ArtistFragment">
         <argument
             android:name="artistId"
-            app:argType="integer"/>
+            app:argType="integer" />
     </fragment>
 
     <action
         android:id="@+id/action_artist_fragment"
-        app:destination="@id/nav_artist"
-        >
+        app:destination="@id/nav_artist">
         <argument
             android:name="artistId"
-            app:argType="integer"
-            />
+            app:argType="integer" />
     </action>
 
     <fragment
         android:id="@+id/nav_organizer"
-        android:name="at.ac.univie.hci.ProjectM3.fragments.OrganizerFragment"
-        >
+        android:name="at.ac.univie.hci.ProjectM3.fragments.OrganizerFragment">
         <argument
             android:name="organizerId"
-            app:argType="integer"/>
+            app:argType="integer" />
     </fragment>
 
     <action
         android:id="@+id/action_organizer_fragment"
-        app:destination="@id/nav_organizer"
-        >
+        app:destination="@id/nav_organizer">
         <argument
             android:name="organizerId"
-            app:argType="integer"
-            />
+            app:argType="integer" />
     </action>
 
     <fragment
         android:id="@+id/nav_filters"
         android:name="at.ac.univie.hci.ProjectM3.view.filters.FiltersFragment"
         android:label="@string/menu_filters"
-        tools:layout="@layout/fragment_filters"/>
+        tools:layout="@layout/fragment_filters" />
 
     <action
         android:id="@+id/action_filters_fragment"
-        app:destination="@+id/nav_filters"
-        />
+        app:destination="@+id/nav_filters" />
 </navigation>

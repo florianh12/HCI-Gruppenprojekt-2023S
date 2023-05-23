@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import at.ac.univie.hci.ProjectM3.databinding.FragmentEventBinding
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotAdapter
 
 class EventFragment : Fragment() {
@@ -30,16 +31,15 @@ class EventFragment : Fragment() {
         _binding = FragmentEventBinding.inflate(inflater, container, false)
 
         val eventId = args.eventId
-
         // get event from list
         val event = AllEvents.events.find { it.id == eventId }!!
-        setEvent(event)
+        setEvent(event, args.fromCalendar)
 
         return binding.root
     }
 
 
-    private fun setEvent(event: Event) {
+    private fun setEvent(event: Event, fromCalendar: Boolean) {
         binding.BackButton.setOnClickListener {
             requireActivity().supportFragmentManager.popBackStack()
         }
@@ -59,8 +59,15 @@ class EventFragment : Fragment() {
 
         binding.EventDescription.text = event.description
 
+        var slots = event.timeSlots
+        if (fromCalendar)
+            slots = slots.filter { timeSlot ->
+                timeSlot.applicants.contains(UserData.user) || (timeSlot.takenBy != null && timeSlot.takenBy!!.equals(
+                    UserData.user
+                ))
+            }.toMutableList()
         binding.TimeSlotRecycler.layoutManager = LinearLayoutManager(context)
         binding.TimeSlotRecycler.adapter =
-            TimeSlotAdapter(event.timeSlots, event.name)
+            TimeSlotAdapter(slots, event.name)
     }
 }

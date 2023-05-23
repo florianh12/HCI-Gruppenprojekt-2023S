@@ -7,6 +7,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.view.filters.FilterArgs
 import com.github.javafaker.Faker
 import java.util.EnumMap
 import kotlin.random.Random
@@ -78,7 +79,8 @@ object AllArtists {
             val genres = mutableListOf<String>()
             val limit2 = Random.nextInt(10)
             for (j in 0 until limit2) {
-                val genre = fakeGenerator.music().genre()
+                val genre =
+                    FilterArgs.FilterConsts.GENRES[Random.nextInt(FilterArgs.FilterConsts.GENRES.size)]
                 if (!genres.contains(genre))
                     genres.add(genre)
             }

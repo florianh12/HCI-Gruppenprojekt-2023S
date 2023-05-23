@@ -53,7 +53,7 @@ class EventCalenderDayAdapter(
         holder.view.setOnClickListener { v: View ->
             val event = eventsOnDay[position]
             if (artistCalendar) {
-                val action = SearchFragmentDirections.actionEventFragment(event.id)
+                val action = SearchFragmentDirections.actionEventFragment(event.id, true)
                 v.findNavController().navigate(action)
             } else {
                 //TODO: Start Activity Organizer

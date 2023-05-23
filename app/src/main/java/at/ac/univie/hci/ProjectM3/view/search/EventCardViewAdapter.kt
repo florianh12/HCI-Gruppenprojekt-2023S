@@ -9,7 +9,6 @@ import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
-import at.ac.univie.hci.ProjectM3.view.event.EventFragmentDirections
 import at.ac.univie.hci.ProjectM3.view.filters.FilterArgs
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -85,7 +84,7 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
         holder.genreTags.text = tagText
 
         holder.itemView.setOnClickListener { v: View ->
-            val action = EventFragmentDirections.actionEventFragment(event.id)
+            val action = EventFragmentDirections.actionEventFragment(event.id, false)
             v.findNavController().navigate(action)
         }
     }

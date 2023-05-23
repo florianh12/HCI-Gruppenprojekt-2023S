@@ -10,6 +10,7 @@ import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.User
+import at.ac.univie.hci.ProjectM3.view.filters.FilterArgs
 import com.github.javafaker.Faker
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -23,6 +24,9 @@ object AllEvents {
     private val fakeGenerator = Faker()
     private val eventDuration = mutableListOf<LocalDateTime>()
     private val timeSlots = mutableListOf<TimeSlot>()
+
+    init {
+    }
 
     @Synchronized
     fun initialize(context: Context) {
@@ -42,7 +46,8 @@ object AllEvents {
 
                 val limit2 = Random.nextInt(10)
                 for (j in 0 until limit2) {
-                    val genre = fakeGenerator.music().genre()
+                    val genre =
+                        FilterArgs.FilterConsts.GENRES[Random.nextInt(FilterArgs.FilterConsts.GENRES.size)]
                     if (!genres.contains(genre))
                         genres.add(genre)
                 }
