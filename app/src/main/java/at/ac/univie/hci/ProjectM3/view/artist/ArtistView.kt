@@ -50,6 +50,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
             binding.editImage.visibility = View.VISIBLE
             binding.editSoundcloud.visibility = View.VISIBLE
             binding.editArtistName.visibility = View.VISIBLE
+            binding.editSocialsButton.visibility = View.VISIBLE
         }
     }
 
@@ -149,6 +150,58 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         binding.artistName.addTextChangedListener {
             artist.name = it.toString()
         }
+        binding.editSocialsButton.setOnClickListener {
+            if (binding.editSocialsLayout.visibility == View.GONE) {
+                binding.editSocialsLayout.visibility = View.VISIBLE
+                binding.soundcloudLinkEdit.setText(artist.socialMediaLinks[SocialMediaPlatform.SOUNDCLOUD])
+                binding.spotifyEdit.setText(artist.socialMediaLinks[SocialMediaPlatform.SPOTIFY])
+                binding.youtubeEdit.setText(artist.socialMediaLinks[SocialMediaPlatform.YOUTUBE])
+                binding.instagramEdit.setText(artist.socialMediaLinks[SocialMediaPlatform.INSTAGRAM])
+                binding.facebookEdit.setText(artist.socialMediaLinks[SocialMediaPlatform.FACEBOOK])
+            } else {
+                binding.editSocialsLayout.visibility = View.GONE
+            }
+        }
+        binding.confirmSCLEdit.setOnClickListener {
+            artist.socialMediaLinks[SocialMediaPlatform.SOUNDCLOUD] =
+                binding.soundcloudLinkEdit.text.toString()
+            setupSocialMediaLink(
+                artist.socialMediaLinks[SocialMediaPlatform.SOUNDCLOUD],
+                binding.soundcloudLink
+            )
+        }
+        binding.confirmSpotifyEdit.setOnClickListener {
+            artist.socialMediaLinks[SocialMediaPlatform.SPOTIFY] =
+                binding.spotifyEdit.text.toString()
+            setupSocialMediaLink(
+                artist.socialMediaLinks[SocialMediaPlatform.SPOTIFY],
+                binding.spotifyLink
+            )
+        }
+        binding.confirmYoutubeEdit.setOnClickListener {
+            artist.socialMediaLinks[SocialMediaPlatform.YOUTUBE] =
+                binding.youtubeEdit.text.toString()
+            setupSocialMediaLink(
+                artist.socialMediaLinks[SocialMediaPlatform.YOUTUBE],
+                binding.youtubeLink
+            )
+        }
+        binding.confirmInstagramEdit.setOnClickListener {
+            artist.socialMediaLinks[SocialMediaPlatform.INSTAGRAM] =
+                binding.instagramEdit.text.toString()
+            setupSocialMediaLink(
+                artist.socialMediaLinks[SocialMediaPlatform.INSTAGRAM],
+                binding.instagramLink
+            )
+        }
+        binding.confirmFacebookEdit.setOnClickListener {
+            artist.socialMediaLinks[SocialMediaPlatform.FACEBOOK] =
+                binding.facebookEdit.text.toString()
+            setupSocialMediaLink(
+                artist.socialMediaLinks[SocialMediaPlatform.FACEBOOK],
+                binding.facebookLink
+            )
+        }
     }
 
     /**
@@ -180,6 +233,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
      */
     private fun setupSocialMediaLink(link: String?, button: ImageButton) {
         link?.let {
+            button.visibility = VISIBLE
             button.setOnClickListener {
                 // Navigate to the social media link, if it is provided
                 goToURL(link)

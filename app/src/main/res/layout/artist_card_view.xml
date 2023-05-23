@@ -157,6 +157,7 @@
 
 
         <LinearLayout
+            android:id="@+id/layoutSocials"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_below="@id/layoutSoundcloud"
@@ -226,6 +227,174 @@
                 android:background="#00FFFFFF"
                 android:scaleType="fitCenter"
                 app:srcCompat="@drawable/facebook" />
+
+
+            <View
+                android:id="@+id/divider5"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:background="@drawable/transparent" />
+
+            <ImageButton
+                android:id="@+id/editSocialsButton"
+                android:layout_width="@android:dimen/app_icon_size"
+                android:layout_height="@android:dimen/app_icon_size"
+                android:background="#00FFFFFF"
+                android:scaleType="center"
+                android:src="@android:drawable/ic_menu_edit"
+                android:visibility="invisible" />
         </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/editSocialsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/layoutSocials"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@android:dimen/app_icon_size"
+                    android:layout_height="@android:dimen/app_icon_size"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/soundcloudlogo" />
+
+                <EditText
+                    android:id="@+id/soundcloudLinkEdit"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:hint="SC Profile link here"
+                    android:inputType="textNoSuggestions" />
+
+                <ImageButton
+                    android:id="@+id/confirmSCLEdit"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/white"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/checkmark" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@android:dimen/app_icon_size"
+                    android:layout_height="@android:dimen/app_icon_size"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/spotify" />
+
+                <EditText
+                    android:id="@+id/spotifyEdit"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:hint="Spotify Profile link here"
+                    android:inputType="textNoSuggestions" />
+
+                <ImageButton
+                    android:id="@+id/confirmSpotifyEdit"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/white"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/checkmark" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@android:dimen/app_icon_size"
+                    android:layout_height="@android:dimen/app_icon_size"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/youtube" />
+
+                <EditText
+                    android:id="@+id/youtubeEdit"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:hint="Youtube Profile link here"
+                    android:inputType="textNoSuggestions" />
+
+                <ImageButton
+                    android:id="@+id/confirmYoutubeEdit"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/white"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/checkmark" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@android:dimen/app_icon_size"
+                    android:layout_height="@android:dimen/app_icon_size"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/instagram" />
+
+                <EditText
+                    android:id="@+id/instagramEdit"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:hint="Instagram Profile link here"
+                    android:inputType="textNoSuggestions" />
+
+                <ImageButton
+                    android:id="@+id/confirmInstagramEdit"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/white"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/checkmark" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@android:dimen/app_icon_size"
+                    android:layout_height="@android:dimen/app_icon_size"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/facebook" />
+
+                <EditText
+                    android:id="@+id/facebookEdit"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:hint="Facebook Profile link here"
+                    android:inputType="textNoSuggestions" />
+
+                <ImageButton
+                    android:id="@+id/confirmFacebookEdit"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="@color/white"
+                    android:scaleType="fitCenter"
+                    app:srcCompat="@drawable/checkmark" />
+            </LinearLayout>
+
+        </LinearLayout>
+
     </RelativeLayout>
 </androidx.cardview.widget.CardView>
