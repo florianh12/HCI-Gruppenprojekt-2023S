@@ -32,7 +32,7 @@ class ChatAdapter(private val myChats: MutableList<Chat>) :
             participant.user.equals(UserData.user)
         }!!.unreadMessages
         //Show unread message count if there are any otherwise hide textview
-        if (unread!! > 0)
+        if (unread > 0)
             holder.unreadMessages.text = String() + unread
         else {
             holder.unreadMessages.visibility = View.INVISIBLE

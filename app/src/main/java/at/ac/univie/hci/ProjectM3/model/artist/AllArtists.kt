@@ -29,28 +29,28 @@ object AllArtists {
     fun initialize(context: Context) {
         //initialize prepared example data to populate the app
         //entries are done manually, but are easily scaleable
-        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/1210491988")
         soundcloud.add("https://soundcloud.com/bros-tv-733718966?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("")
         youtube.add("")
         instagram.add("https://www.instagram.com/karl.nehammer/")
         facebook.add("https://www.facebook.com/nehammerkarl/")
 
-        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/330825038")
         soundcloud.add("https://soundcloud.com/user-401565899?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/7KksEpdok2fNHMXn9O24lU")
         youtube.add("https://www.youtube.com/@DonaldDucc")
         instagram.add("https://www.instagram.com/realdonaldtrump/")
         facebook.add("https://www.facebook.com/DonaldTrump/")
 
-        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/170154435")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/597146499")
         soundcloud.add("https://soundcloud.com/vladimirputin-2?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/7xBu5EPnT0ywaHvkAlgNth")
         youtube.add("https://www.youtube.com/@thegreatdictator2534")
         instagram.add("https://www.instagram.com/russian_kremlin/")
         facebook.add("https://www.facebook.com/events/the-lyric/the-great-dictator-pg/1358979377503701/?locale=de_DE")
 
-        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/300751391")
+        soundcloudPreview.add("https%3A//api.soundcloud.com/tracks/600219174")
         soundcloud.add("https://soundcloud.com/brianthesun?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing")
         spotify.add("https://open.spotify.com/artist/5CVx8gIHxBaYMuQVXr8ogM")
         youtube.add("https://www.youtube.com/@ukrainianpatrioticsongswit2552")
