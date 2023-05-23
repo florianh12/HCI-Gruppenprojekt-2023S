@@ -10,8 +10,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import at.ac.univie.hci.ProjectM3.databinding.FragmentEventBinding
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotAdapter
+import java.util.LinkedList
 
 class EventFragment : Fragment() {
 
@@ -38,7 +40,7 @@ class EventFragment : Fragment() {
         return binding.root
     }
 
-
+    //sets the layout values in accordance with the data received
     private fun setEvent(event: Event, fromCalendar: Boolean) {
         binding.BackButton.setOnClickListener {
             requireActivity().supportFragmentManager.popBackStack()
@@ -60,12 +62,13 @@ class EventFragment : Fragment() {
         binding.EventDescription.text = event.description
 
         var slots = event.timeSlots
+        //filter the timeslots if coming from Calendar to only contain slots, for which the user has applied or got the job
         if (fromCalendar)
             slots = slots.filter { timeSlot ->
                 timeSlot.applicants.contains(UserData.user) || (timeSlot.takenBy != null && timeSlot.takenBy!!.equals(
                     UserData.user
                 ))
-            }.toMutableList()
+            }.toCollection(LinkedList<TimeSlot>())
         binding.TimeSlotRecycler.layoutManager = LinearLayoutManager(context)
         binding.TimeSlotRecycler.adapter =
             TimeSlotAdapter(slots, event.name)

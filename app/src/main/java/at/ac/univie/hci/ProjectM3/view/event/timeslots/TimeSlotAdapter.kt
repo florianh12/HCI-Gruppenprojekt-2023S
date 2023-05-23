@@ -50,23 +50,30 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String) :
         updateButton(holder, position)
 
         // updates timeslot status (graphically)
-        updateTimeslot(holder, position)
+        updateTimeslotStatus(holder, position)
 
-        //Adds/Removes applicants from timeslot applicant list
+        //Adds/Removes applicants from timeslot applicant list and sets the takenBy value null if it contains the current user
         holder.applyCancelButton.setOnClickListener {
             if (timeSlots[position].applicants.contains(UserData.user)) {
                 timeSlots[position].applicants.remove(UserData.user)
+                if (timeSlots[position].takenBy != null && timeSlots[position].takenBy!!.equals(
+                        UserData.user
+                    )
+                )
+                    timeSlots[position].takenBy = null
                 updateButton(holder, position)
-                updateTimeslot(holder, position)
+                updateTimeslotStatus(holder, position)
             } else {
                 timeSlots[position].applicants.add(UserData.user)
                 updateButton(holder, position)
-                updateTimeslot(holder, position)
+                updateTimeslotStatus(holder, position)
             }
         }
     }
 
-    private fun updateTimeslot(holder: TimeSlotAdapter.TimeSlotViewHolder, position: Int) {
+    private fun updateTimeslotStatus(holder: TimeSlotAdapter.TimeSlotViewHolder, position: Int) {
+        //If the timeslot has no applicants and is not taken it is vacant, otherwise display how many
+        //if the timeslot is taken and is taken by the user it is accepted, otherwise it is taken
         if (timeSlots[position].takenBy == null)
             if (timeSlots[position].applicants.isEmpty()) {
                 holder.status.text = "Vacant"
@@ -89,8 +96,23 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String) :
                 )
             }
         else {
-            holder.status.text = "Taken"
-            holder.status.setTextColor(ContextCompat.getColor(holder.itemView.context, R.color.red))
+            if (timeSlots[position].takenBy!!.equals(UserData.user)) {
+                holder.status.text = "Accepted"
+                holder.status.setTextColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.purple_700
+                    )
+                )
+            } else {
+                holder.status.text = "Taken"
+                holder.status.setTextColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.red
+                    )
+                )
+            }
         }
     }
 
@@ -98,8 +120,12 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String) :
         return timeSlots.size
     }
 
+    //if the applicant or the takenBy value contains the user show cancel else show apply if not taken
     private fun updateButton(holder: TimeSlotViewHolder, position: Int) {
-        if (timeSlots[position].applicants.contains(UserData.user)) {
+        if (timeSlots[position].applicants.contains(UserData.user) || (timeSlots[position].takenBy != null && timeSlots[position].equals(
+                UserData.user
+            ))
+        ) {
             holder.applyCancelButton.text = "Cancel"
             holder.applyCancelButton.setBackgroundColor(
                 ContextCompat.getColor(
@@ -108,13 +134,17 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String) :
                 )
             )
         } else {
-            holder.applyCancelButton.text = "Apply"
-            holder.applyCancelButton.setBackgroundColor(
-                ContextCompat.getColor(
-                    holder.itemView.context,
-                    R.color.green
+            if (timeSlots[position].takenBy != null)
+                holder.applyCancelButton.visibility = View.INVISIBLE
+            else {
+                holder.applyCancelButton.text = "Apply"
+                holder.applyCancelButton.setBackgroundColor(
+                    ContextCompat.getColor(
+                        holder.itemView.context,
+                        R.color.green
+                    )
                 )
-            )
+            }
         }
     }
 

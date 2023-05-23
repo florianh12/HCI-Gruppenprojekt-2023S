@@ -15,6 +15,7 @@ import com.github.javafaker.Faker
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
+import java.util.LinkedList
 import java.util.concurrent.TimeUnit
 import kotlin.random.Random
 
@@ -23,7 +24,7 @@ object AllEvents {
     private val eventImages = mutableListOf<Bitmap>()
     private val fakeGenerator = Faker()
     private val eventDuration = mutableListOf<LocalDateTime>()
-    private val timeSlots = mutableListOf<TimeSlot>()
+    private val timeSlots = LinkedList<TimeSlot>()
 
     init {
     }
@@ -59,7 +60,7 @@ object AllEvents {
                     fakeGenerator.address().streetAddress(),
                     fakeGenerator.lorem().paragraph(Random.nextInt(5)),
                     eventDuration[0], eventDuration[1],
-                    timeSlots.toList()
+                    timeSlots
                 )
                 events.add(event)
 
@@ -72,8 +73,10 @@ object AllEvents {
     //function calculates event boundries and generates timeslots from them
     @Synchronized
     private fun calculateEventDurationAndTimeSlots() {
+        //resets instance variables
         eventDuration.clear()
         timeSlots.clear()
+        //generates begin and end date/time
         val date = fakeGenerator.date().future(30, TimeUnit.DAYS)
         val hour = Random.nextInt(24)
         val minute = (Random.nextInt(2)) * 30
@@ -92,20 +95,23 @@ object AllEvents {
             eventDuration.add(
                 LocalDateTime.of(
                     betterDate.plusDays(1L),
-                    LocalTime.of((hour + duration - 23), minute % Random.nextInt(1, 3))
+                    LocalTime.of((hour + duration - 23), minute)
                 )
             )
         } else {
             eventDuration.add(
                 LocalDateTime.of(
                     betterDate,
-                    LocalTime.of((hour + duration), minute % Random.nextInt(1, 3))
+                    LocalTime.of((hour + duration), minute)
                 )
             )
         }
         //creating timeslots with the duration of 1h
         var offset = 1L
-        while (eventDuration[1].isAfter(eventDuration[0].plusHours(offset))) {
+        while (eventDuration[1].isAfter(eventDuration[0].plusHours(offset)) || eventDuration[1].isEqual(
+                eventDuration[0].plusHours(offset)
+            )
+        ) {
             for (i in 0 until Random.nextInt(1, 7)) {
                 val applicants = mutableListOf<User>()
                 val min = Random.nextInt(AllSavedUsers.users.size)

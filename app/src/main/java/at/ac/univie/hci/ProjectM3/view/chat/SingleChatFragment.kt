@@ -32,8 +32,9 @@ class SingleChatFragment() : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         super.onCreate(savedInstanceState)
-
+        //find correct chat
         val chat: Chat = AllChats.chats.find { it.id == args.chatId }!!
+        //set unread messages to 0
         chat.participants.find { chatter -> chatter.user.equals(UserData.user) }?.unreadMessages = 0
         val view = inflater.inflate(R.layout.single_chat_fragment, container, false)
         val backButton = view.findViewById<ImageButton>(R.id.BackButton)
@@ -53,6 +54,7 @@ class SingleChatFragment() : Fragment() {
         backButton.setOnClickListener {
             requireActivity().supportFragmentManager.popBackStack()
         }
+        //add message to chatlog after clicking on send button
         sendButton.setOnClickListener {
 
             val message =

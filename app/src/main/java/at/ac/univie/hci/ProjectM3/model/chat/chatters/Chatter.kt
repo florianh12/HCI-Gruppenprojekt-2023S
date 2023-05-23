@@ -5,5 +5,5 @@ package at.ac.univie.hci.ProjectM3.model.chat.chatters
  * */
 import at.ac.univie.hci.ProjectM3.model.user.User
 
-//also stores the amount of unread messages
+//stores the amount of unread messages for a User participating in a chat
 data class Chatter(val user: User, var unreadMessages: Int = 0)

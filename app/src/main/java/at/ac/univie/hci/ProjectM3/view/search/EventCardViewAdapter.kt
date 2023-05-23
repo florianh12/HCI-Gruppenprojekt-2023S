@@ -64,6 +64,7 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
 
         holder.addr.text = event.address
 
+        //calculate average salary for event
         var average = 0.0
         for (slot in event.timeSlots)
             average += slot.salary
