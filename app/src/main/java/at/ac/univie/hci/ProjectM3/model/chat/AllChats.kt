@@ -81,7 +81,7 @@ object AllChats {
     fun generateMessageDate(last: LocalDateTime?): LocalDateTime {
         //create date, that is more recent than the last
         if (last == null) {
-            val date = fakeGenerator.date().past(365, TimeUnit.DAYS)
+            val date = fakeGenerator.date().past(365, 20, TimeUnit.DAYS)
             val hour = Random.nextInt(24)
             val minute = (Random.nextInt(60))
             return LocalDateTime.of(
