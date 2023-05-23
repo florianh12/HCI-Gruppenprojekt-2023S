@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.fragments
+package at.ac.univie.hci.ProjectM3.view.artist
 
 import android.os.Bundle
 import android.view.LayoutInflater

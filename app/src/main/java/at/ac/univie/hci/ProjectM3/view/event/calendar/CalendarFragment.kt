@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.fragments
+package at.ac.univie.hci.ProjectM3.view.event.calendar
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -12,8 +12,6 @@ import at.ac.univie.hci.ProjectM3.databinding.FragmentCalendarBinding
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.model.user.UserData
-import at.ac.univie.hci.ProjectM3.view.event.calendar.CalendarAdapter
-import at.ac.univie.hci.ProjectM3.view.event.calendar.CalenderView
 import java.time.LocalDate
 import java.time.YearMonth
 import kotlin.streams.toList
@@ -56,7 +54,7 @@ class CalendarFragment : Fragment(), CalenderView {
         val daysInMonth = daysInMonth(date)
 
         val adapter =
-            CalendarAdapter(daysInMonth, date.withDayOfMonth(1).dayOfWeek.value - 1, true)
+            CalendarAdapter(daysInMonth, date.withDayOfMonth(1).dayOfWeek.value - 1, UserData.isArtist)
         val layoutManager = GridLayoutManager(context, 7)
         calender.layoutManager = layoutManager
         calender.adapter = adapter

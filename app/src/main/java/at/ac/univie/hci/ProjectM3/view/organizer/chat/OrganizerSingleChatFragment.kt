@@ -36,8 +36,7 @@ class OrganizerSingleChatFragment() : Fragment() {
         //find correct chat
         val chat: Chat = AllChats.chats.find { it.id == args.chatId }!!
         //set unread messages to 0
-        chat.participants.find { chatter -> chatter.user.equals(UserData.user) }!!.unreadMessages =
-            0
+        chat.participants.find { chatter -> chatter.user.equals(UserData.user) }!!.unreadMessages = 0
         val view = inflater.inflate(R.layout.organizer_single_chat_fragment, container, false)
         val backButton = view.findViewById<ImageButton>(R.id.BackButton)
         val eventProfilePicture = view.findViewById<ImageView>(R.id.EventProfilePicture)

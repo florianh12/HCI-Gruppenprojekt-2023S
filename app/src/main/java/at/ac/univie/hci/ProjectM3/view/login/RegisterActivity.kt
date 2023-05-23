@@ -1,6 +1,5 @@
 package at.ac.univie.hci.ProjectM3.view.login
 
-import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -11,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.RegistrationController
-import at.ac.univie.hci.ProjectM3.fragments.UserActivity
+import at.ac.univie.hci.ProjectM3.view.UserActivity
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import java.util.LinkedList

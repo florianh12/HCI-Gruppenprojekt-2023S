@@ -9,20 +9,22 @@
         android:id="@+id/nav_search"
         android:name="at.ac.univie.hci.ProjectM3.view.search.SearchFragment"
         android:label="@string/menu_search"
-        tools:layout="@layout/fragment_search" />
+        tools:layout="@layout/fragment_search">
+        <action
+            android:id="@+id/action_navigate_to_organizer_start_destination"
+            app:destination="@id/nav_calendar"
+            app:launchSingleTop="true"
+            app:popUpTo="@+id/nav_search"
+            app:popUpToInclusive="true" />
+    </fragment>
+
     <action
         android:id="@+id/action_search_fragment"
         app:destination="@+id/nav_search" />
 
     <fragment
-        android:id="@+id/nav_map"
-        android:name="at.ac.univie.hci.ProjectM3.fragments.MapFragment"
-        android:label="@string/menu_map"
-        tools:layout="@layout/fragment_map" />
-
-    <fragment
         android:id="@+id/nav_calendar"
-        android:name="at.ac.univie.hci.ProjectM3.fragments.CalendarFragment"
+        android:name="at.ac.univie.hci.ProjectM3.view.event.calendar.CalendarFragment"
         android:label="@string/menu_calendar"
         tools:layout="@layout/fragment_calendar" />
 
@@ -88,11 +90,19 @@
 
     <fragment
         android:id="@+id/nav_organizer_event"
-        android:name="at.ac.univie.hci.ProjectM3.view.event.OrganiserEventFragment"/>
+        android:name="at.ac.univie.hci.ProjectM3.view.event.OrganiserEventFragment">
+        <argument
+            android:name="eventId"
+            app:argType="integer" />
+    </fragment>
 
     <action
         android:id="@+id/action_organizer_event_fragment"
-        app:destination="@id/nav_organizer_event"/>
+        app:destination="@id/nav_organizer_event">
+        <argument
+            android:name="eventId"
+            app:argType="integer" />
+    </action>
 
     <fragment
         android:id="@+id/nav_filters"

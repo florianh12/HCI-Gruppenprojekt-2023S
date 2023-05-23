@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.fragments
+package at.ac.univie.hci.ProjectM3.view
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -10,12 +10,11 @@ import androidx.navigation.fragment.navArgs
 import androidx.navigation.ui.setupWithNavController
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.databinding.FragmentHomeBinding
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import at.ac.univie.hci.ProjectM3.model.user.UserData
+import at.ac.univie.hci.ProjectM3.view.search.SearchFragmentDirections
 
 class HomeFragment : Fragment() {
     private var _binding: FragmentHomeBinding? = null
-
-    private val args : HomeFragmentArgs by navArgs()
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -28,11 +27,16 @@ class HomeFragment : Fragment() {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
 
         val bottomBar = binding.bottomNavigationBar
-        val bottomBarMenu = if (args.isArtist) R.menu.bottom_nav_menu_artist else R.menu.bottom_nav_menu_organizer
+        val bottomBarMenu = if (UserData.isArtist) R.menu.bottom_nav_menu_artist else R.menu.bottom_nav_menu_organizer
         bottomBar.inflateMenu(bottomBarMenu)
 
         val navController = (childFragmentManager.findFragmentById(R.id.nav_host_fragment_home) as NavHostFragment).navController
         bottomBar.setupWithNavController(navController)
+        if (!UserData.isArtist) {
+            val action = SearchFragmentDirections.actionNavigateToOrganizerStartDestination()
+            navController.navigate(action)
+        }
+
         return binding.root
     }
 }

@@ -10,10 +10,13 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.NavHostFragment.Companion.findNavController
+import androidx.navigation.fragment.navArgs
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 
 class OrganiserEventFragment : Fragment() {
+    private val args: OrganiserEventFragmentArgs by navArgs()
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -21,7 +24,8 @@ class OrganiserEventFragment : Fragment() {
     ): View? {
         val view = inflater!!.inflate(R.layout.activity_fragment_organiser, container, false)
 
-        val eventId = requireArguments().getInt("event_id")
+        // val eventId = requireArguments().getInt("event_id")
+        val eventId = args.eventId
         val event = AllEvents.events.firstOrNull{event -> event.id.equals(eventId)}
         if(event == null)
             findNavController(this).popBackStack()

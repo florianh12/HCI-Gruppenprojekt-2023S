@@ -7,6 +7,7 @@ import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import at.ac.univie.hci.ProjectM3.view.event.OrganiserEventFragmentDirections
 import at.ac.univie.hci.ProjectM3.view.search.SearchFragmentDirections
 
 /**
@@ -53,10 +54,11 @@ class EventCalenderDayAdapter(
         holder.view.setOnClickListener { v: View ->
             val event = eventsOnDay[position]
             if (artistCalendar) {
-                val action = SearchFragmentDirections.actionEventFragment(event.id, true)
+                val action = CalendarFragmentDirections.actionEventFragment(event.id, true)
                 v.findNavController().navigate(action)
             } else {
-                //TODO: Start Activity Organizer
+                val action = CalendarFragmentDirections.actionOrganizerEventFragment(event.id)
+                v.findNavController().navigate(action)
             }
         }
     }
