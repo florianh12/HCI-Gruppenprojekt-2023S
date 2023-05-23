@@ -1,20 +1,25 @@
 package at.ac.univie.hci.ProjectM3.view.event.timeslots
 
+import android.content.Context
+import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
+import at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.ArtistSelectionFragment
+import at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.TimeslotHolder
 import java.time.Duration
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-class ManageTimeSlotAdapter (val eventId: Int) : RecyclerView.Adapter<ManageTimeSlotViewHolder>(), TimeSlotManagementInterface {
+class ManageTimeSlotAdapter (val f: Fragment, val eventId: Int) : RecyclerView.Adapter<ManageTimeSlotViewHolder>(), TimeSlotManagementInterface {
     private lateinit var view: View
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ManageTimeSlotViewHolder {
@@ -65,7 +70,16 @@ class ManageTimeSlotAdapter (val eventId: Int) : RecyclerView.Adapter<ManageTime
             }
             //Start new fragment to choose Artist
             artistButton.setOnClickListener {
-                //TODO
+                TimeslotHolder.timeSlot=this
+                val artistFragment = ArtistSelectionFragment()
+                val artistBundle = Bundle()
+                artistBundle.putInt("event_id", eventId)
+                artistBundle.putInt("position", position)
+                artistFragment.arguments=artistBundle
+                val transaction  = f.requireActivity().supportFragmentManager.beginTransaction()
+                transaction.add(artistFragment,"")
+                transaction.addToBackStack("")
+                transaction.commit()
             }
 
             //Setting onClickListener so that Timeslots get deleted when clicked

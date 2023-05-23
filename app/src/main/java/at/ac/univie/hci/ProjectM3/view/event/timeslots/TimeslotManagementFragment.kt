@@ -28,22 +28,23 @@ class TimeslotManagementFragment : Fragment() {
 
         val eventId = requireArguments().getInt("event_id")
         val event = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}
+
+        val backButton = view.findViewById<ImageButton>(R.id.manageTSBackButton)
         if(event == null)
             NavHostFragment.findNavController(this).popBackStack()
         else {
             //find all necessary views
             val titleText = view.findViewById<TextView>(R.id.manageTSTitleText)
-            val backButton = view.findViewById<ImageButton>(R.id.manageTSBackButton)
             val recView = view.findViewById<RecyclerView>(R.id.manageTSRecView)
 
             titleText.text = event.name
 
-            backButton.setOnClickListener {
-                NavHostFragment.findNavController(this).popBackStack()
-            }
-
             recView.layoutManager = LinearLayoutManager(view.context)
+            recView.adapter = ManageTimeSlotAdapter(this, eventId)
 
+        }
+        backButton.setOnClickListener {
+            NavHostFragment.findNavController(this).popBackStack()
         }
         return view
     }
