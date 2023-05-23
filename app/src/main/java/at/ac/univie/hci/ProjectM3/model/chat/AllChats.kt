@@ -37,7 +37,7 @@ object AllChats {
                     artists.add(applicant)
                 }
         }
-        artists = artists.filter { myartist -> !myartist.equals(event.organizer) }!!
+        artists = artists.filter { myartist -> !myartist.equals(event.organizer) }
             .toMutableList()
         //find the corresponding User profiles and create chats between them and the organizer
         for (artist in artists) {
