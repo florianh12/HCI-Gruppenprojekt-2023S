@@ -14,10 +14,13 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.core.widget.addTextChangedListener
+import androidx.recyclerview.widget.LinearLayoutManager
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.databinding.ArtistCardViewBinding
 import at.ac.univie.hci.ProjectM3.model.artist.Artist
+import at.ac.univie.hci.ProjectM3.model.artist.ArtistGenreAdapter
 import at.ac.univie.hci.ProjectM3.model.artist.SocialMediaPlatform
+import at.ac.univie.hci.ProjectM3.view.filters.FilterArgs
 import kotlin.properties.Delegates
 
 /**
@@ -48,8 +51,9 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         // If the view is editable, make all relevant components visible. Normally they are gone
         if (showEdit) {
             binding.editImage.visibility = View.VISIBLE
-            binding.editSoundcloud.visibility = View.VISIBLE
             binding.editArtistName.visibility = View.VISIBLE
+            binding.editGenres.visibility = View.VISIBLE
+            binding.editSoundcloud.visibility = View.VISIBLE
             binding.editSocialsButton.visibility = View.VISIBLE
         }
     }
@@ -64,7 +68,9 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         }
 
         artist.profileImg?.let { binding.profilePictureView.setImageBitmap(artist.profileImg) }
+
         binding.artistName.setText(artist.name, TextView.BufferType.EDITABLE)
+
         binding.artistGenres.text = artist.genres.joinToString(separator = "/")
 
         artist.soundcloudPreviewLink?.let {
@@ -82,6 +88,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
                 binding.layoutSoundcloud.requestLayout()
             }
         }
+        // Setup all buttons for the social media links
         setupSocialMediaLink(
             artist.socialMediaLinks[SocialMediaPlatform.SOUNDCLOUD],
             binding.soundcloudLink
@@ -109,18 +116,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
      * Requires the artist, so it can only be done, when the artist is set
      */
     private fun setupEditableComponents(artist: Artist) {
-        binding.editSoundcloud.setOnClickListener {
-            if (binding.editSoundcloudBox.visibility == GONE) {
-                binding.editSoundcloudBox.visibility = VISIBLE
-                if (artist.soundcloudPreviewLink != null)
-                    binding.soundcloudEdit.setText(
-                        artist.soundcloudPreviewLink!!.removePrefix("https%3A//api.soundcloud.com/tracks/"),
-                        TextView.BufferType.EDITABLE
-                    )
-            } else {
-                binding.editSoundcloudBox.visibility = GONE
-            }
-        }
+        //Setup the event listeners for the edit of the profile image
         binding.editImage.setOnClickListener {
             ImagePickActivityHolder.pickListener = object : ImagePickListener {
                 override fun imageSelected() {
@@ -135,13 +131,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
             ImagePickActivityHolder.resultLauncher.launch(intent)
         }
 
-        binding.confirmSCEdit.setOnClickListener {
-            val fullLink =
-                binding.lblSoundCloud.text.toString() + binding.soundcloudEdit.text.toString()
-            artist.soundcloudPreviewLink = fullLink
-            setSoundCloudLink(fullLink)
-            binding.editSoundcloudBox.visibility = GONE
-        }
+        //Setup the event listeners for the edit of the artist name
         binding.editArtistName.setOnClickListener {
             binding.artistName.clearFocus()
             binding.artistName.isFocusableInTouchMode =
@@ -150,6 +140,49 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
         binding.artistName.addTextChangedListener {
             artist.name = it.toString()
         }
+
+        //Setup the event listeners for the selection of the artist genres
+        binding.editGenres.setOnClickListener {
+            if (binding.genreSelection.visibility == View.GONE) {
+                binding.genreSelection.visibility = View.VISIBLE
+            } else {
+                binding.genreSelection.visibility = View.GONE
+                artist.genres =
+                    (binding.genreSelection.adapter as ArtistGenreAdapter).artistGenres.filterValues { it }.keys.toMutableList()
+                binding.artistGenres.text = artist.genres.joinToString(separator = "/")
+
+            }
+        }
+        binding.genreSelection.adapter =
+            ArtistGenreAdapter(LinkedHashMap(FilterArgs.FilterConsts.GENRES.associateWith {
+                artist.genres.contains(
+                    it
+                )
+            }))
+        binding.genreSelection.layoutManager = LinearLayoutManager(context)
+
+        //Setup the event listeners for the edit of the soundcloud preview
+        binding.editSoundcloud.setOnClickListener {
+            if (binding.editSoundcloudBox.visibility == GONE) {
+                binding.editSoundcloudBox.visibility = VISIBLE
+                if (artist.soundcloudPreviewLink != null)
+                    binding.soundcloudEdit.setText(
+                        artist.soundcloudPreviewLink!!.removePrefix("https%3A//api.soundcloud.com/tracks/"),
+                        TextView.BufferType.EDITABLE
+                    )
+            } else {
+                binding.editSoundcloudBox.visibility = GONE
+            }
+        }
+        binding.confirmSCEdit.setOnClickListener {
+            val fullLink =
+                binding.lblSoundCloud.text.toString() + binding.soundcloudEdit.text.toString()
+            artist.soundcloudPreviewLink = fullLink
+            setSoundCloudLink(fullLink)
+            binding.editSoundcloudBox.visibility = GONE
+        }
+
+        //Setup the event listeners for the edit of the social buttons
         binding.editSocialsButton.setOnClickListener {
             if (binding.editSocialsLayout.visibility == View.GONE) {
                 binding.editSocialsLayout.visibility = View.VISIBLE
@@ -207,6 +240,7 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
     /**
      * Setup the webview for soundcloud
      */
+    @SuppressLint("SetJavaScriptEnabled")
     private fun setSoundCloudLink(link: String) {
         val html =
             "<!DOCTYPE html><html> <head> <meta charset=\"UTF-8\"><meta name=\"viewport\" " +
@@ -216,8 +250,8 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
                     "<body style=\"background:black;margin:0 0 0 0; padding:0 0 0 0;\"> <iframe id=\"sc-widget " +
                     "\" width=\"100%\" height=\"50%\"" +
                     " src=\"https://w.soundcloud.com/player/?url=" + link +
-                    "&color=ff5500&amp;auto_play=false&amp;hide_related=false&amp;show_comments=false&amp;" +
-                    "show_user=true&amp;show_reposts=false\" frameborder=\"no\" scrolling=\"no\"></iframe>" +
+                    "&color=6200ee&amp;auto_play=false&amp;hide_related=true&amp;show_comments=true&amp;" +
+                    "show_user=false&amp;show_reposts=false\" frameborder=\"no\" scrolling=\"no\"></iframe>" +
                     "<script src=\"https://w.soundcloud.com/player/api.js\" type=\"text/javascript\"></script> </body> </html> "
         binding.soundcloudWebView.settings.javaScriptEnabled = true
         binding.soundcloudWebView.settings.loadWithOverviewMode = true

@@ -78,23 +78,53 @@
 
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/artistGenres"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:id="@+id/genresLayout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/artistNameLayout"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentEnd="true"
-            android:text="Genres"
-            android:textAlignment="center"
-            android:textSize="16sp" />
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/artistGenres"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_alignParentEnd="true"
+                    android:text="Genres"
+                    android:textAlignment="center"
+                    android:textSize="16sp" />
+
+                <ImageButton
+                    android:id="@+id/editGenres"
+                    android:layout_width="16sp"
+                    android:layout_height="32sp"
+                    android:backgroundTint="@color/white"
+                    android:scaleType="centerCrop"
+                    app:srcCompat="@drawable/edit"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/genreSelection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
 
 
         <RelativeLayout
             android:id="@+id/layoutSoundcloud"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/artistGenres"
+            android:layout_below="@+id/genresLayout"
             android:orientation="horizontal"
             tools:ignore="WebViewLayout">
 
