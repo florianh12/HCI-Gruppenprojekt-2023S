@@ -1,17 +1,21 @@
 package at.ac.univie.hci.ProjectM3.view.event.calendar
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
+import android.view.View.GONE
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.databinding.FragmentCalendarBinding
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.model.user.UserData
+import at.ac.univie.hci.ProjectM3.view.event.EventCreationActivity
 import java.time.LocalDate
 import java.time.YearMonth
 import kotlin.streams.toList
@@ -44,6 +48,15 @@ class CalendarFragment : Fragment(), CalenderView {
         binding.nextMonth.setOnClickListener {
             date = date.plusMonths(1)
             setMonth()
+        }
+
+        if (UserData.isArtist)
+            binding.addEventButton.visibility = GONE
+        else {
+            binding.addEventButton.setOnClickListener {
+                val intent = Intent(requireContext(), EventCreationActivity::class.java)
+                this.startActivity(intent)
+            }
         }
 
         return binding.root
