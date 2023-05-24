@@ -8,6 +8,10 @@ import android.widget.CheckBox
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 
+/**
+ * @author David Wild
+ * Used for displaying the genres as Textboxes, so the user can select them
+ */
 class GenreAdapter : RecyclerView.Adapter<GenreAdapter.ViewHolder>() {
     private var disableItems = false
 

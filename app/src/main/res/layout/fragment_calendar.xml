@@ -15,6 +15,7 @@
         app:backgroundTint="@color/design_default_color_primary"
         app:srcCompat="@android:drawable/ic_input_add"
         app:fabSize="normal"
+        app:maxImageSize="36dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

@@ -11,6 +11,10 @@ import at.ac.univie.hci.ProjectM3.view.search.SearchFragmentDirections
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.view.event.EventCardViewAdapter
 
+/**
+ * @author David Wild
+ * Used so the artist can search for events
+ */
 class SearchFragment : Fragment() {
     private var _binding: FragmentSearchBinding? = null
 
@@ -30,6 +34,7 @@ class SearchFragment : Fragment() {
         searchResults.adapter = adapter
         searchResults.layoutManager = LinearLayoutManager(this.requireContext())
 
+        // filter the events, when the query of the searchbox changes
         binding.searchboxForEvents.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?) : Boolean {
                 adapter.filter(query ?: "")
@@ -42,13 +47,14 @@ class SearchFragment : Fragment() {
             }
         })
 
+        // navigate to filtersFragment
         binding.buttonSetFilters.setOnClickListener { v: View ->
             val action = SearchFragmentDirections.actionFiltersFragment()
             v.findNavController().navigate(action)
         }
 
-        // Forces to filter- the list.
-        // Todo: this is a shitty workaround. fix this
+        // Forces to filter the list.
+        // this is a shitty workaround.
         adapter.filter("")
 
         return binding.root

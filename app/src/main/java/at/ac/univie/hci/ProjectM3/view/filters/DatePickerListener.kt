@@ -10,6 +10,15 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
+/**
+ * @author David Wild
+ * Is a listener
+ * I give a button as an argument and it sets on it itself as listener.
+ * When the button gets clicked, the android date picker pops up.
+ * When a date was selected, the text of the button changes to this date.
+ * Very convenient to use
+ * Very human design
+ */
 class DatePickerListener(private val context: Context, private val button: Button) : OnClickListener, DatePickerDialog.OnDateSetListener {
     private val calendar = Calendar.getInstance()
 

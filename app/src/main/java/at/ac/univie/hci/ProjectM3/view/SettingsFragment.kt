@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.fragments
+package at.ac.univie.hci.ProjectM3.view
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,6 +8,10 @@ import androidx.fragment.app.Fragment
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.databinding.FragmentSettingsBinding
 
+/**
+ * @author David Wild
+ * Settings fragment does nothing. Is a pure mock up
+ */
 class SettingsFragment : Fragment() {
     private var _binding: FragmentSettingsBinding? = null
 

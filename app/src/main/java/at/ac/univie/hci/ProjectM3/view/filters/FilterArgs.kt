@@ -4,6 +4,10 @@ import java.time.LocalDateTime
 import java.util.logging.Filter
 
 
+/**
+ * @author David Wild
+ * Object used for saving the filter settings
+ */
 object FilterArgs {
     object FilterConsts {
         const val SALARY_LOW_LIMIT = 0.0

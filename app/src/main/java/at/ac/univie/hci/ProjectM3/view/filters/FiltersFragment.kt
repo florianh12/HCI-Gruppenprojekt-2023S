@@ -10,6 +10,10 @@ import androidx.navigation.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import at.ac.univie.hci.ProjectM3.databinding.FragmentFiltersBinding
 
+/**
+ * @author David Wild
+ * Fragment for selecting the filters, for the search
+ */
 class FiltersFragment : Fragment() {
     private var _binding: FragmentFiltersBinding? = null
 
@@ -40,6 +44,9 @@ class FiltersFragment : Fragment() {
         return binding.root
     }
 
+    /**
+     * Used to initialize the view with the right values
+     */
     private fun syncFilters() {
         binding.editTextMinumumPay.setText(FilterArgs.salary_low_limit.toString())
         binding.editTextMaximumPay.setText(FilterArgs.salary_high_limit.toString())
@@ -49,7 +56,12 @@ class FiltersFragment : Fragment() {
         (binding.recyclerViewGenres.adapter as GenreAdapter).setDisableItems(FilterArgs.genreTagsAllSelected)
     }
 
+    /**
+     * Gets called when the "applied Filters" - Button is clicked
+     * Puts the values of the filters in the global static FilterArgs-object
+     */
     private fun applyFilters(v: View) {
+        // pay
         val textMinimumPay = binding.editTextMinumumPay.text.toString()
         val textMaximumPay = binding.editTextMaximumPay.text.toString()
 
@@ -58,12 +70,14 @@ class FiltersFragment : Fragment() {
         if (textMaximumPay.isNotEmpty())
             FilterArgs.salary_high_limit = textMaximumPay.toDouble()
 
+        // date
         FilterArgs.begin = DateStringConverter.localDateTimeFromString(binding.buttonDateBegin.text.toString())
         FilterArgs.end = DateStringConverter.localDateTimeFromString(binding.buttonDateEnd.text.toString())
 
         // genre filters are being applied directly.
         FilterArgs.genreTagsAllSelected = binding.checkBoxAllGenres.isChecked
 
+        // navigate back to search
         val action = FiltersFragmentDirections.actionSearchFragment()
         v.findNavController().navigate(action)
     }

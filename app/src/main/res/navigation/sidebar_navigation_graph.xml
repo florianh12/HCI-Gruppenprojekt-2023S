@@ -19,7 +19,7 @@
 
     <fragment
         android:id="@+id/nav_settings"
-        android:name="at.ac.univie.hci.ProjectM3.fragments.SettingsFragment"
+        android:name="at.ac.univie.hci.ProjectM3.view.SettingsFragment"
         android:label="@string/menu_settings"
         tools:layout="@layout/fragment_settings" />
 
