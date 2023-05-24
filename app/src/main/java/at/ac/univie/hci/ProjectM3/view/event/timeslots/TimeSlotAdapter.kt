@@ -11,13 +11,15 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.chat.AllChats
+import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import java.time.format.DateTimeFormatter
 
-class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String) :
+class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val event: Event) :
     RecyclerView.Adapter<TimeSlotAdapter.TimeSlotViewHolder>() {
-
+    val eventName = event.name
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -60,6 +62,15 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String) :
                 updateTimeslotStatus(holder, position)
             } else {
                 timeSlots[position].applicants.add(UserData.user)
+                if (AllChats.chats.find { chat ->
+                        chat.event.equals(event) && chat.participants.any {
+                            it.user.equals(
+                                UserData.user
+                            )
+                        }
+                    } == null) {
+                    AllChats.createEmptyChat(UserData.user, event)
+                }
                 updateButton(holder, position)
                 updateTimeslotStatus(holder, position)
             }
