@@ -34,12 +34,12 @@ class EditTimeSlotAdapter : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
 
         //writing the associated values into textViews
         startTime.text = TimeSlotList.timeslots[position].begin.format(
-            DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
+            DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(
                 Locale.GERMANY
             )
         )
         endTime.text = TimeSlotList.timeslots[position].end.format(
-            DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
+            DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(
                 Locale.GERMANY
             )
         )

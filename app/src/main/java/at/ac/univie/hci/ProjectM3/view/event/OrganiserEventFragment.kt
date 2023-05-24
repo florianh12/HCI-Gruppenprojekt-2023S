@@ -13,6 +13,8 @@ import androidx.navigation.fragment.NavHostFragment.Companion.findNavController
 import androidx.navigation.fragment.navArgs
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
+import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeslotManagementFragment
+import at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.ArtistSelectionFragment
 
 class OrganiserEventFragment : Fragment() {
     private val args: OrganiserEventFragmentArgs by navArgs()
@@ -69,7 +71,14 @@ class OrganiserEventFragment : Fragment() {
                 imageView.setImageBitmap(event.image)
 
             timeslotButton.setOnClickListener {
-                //TODO Tmeslots bearbeiten
+                val tsFragment = TimeslotManagementFragment()
+                val tsBundle = Bundle()
+                tsBundle.putInt("event_id", eventId)
+                tsFragment.arguments=tsBundle
+                val transaction  = activity!!.supportFragmentManager.beginTransaction()
+                transaction.add(tsFragment,"")
+                transaction.addToBackStack("")
+                transaction.commit()
             }
             cancelButton.setOnClickListener {
                 val index = AllEvents.events.indexOf(event)
