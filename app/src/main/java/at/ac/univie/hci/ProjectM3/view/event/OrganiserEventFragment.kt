@@ -9,12 +9,12 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment.Companion.findNavController
 import androidx.navigation.fragment.navArgs
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
-import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeslotManagementFragment
-import at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.ArtistSelectionFragment
+import at.ac.univie.hci.ProjectM3.view.event.calendar.CalendarFragmentDirections
 
 class OrganiserEventFragment : Fragment() {
     private val args: OrganiserEventFragmentArgs by navArgs()
@@ -71,17 +71,20 @@ class OrganiserEventFragment : Fragment() {
                 imageView.setImageBitmap(event.image)
 
             timeslotButton.setOnClickListener {
-                val tsFragment = TimeslotManagementFragment()
+                val action = OrganiserEventFragmentDirections.actionTimeslotManagementFragment(event.id)
+                it.findNavController().navigate(action)
+                /*val tsFragment = TimeslotManagementFragment()
                 val tsBundle = Bundle()
                 tsBundle.putInt("event_id", eventId)
                 tsFragment.arguments=tsBundle
                 val transaction  = activity!!.supportFragmentManager.beginTransaction()
                 transaction.add(tsFragment,"")
                 transaction.addToBackStack("")
-                transaction.commit()
+                transaction.commit()*/
             }
             cancelButton.setOnClickListener {
                 val index = AllEvents.events.indexOf(event)
+                AllEvents.events.removeAt(index)
                 findNavController(this).popBackStack()
             }
             backButton.setOnClickListener {

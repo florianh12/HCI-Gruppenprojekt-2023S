@@ -7,12 +7,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageButton
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.fragment.navArgs
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.view.artist.ArtistView
 
 class ArtistProfileFramentSelection : Fragment() {
 
+    private val args: ArtistProfileFramentSelectionArgs by navArgs()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

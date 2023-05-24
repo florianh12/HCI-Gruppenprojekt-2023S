@@ -8,10 +8,12 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.navigation.findNavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
+import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeslotManagementFragmentDirections
 
 class ArtistSelectionAdapter (val f: Fragment, val eventId: Int, val pos: Int) : RecyclerView.Adapter<ArtistSelectionViewHolder>(){
     private lateinit var view: View
@@ -48,7 +50,9 @@ class ArtistSelectionAdapter (val f: Fragment, val eventId: Int, val pos: Int) :
             if (artist.artistProfile.profileImg != null)
                 img.setImageBitmap(artist.artistProfile.profileImg)
             profileButton.setOnClickListener {
-                val artistFragment = ArtistProfileFramentSelection()
+                val action = ArtistSelectionFragmentDirections.navArtistProfileFragmentSelection(event.id, pos, position)
+                it.findNavController().navigate(action)
+                /*val artistFragment = ArtistProfileFramentSelection()
                 val artistBundle = Bundle()
                 artistBundle.putInt("event_id", eventId)
                 artistBundle.putInt("position", pos)
@@ -58,6 +62,7 @@ class ArtistSelectionAdapter (val f: Fragment, val eventId: Int, val pos: Int) :
                 transaction.add(artistFragment,"")
                 transaction.addToBackStack("")
                 transaction.commit()
+                */
             }
             selectButton.setOnClickListener {
                 TimeslotHolder.timeSlot.changeArtistName(artist.username)

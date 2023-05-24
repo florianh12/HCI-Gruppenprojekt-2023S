@@ -35,7 +35,7 @@ class EditTimeSlotAdapter : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
             TimeSlotList.timeslots[position].begin.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
         endTime.text =
             TimeSlotList.timeslots[position].end.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
-        payment.text = TimeSlotList.timeslots[position].salary.toString() + '€'
+        payment.text = (Math.floor(TimeSlotList.timeslots[position].salary*100)/100).toString() + '€'
 
         //Setting onClickListener so that Timeslots get deleted when clicked
         //Timeslots after get adjusted accordingly with their length retained

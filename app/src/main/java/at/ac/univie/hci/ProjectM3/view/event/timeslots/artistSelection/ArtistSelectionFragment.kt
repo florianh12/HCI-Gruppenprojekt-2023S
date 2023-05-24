@@ -8,11 +8,13 @@ import android.view.ViewGroup
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.ManageTimeSlotAdapter
+import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeslotManagementFragmentArgs
 
 
 class ArtistSelectionFragment : Fragment() {
@@ -21,14 +23,16 @@ class ArtistSelectionFragment : Fragment() {
         super.onCreate(savedInstanceState)
     }
 
+    private val args: ArtistSelectionFragmentArgs by navArgs()
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         //the values
         val view = inflater.inflate(R.layout.fragment_artist_selection, container, false)
-        val eventId = requireArguments().getInt("event_id")
-        val timeslotPos = requireArguments().getInt("position")
+        val eventId = args.eventId
+        val timeslotPos = args.position
         //Finding all relevant views
         val titleText = view.findViewById<TextView>(R.id.artistSelectionTitle)
         val backButton = view.findViewById<ImageButton>(R.id.artistSelectionBackButton)
