@@ -153,7 +153,7 @@ class EventCreationActivity : AppCompatActivity() {
                         year, month, day, hour, minute
                     )
                     year = pickedYear
-                    month = pickedMonth
+                    month = pickedMonth+1
                     day = pickedDay
                     val newBeginTime = LocalDateTime.of(
                         year, month, day, hour, minute

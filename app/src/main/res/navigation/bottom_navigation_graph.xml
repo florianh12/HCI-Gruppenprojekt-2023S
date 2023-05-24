@@ -116,9 +116,67 @@
 
     <fragment
         android:id="@+id/nav_timeslot_management"
-        android:name="at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeslotManagementFragment" />
+        android:name="at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeslotManagementFragment" >
+        <argument
+            android:name="eventId"
+            app:argType="integer" />
+    </fragment>
 
     <action
         android:id="@+id/action_timeslot_management_fragment"
-        app:destination="@+id/nav_timeslot_management" />
+        app:destination="@+id/nav_timeslot_management" >
+        <argument
+            android:name="eventId"
+            app:argType="integer" />
+    </action>
+
+    <fragment
+        android:id="@+id/nav_artist_selection"
+        android:name="at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.ArtistSelectionFragment">
+        <argument
+            android:name="eventId"
+            app:argType="integer" />
+        <argument
+            android:name="position"
+            app:argType="integer" />
+    </fragment>
+
+    <action
+        android:id="@+id/action_artist_selection_fragment"
+        app:destination="@+id/nav_artist_selection">
+        <argument
+            android:name="eventId"
+            app:argType="integer" />
+        <argument
+            android:name="position"
+            app:argType="integer" />
+    </action>
+
+    <fragment
+        android:id="@+id/nav_artist_profile_selection"
+        android:name="at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.ArtistProfileFramentSelection">
+        <argument
+            android:name="eventId"
+            app:argType="integer" />
+        <argument
+            android:name="position"
+            app:argType="integer" />
+        <argument
+            android:name="artist"
+            app:argType="integer" />
+    </fragment>
+
+    <action
+        android:id="@+id/nav_artist_profile_fragment_selection"
+        app:destination="@+id/nav_artist_profile_selection">
+        <argument
+            android:name="eventId"
+            app:argType="integer" />
+        <argument
+            android:name="position"
+            app:argType="integer" />
+        <argument
+            android:name="artist"
+            app:argType="integer" />
+    </action>
 </navigation>

@@ -7,10 +7,12 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
+import at.ac.univie.hci.ProjectM3.view.event.OrganiserEventFragmentDirections
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.ArtistSelectionFragment
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.TimeslotHolder
 import java.time.Duration
@@ -54,16 +56,20 @@ class ManageTimeSlotAdapter(val f: Fragment, val eventId: Int) :
                 event.timeSlots[position].begin.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
             endTime.text =
                 event.timeSlots[position].end.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
-            payment.text = event.timeSlots[position].salary.toString() + '€'
+            val pay = Math.floor(event.timeSlots[position].salary*100)/100
+            payment.text = pay.toString() + '€'
             if (event.timeSlots[position].takenBy != null) {
                 artist.text = event.timeSlots[position].takenBy!!.username
             } else {
                 artist.text = "No artist selected yet"
             }
+            artistButton.text = event.timeSlots[position].applicants.size.toString()+"Applicants"
             //Start new fragment to choose Artist
             artistButton.setOnClickListener {
                 TimeslotHolder.timeSlot = this
-                val artistFragment = ArtistSelectionFragment()
+                val action = TimeslotManagementFragmentDirections.actionArtistSelectionFragment(event.id, position)
+                it.findNavController().navigate(action)
+            /*val artistFragment = ArtistSelectionFragment()
                 val artistBundle = Bundle()
                 artistBundle.putInt("event_id", eventId)
                 artistBundle.putInt("position", position)
@@ -71,7 +77,7 @@ class ManageTimeSlotAdapter(val f: Fragment, val eventId: Int) :
                 val transaction = f.requireActivity().supportFragmentManager.beginTransaction()
                 transaction.add(artistFragment, "")
                 transaction.addToBackStack("")
-                transaction.commit()
+                transaction.commit()*/
             }
 
             //Setting onClickListener so that Timeslots get deleted when clicked

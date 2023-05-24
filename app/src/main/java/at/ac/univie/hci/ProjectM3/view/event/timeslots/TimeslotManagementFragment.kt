@@ -9,16 +9,16 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.navigation.fragment.FragmentNavigator
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
+import at.ac.univie.hci.ProjectM3.view.event.OrganiserEventFragmentArgs
 
 class TimeslotManagementFragment : Fragment() {
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
+    private val args: TimeslotManagementFragmentArgs by navArgs()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -26,7 +26,7 @@ class TimeslotManagementFragment : Fragment() {
     ): View? {
         val view = inflater.inflate(R.layout.timeslot_management_fragment, container, false)
 
-        val eventId = requireArguments().getInt("event_id")
+        val eventId = args.eventId
         val event = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}
 
         val backButton = view.findViewById<ImageButton>(R.id.manageTSBackButton)
