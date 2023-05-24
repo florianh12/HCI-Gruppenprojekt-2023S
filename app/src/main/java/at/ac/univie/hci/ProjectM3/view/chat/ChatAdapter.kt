@@ -17,16 +17,33 @@ import at.ac.univie.hci.ProjectM3.model.user.UserData
 //Show all open Chats in the recyclerview as cardview
 class ChatAdapter(private val myChats: MutableList<Chat>) :
     RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
-        return ChatViewHolder(
-            LayoutInflater.from(parent.context).inflate(R.layout.chat_card_view, parent, false)
-        )
 
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ChatViewHolder {
+        //Select correct Layout for Chat, depnding on viewing asd Artist or Organizer
+        if (UserData.isArtist)
+            return ChatViewHolder(
+                LayoutInflater.from(parent.context).inflate(R.layout.chat_card_view, parent, false)
+            )
+        return ChatViewHolder(
+            LayoutInflater.from(parent.context)
+                .inflate(R.layout.organizer_chat_card_view, parent, false)
+        )
     }
 
     override fun onBindViewHolder(holder: ChatViewHolder, position: Int) {
         holder.eventProfilePicture.setImageBitmap(myChats[position].event.image)
         holder.eventName.text = myChats[position].event.name
+
+        //Set Artist Name if looking as organizer
+        if (!UserData.isArtist) {
+            val artist = myChats[position].participants.find { participant ->
+                !participant.user.equals(UserData.user)
+            }!!
+            holder.itemView.findViewById<TextView>(R.id.ArtistName).text =
+                artist.user.artistProfile.name
+        }
+
 
         val unread = myChats[position].participants.find { participant ->
             participant.user.equals(UserData.user)

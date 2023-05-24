@@ -35,11 +35,26 @@ class SingleChatFragment() : Fragment() {
         //find correct chat
         val chat: Chat = AllChats.chats.find { it.id == args.chatId }!!
         //set unread messages to 0
-        chat.participants.find { chatter -> chatter.user.equals(UserData.user) }?.unreadMessages = 0
-        val view = inflater.inflate(R.layout.single_chat_fragment, container, false)
+        chat.participants.find { chatter -> chatter.user.equals(UserData.user) }!!.unreadMessages =
+            0
+        lateinit var view: View
+        //If the user is the Artist inflate the Artist Chat layout, otherwise the organizer Chat layout
+        if (UserData.isArtist)
+            view = inflater.inflate(R.layout.single_chat_fragment, container, false)
+        else
+            view = inflater.inflate(R.layout.organizer_single_chat_fragment, container, false)
+
         val backButton = view.findViewById<ImageButton>(R.id.BackButton)
         val eventProfilePicture = view.findViewById<ImageView>(R.id.EventProfilePicture)
         val eventName = view.findViewById<TextView>(R.id.ChatEventName)
+        //Set Artist Name if looking at Chat as Organizer
+        if (!UserData.isArtist) {
+            val artistName = view.findViewById<TextView>(R.id.ChatArtistName)
+            val artist = chat.participants.find { participant ->
+                !participant.user.equals(UserData.user)
+            }!!
+            artistName.text = artist.user.artistProfile.name
+        }
         val messagesRecycler = view.findViewById<RecyclerView>(R.id.MessagesRecycler)
         val messageEntryField = view.findViewById<MultiAutoCompleteTextView>(R.id.MessageEntryField)
         val sendButton = view.findViewById<ImageButton>(R.id.SendButton)

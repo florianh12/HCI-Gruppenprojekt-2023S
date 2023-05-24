@@ -22,10 +22,15 @@ class ChatFragment() : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        //filter chats for current user, who is not organizer of the event
-        val chats =
-            AllChats.chats.filter { chat -> chat.participants.any { it.user == UserData.user } && chat.event.organizer != UserData.user } as MutableList<Chat>
-        val myChats: MutableList<Chat> = chats.toMutableList()
+        //filter chats for current user, who is not organizer of the event if looking as artist
+        //if looking as Organizer look for current User who is the event organizer
+        lateinit var chats: MutableList<Chat>
+        if (UserData.isArtist)
+            chats =
+                AllChats.chats.filter { chat -> chat.participants.any { it.user == UserData.user } && chat.event.organizer != UserData.user } as MutableList<Chat>
+        else
+            chats =
+                AllChats.chats.filter { chat -> chat.participants.any { it.user == UserData.user } && chat.event.organizer == UserData.user } as MutableList<Chat>
 
         val view = inflater.inflate(R.layout.chat_view, container, false)
         val chatRecycler = view.findViewById<RecyclerView>(R.id.ChatRecycler)
