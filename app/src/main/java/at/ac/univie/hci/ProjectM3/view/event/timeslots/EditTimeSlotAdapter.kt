@@ -31,23 +31,10 @@ class EditTimeSlotAdapter : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
         val deleteButton = view.findViewById<Button>(R.id.deleteButtonEditTS)
 
         //writing the associated values into textViews
-<<<<<<< HEAD
-        startTime.text = TimeSlotList.timeslots[position].begin.format(
-            DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(
-                Locale.GERMANY
-            )
-        )
-        endTime.text = TimeSlotList.timeslots[position].end.format(
-            DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(
-                Locale.GERMANY
-            )
-        )
-=======
         startTime.text =
             TimeSlotList.timeslots[position].begin.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
         endTime.text =
             TimeSlotList.timeslots[position].end.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
->>>>>>> 99f187bfaa53028db2de00249d5c0fbe8a88f6fd
         payment.text = TimeSlotList.timeslots[position].salary.toString() + '€'
 
         //Setting onClickListener so that Timeslots get deleted when clicked
@@ -58,12 +45,7 @@ class EditTimeSlotAdapter : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
             val duration = Duration.between(start, end)
             TimeSlotList.timeslots.removeAt(position)
             for (tslot in TimeSlotList.timeslots) {
-                if (tslot.begin.isAfter(start)) { //HAWI TIME SLOTS SIND FACKIN ZEITSPANNEN WILLST DU FACKIN AUFPASSEN DASS LEUTE KEINEN BLÖDSINN DA REINSCHREIBEN UND TIMSLOTS ÜBERLAPPEN ODER WAS SO FUNKTIONIERT DAS NICHT
-                    //DAS WARAT NULL FUCKIN BENUTZERFREUNDLICH
-                    //WENN WIR STARTDATUM ÄNDERN MÜSSEN WIR DIE ZEITSLOTS ÜBRIGENS AUCH ÄNDERN KÖNNEN
-                    //SCHREIB MEIN FACKIN CODE NICHT UM, OHNE MICH ZU BEFRAGEN ODER ES MIR ZUMINDEST ZU SAGEN WTF
-                    //OIDA
-                    //außerdem hätt ma kommentare lesen können, da wirds eig. halbwegs erklärt
+                if (tslot.begin.isAfter(start)) {
                     tslot.begin = tslot.begin.minusSeconds(duration.seconds)
                     tslot.end = tslot.end.minusSeconds(duration.seconds)
                 }
