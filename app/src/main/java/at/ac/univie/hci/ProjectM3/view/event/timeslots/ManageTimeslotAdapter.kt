@@ -1,6 +1,5 @@
 package at.ac.univie.hci.ProjectM3.view.event.timeslots
 
-import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -16,21 +15,21 @@ import at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.ArtistSel
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.TimeslotHolder
 import java.time.Duration
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
 
-class ManageTimeSlotAdapter (val f: Fragment, val eventId: Int) : RecyclerView.Adapter<ManageTimeSlotViewHolder>(), TimeSlotManagementInterface {
+class ManageTimeSlotAdapter(val f: Fragment, val eventId: Int) :
+    RecyclerView.Adapter<ManageTimeSlotViewHolder>(), TimeSlotManagementInterface {
     private lateinit var view: View
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ManageTimeSlotViewHolder {
         val layoutInflater = LayoutInflater.from(parent.context)
-        val timeslot_row = layoutInflater.inflate(R.layout.timeslot_management_layout, parent, false)
+        val timeslot_row =
+            layoutInflater.inflate(R.layout.timeslot_management_layout, parent, false)
         return ManageTimeSlotViewHolder(timeslot_row)
     }
 
     override fun getItemCount(): Int {
-        val event = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}
-        if(event!=null)
+        val event = AllEvents.events.firstOrNull { event -> event.id.equals(eventId) }
+        if (event != null)
             return event.timeSlots.size
         else
             return 0
@@ -47,37 +46,30 @@ class ManageTimeSlotAdapter (val f: Fragment, val eventId: Int) : RecyclerView.A
         val artistButton = view.findViewById<Button>(R.id.manageTSArtistButton)
         val deleteButton = view.findViewById<Button>(R.id.manageTSDeleteButton)
 
-        val event = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}
+        val event = AllEvents.events.firstOrNull { event -> event.id.equals(eventId) }
 
-        if(event!=null) {
+        if (event != null) {
             //writing the associated values into textViews
-            startTime.text = event.timeSlots[position].begin.format(
-                DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
-                    Locale.GERMANY
-                )
-            )
-            endTime.text = event.timeSlots[position].end.format(
-                DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
-                    Locale.GERMANY
-                )
-            )
+            startTime.text =
+                event.timeSlots[position].begin.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
+            endTime.text =
+                event.timeSlots[position].end.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
             payment.text = event.timeSlots[position].salary.toString() + '€'
-            if(event.timeSlots[position].takenBy!=null){
+            if (event.timeSlots[position].takenBy != null) {
                 artist.text = event.timeSlots[position].takenBy!!.username
-            }
-            else{
+            } else {
                 artist.text = "No artist selected yet"
             }
             //Start new fragment to choose Artist
             artistButton.setOnClickListener {
-                TimeslotHolder.timeSlot=this
+                TimeslotHolder.timeSlot = this
                 val artistFragment = ArtistSelectionFragment()
                 val artistBundle = Bundle()
                 artistBundle.putInt("event_id", eventId)
                 artistBundle.putInt("position", position)
-                artistFragment.arguments=artistBundle
-                val transaction  = f.requireActivity().supportFragmentManager.beginTransaction()
-                transaction.add(artistFragment,"")
+                artistFragment.arguments = artistBundle
+                val transaction = f.requireActivity().supportFragmentManager.beginTransaction()
+                transaction.add(artistFragment, "")
                 transaction.addToBackStack("")
                 transaction.commit()
             }
@@ -88,7 +80,9 @@ class ManageTimeSlotAdapter (val f: Fragment, val eventId: Int) : RecyclerView.A
                 val start = event.timeSlots[position].begin
                 val end = event.timeSlots[position].end
                 val duration = Duration.between(start, end)
-                AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}!!.timeSlots.removeAt(position)
+                AllEvents.events.firstOrNull { event -> event.id.equals(eventId) }!!.timeSlots.removeAt(
+                    position
+                )
                 for (tslot in TimeSlotList.timeslots) {
                     if (tslot.begin.isAfter(start)) {
                         tslot.begin = tslot.begin.minusSeconds(duration.seconds)
@@ -102,9 +96,9 @@ class ManageTimeSlotAdapter (val f: Fragment, val eventId: Int) : RecyclerView.A
     }
 
     override fun changeArtistName(name: String) {
-        if(view!=null){
+        if (view != null) {
             val artist = view.findViewById<TextView>(R.id.manageTSArtistName)
-            artist.text  = name
+            artist.text = name
         }
     }
 

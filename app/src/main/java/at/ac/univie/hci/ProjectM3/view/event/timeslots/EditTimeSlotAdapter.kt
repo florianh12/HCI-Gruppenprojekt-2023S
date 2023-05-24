@@ -10,8 +10,6 @@ import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
 import java.time.Duration
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
 
 class EditTimeSlotAdapter : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EditTimeSlotViewHolder {
@@ -33,6 +31,7 @@ class EditTimeSlotAdapter : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
         val deleteButton = view.findViewById<Button>(R.id.deleteButtonEditTS)
 
         //writing the associated values into textViews
+<<<<<<< HEAD
         startTime.text = TimeSlotList.timeslots[position].begin.format(
             DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(
                 Locale.GERMANY
@@ -43,6 +42,12 @@ class EditTimeSlotAdapter : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
                 Locale.GERMANY
             )
         )
+=======
+        startTime.text =
+            TimeSlotList.timeslots[position].begin.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
+        endTime.text =
+            TimeSlotList.timeslots[position].end.format(DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm"))
+>>>>>>> 99f187bfaa53028db2de00249d5c0fbe8a88f6fd
         payment.text = TimeSlotList.timeslots[position].salary.toString() + '€'
 
         //Setting onClickListener so that Timeslots get deleted when clicked

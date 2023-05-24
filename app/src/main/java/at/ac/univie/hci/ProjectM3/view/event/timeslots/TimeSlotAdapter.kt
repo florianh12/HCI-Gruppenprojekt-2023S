@@ -14,8 +14,6 @@ import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
 
 class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String) :
     RecyclerView.Adapter<TimeSlotAdapter.TimeSlotViewHolder>() {
@@ -33,11 +31,8 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val eventName: String) :
         holder.eventName.text = eventName
 
         //formats time as String based on LocalDateTime Library Methods
-        holder.date.text = timeSlots[position].begin.toLocalDate().format(
-            DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
-                Locale.GERMANY
-            )
-        )
+        holder.date.text =
+            timeSlots[position].begin.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
 
         holder.beginTime.text =
             timeSlots[position].begin.format(DateTimeFormatter.ofPattern("HH:mm"))
