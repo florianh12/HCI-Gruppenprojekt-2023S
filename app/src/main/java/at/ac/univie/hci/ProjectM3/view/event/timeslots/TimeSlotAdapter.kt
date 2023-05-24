@@ -92,7 +92,7 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val event: Event) :
             } else {
                 var statusText = String()
                 statusText += timeSlots[position].applicants.size
-                statusText += " Applicants"
+                statusText += " Applicant(s)"
                 holder.status.text = statusText
                 holder.status.setTextColor(
                     ContextCompat.getColor(

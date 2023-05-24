@@ -15,7 +15,7 @@
     <color name="green">#004904</color>
     <color name="bright_green">#20D600</color>
     <color name="orange">#FFA500</color> <!--Color from: https://www.color-hex.com/color/ffa500-->
-    <color name="red">#D30606</color>
+    <color name="red">#A30606</color>
     <color name="registration_success">#018786
     </color> <!--Color from: me.relex:circleindicator:2.1.6-->
     <color name="registration_failure">#B00020

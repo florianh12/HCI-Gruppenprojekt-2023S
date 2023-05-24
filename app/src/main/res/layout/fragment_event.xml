@@ -17,22 +17,31 @@
             android:layout_height="wrap_content"
             android:id="@+id/Frame">
 
-            <ImageView
-                android:id="@+id/EventImage"
+            <!--give the image round corners-->
+            <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:layout_gravity="center"
-                android:scaleType="centerCrop"
-                app:srcCompat="@drawable/eventpictureplaceholder" />
-
-            <ImageButton
-                android:id="@+id/BackButton"
-                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_marginLeft="10dp"
-                android:background="@drawable/back_button_background"
-                app:srcCompat="@drawable/back_arrow" />
+                app:cardCornerRadius="8dp">
+
+                <ImageView
+                    android:id="@+id/EventImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_gravity="center"
+                    android:scaleType="centerCrop"
+                    app:srcCompat="@drawable/eventpictureplaceholder" />
+
+
+                <ImageButton
+                    android:id="@+id/BackButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:background="@drawable/back_button_background"
+                    app:srcCompat="@drawable/back_arrow" />
+
+            </androidx.cardview.widget.CardView>
 
         </FrameLayout>
 
@@ -44,7 +53,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/Frame"
             app:cardCornerRadius="10dp"
-            android:backgroundTint="@color/gray_400"
+            android:backgroundTint="?attr/colorPrimary"
 
             android:layout_alignParentStart="true"
             android:layout_alignParentEnd="true">
@@ -63,7 +72,7 @@
                     android:layout_marginBottom="8dp"
                     android:gravity="center"
                     android:text="Event Name"
-                    android:textColor="@color/black"
+                    android:textColor="?attr/colorOnPrimary"
                     android:textSize="24sp"
                     android:textStyle="bold" />
 
@@ -77,7 +86,7 @@
                     android:layout_marginBottom="4dp"
                     android:gravity="center"
                     android:text="Tag1, Tag2, Tag3"
-                    android:textColor="@color/white"
+                    android:textColor="?attr/colorOnPrimary"
                     android:textStyle="bold|italic" />
 
                 <TextView
@@ -88,7 +97,8 @@
                     android:layout_marginTop="5dp"
                     android:layout_marginLeft="7dp"
                     android:layout_marginBottom="5dp"
-                    android:text="My very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description." />
+                    android:text="My very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description.\nMy very cool description."
+                    android:textColor="?attr/colorOnPrimary" />
 
 
             </RelativeLayout>
