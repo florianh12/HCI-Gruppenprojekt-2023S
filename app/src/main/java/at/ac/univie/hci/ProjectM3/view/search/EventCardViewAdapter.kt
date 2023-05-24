@@ -7,8 +7,11 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
+import at.ac.univie.hci.ProjectM3.BottomNavigationGraphDirections
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
+import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.filters.FilterArgs
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -96,6 +99,9 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
 
         val textLowercase = text.lowercase()
         for (event in allEvents) {
+            if (event.organizer == UserData.user)
+                continue
+
             if (event.begin < FilterArgs.begin || event.end > FilterArgs.end)
                 continue
 
