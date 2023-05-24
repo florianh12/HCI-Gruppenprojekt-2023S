@@ -8,7 +8,6 @@ import android.view.View.GONE
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.databinding.FragmentCalendarBinding
@@ -20,6 +19,10 @@ import java.time.LocalDate
 import java.time.YearMonth
 import kotlin.streams.toList
 
+/**
+ * Calender inspired by https://www.youtube.com/watch?v=Ba0Q-cK1fJo
+ * @author Steininger Philipp
+ */
 class CalendarFragment : Fragment(), CalenderView {
     private var _binding: FragmentCalendarBinding? = null
     lateinit var monthYear: TextView
@@ -62,26 +65,49 @@ class CalendarFragment : Fragment(), CalenderView {
         return binding.root
     }
 
+    /**
+     * Set the currently selected month to the calendar
+     */
     private fun setMonth() {
         monthYear.text = monthYearFromDate(date)
         val daysInMonth = daysInMonth(date)
 
         val adapter =
-            CalendarAdapter(daysInMonth, date.withDayOfMonth(1).dayOfWeek.value - 1, UserData.isArtist)
+            CalendarAdapter(
+                daysInMonth,
+                date.withDayOfMonth(1).dayOfWeek.value - 1,
+                UserData.isArtist
+            )
         val layoutManager = GridLayoutManager(context, 7)
         calender.layoutManager = layoutManager
         calender.adapter = adapter
     }
 
+    /**
+     * Get all events in the selected month per day
+     */
     override fun getDailyEvents(yearMonth: YearMonth?): Map<String, List<Event>> {
-        val eventsInMonth = AllEvents.events.stream()
-            .filter { it ->
-                it.timeSlots.any { it ->
-                    it.takenBy?.equals(UserData.user)
-                        ?: it.applicants.any { it == UserData.user }
-                } && YearMonth.from(it.begin) == yearMonth
-            }
-            .toList()
+        val eventsInMonth = getEventsInMonthList(yearMonth)
         return eventsInMonth.groupBy { it.begin.dayOfMonth.toString() }
+    }
+
+    /**
+     * Filter all events to retrieve a list of event, which are in the current month and relevant to the user
+     */
+    private fun getEventsInMonthList(yearMonth: YearMonth?): List<Event> {
+        return if (UserData.isArtist) {
+            AllEvents.events.stream()
+                .filter { it ->
+                    it.timeSlots.any { it ->
+                        it.takenBy?.equals(UserData.user)
+                            ?: it.applicants.any { it == UserData.user }
+                    } && YearMonth.from(it.begin) == yearMonth
+                }
+                .toList()
+        } else {
+            AllEvents.events.stream()
+                .filter { it.organizer.username == UserData.username && YearMonth.from(it.begin) == yearMonth }
+                .toList()
+        }
     }
 }

@@ -9,13 +9,11 @@ import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.model.user.User
 import com.github.javafaker.Faker
-import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 import kotlin.random.Random
-import kotlin.time.Duration.Companion.days
-import kotlin.time.DurationUnit
 
 object AllChats {
     val chats = mutableListOf<Chat>()
@@ -54,7 +52,7 @@ object AllChats {
                 messages.add(
                     Message(
                         lastMessage, fakeGenerator.lorem().paragraph(
-                            Random.nextInt(5)
+                            Random.nextInt(1, 5)
                         ), from
                     )
                 )
@@ -84,8 +82,9 @@ object AllChats {
             val date = fakeGenerator.date().past(365, 20, TimeUnit.DAYS)
             val hour = Random.nextInt(24)
             val minute = (Random.nextInt(60))
+            val betterDate = date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
             return LocalDateTime.of(
-                LocalDate.of(date.year, (date.month + 1), date.date.days.toInt(DurationUnit.DAYS)),
+                betterDate,
                 LocalTime.of(hour, minute)
             )
         } else {

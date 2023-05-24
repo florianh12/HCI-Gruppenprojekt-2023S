@@ -22,14 +22,16 @@ class TimeSlotCreateActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.time_slot_create)
 
-        var currentMaxtime = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getParcelableExtra("StartTime", LocalDateTime::class.java)
+        var currentMaxtime : LocalDateTime? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            intent.getSerializableExtra("StartTime", LocalDateTime::class.java)
         } else {
             @Suppress("DEPRECATION")
-            intent.getParcelableExtra("StartTime")
+            intent.getSerializableExtra("StartTime") as LocalDateTime
         }
-        if (currentMaxtime == null)
+        if (currentMaxtime == null) {
+            println("parcing no work")
             finish()
+        }
 
         for (slot in TimeSlotList.timeslots) {
             if (slot.end.isAfter(currentMaxtime)) {
@@ -38,7 +40,7 @@ class TimeSlotCreateActivity : AppCompatActivity() {
         }
 
         val length = findViewById<EditText>(R.id.editTextLengthTCreate)
-        val salary = findViewById<EditText>(R.id.editTextLengthTCreate)
+        val salary = findViewById<EditText>(R.id.editTextSalaryTCreate)
         val addButton = findViewById<Button>(R.id.addButtonTCreate)
         val backButton = findViewById<ImageButton>(R.id.backButtonCreateT)
         val recView = findViewById<RecyclerView>(R.id.currentSlotsRecView)

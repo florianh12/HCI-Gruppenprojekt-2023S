@@ -71,6 +71,6 @@ class EventFragment : Fragment() {
             }.toCollection(LinkedList<TimeSlot>())
         binding.TimeSlotRecycler.layoutManager = LinearLayoutManager(context)
         binding.TimeSlotRecycler.adapter =
-            TimeSlotAdapter(slots, event.name)
+            TimeSlotAdapter(slots, event)
     }
 }

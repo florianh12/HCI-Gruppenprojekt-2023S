@@ -32,7 +32,7 @@ import java.time.LocalDateTime
 import java.util.Calendar
 
 class EventCreationActivity : AppCompatActivity() {
-    lateinit var image: Bitmap
+    var image: Bitmap? = null
 
     //initialising data for Start DateTime
     val cal = Calendar.getInstance()
@@ -44,6 +44,7 @@ class EventCreationActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_event_creation)
+
         //finding all buttons needed to be able to set onClickListeners
         val addButton = findViewById<Button>(R.id.AddButtonCreate)
         val timeSlotButton = findViewById<Button>(R.id.TimeSlotButtonCreate)
@@ -114,11 +115,9 @@ class EventCreationActivity : AppCompatActivity() {
             val beginTime = LocalDateTime.of(
                 year, month, day, hour, minute
             )
-            if (beginTime != null) {
-                val intent = Intent(this, TimeSlotCreateActivity::class.java)
-                intent.putExtra("StartTime", beginTime)
-                startActivity(intent)
-            }
+            val intent = Intent(this, TimeSlotCreateActivity::class.java)
+            intent.putExtra("StartTime", beginTime)
+            startActivity(intent)
         }
         //button to add a tag
         tagButton.setOnClickListener {

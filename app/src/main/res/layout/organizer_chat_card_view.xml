@@ -46,7 +46,6 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/EventName"
             android:layout_alignLeft="@id/EventName"
-            android:layout_marginLeft="10dp"
             android:text="Artist Name"
             android:textSize="22sp"
             android:textStyle="bold"
