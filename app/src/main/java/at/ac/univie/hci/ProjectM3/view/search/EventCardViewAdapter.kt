@@ -7,13 +7,20 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
+import at.ac.univie.hci.ProjectM3.BottomNavigationGraphDirections
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
+import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
+import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.filters.FilterArgs
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
+/**
+ * @author David Wild
+ * Adapter to display the search results as CardViews
+ */
 class EventCardViewAdapter(private val allEvents: List<Event>) :
     RecyclerView.Adapter<EventCardViewAdapter.ViewHolder>() {
     private var filteredEvents = allEvents.toMutableList()
@@ -90,15 +97,23 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
         }
     }
 
+    /**
+     * This method needs to be called every time the filter changes and on start of the SearchFragment
+     */
     @SuppressLint("NotifyDataSetChanged")
     fun filter(text: String): Unit {
         filteredEvents.clear()
 
         val textLowercase = text.lowercase()
         for (event in allEvents) {
+            if (event.organizer == UserData.user)
+                continue
+
+            // filter date
             if (event.begin < FilterArgs.begin || event.end > FilterArgs.end)
                 continue
 
+            // filter genres
             if (!FilterArgs.genreTagsAllSelected) {
                 var containsGenre = false
                 for ((genre, selected) in FilterArgs.genreTags) {
@@ -114,9 +129,11 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
                     continue
             }
 
+            // filter pay
             if (event.timeSlots.any { it.salary < FilterArgs.salary_low_limit || it.salary > FilterArgs.salary_high_limit })
                 continue
 
+            // filter search text
             if (text.isEmpty() || event.name.lowercase().contains(textLowercase)) {
                 filteredEvents.add(event)
             }

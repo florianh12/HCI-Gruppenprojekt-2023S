@@ -24,7 +24,19 @@ import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.artist.ImagePickActivityHolder
 import com.google.android.material.navigation.NavigationView
 
+/**
+ * @author David Wild
+ *  Gets started after the user logged in
+ * Activity that contains the navigation Side Drawer.
+ * Fragments are used for everything the user does, except for EventCreationActivity for practical reasons.
+ * Fragments are needed for navigation. So we can use a Side Drawer and a Bottom Bar
+ */
 class UserActivity : AppCompatActivity() {
+
+    /**
+     * Helper function that starts the activity.
+     * Can be started as Artist or Organizer.
+     */
     companion object {
         fun startActivity(context: Context, asArtist: Boolean) {
             UserData.isArtist = asArtist
@@ -55,6 +67,7 @@ class UserActivity : AppCompatActivity() {
             ), drawerLayout
         )
 
+        // artist and organizer have different items in their navigation menus
         val menu = if (UserData.isArtist) R.menu.activity_main_drawer_artist else R.menu.activity_main_drawer_organizer
         navView.inflateMenu(menu)
         navView.bringToFront()

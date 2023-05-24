@@ -9,14 +9,14 @@
         android:id="@+id/nav_search"
         android:name="at.ac.univie.hci.ProjectM3.view.search.SearchFragment"
         android:label="@string/menu_search"
-        tools:layout="@layout/fragment_search">
-        <action
-            android:id="@+id/action_navigate_to_organizer_start_destination"
-            app:destination="@id/nav_calendar"
-            app:launchSingleTop="true"
-            app:popUpTo="@+id/nav_search"
-            app:popUpToInclusive="true" />
-    </fragment>
+        tools:layout="@layout/fragment_search"/>
+
+    <action
+        android:id="@+id/action_navigate_to_organizer_start_destination"
+        app:destination="@id/nav_calendar"
+        app:launchSingleTop="true"
+        app:popUpTo="@+id/nav_search"
+        app:popUpToInclusive="true" />
 
     <action
         android:id="@+id/action_search_fragment"

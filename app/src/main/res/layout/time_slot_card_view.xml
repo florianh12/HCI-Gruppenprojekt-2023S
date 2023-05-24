@@ -6,11 +6,12 @@
     android:layout_margin="8dp"
     android:layout_marginTop="10dp"
     app:cardCornerRadius="10dp"
-    android:backgroundTint="@color/gray_600">
+    android:backgroundTint="?attr/colorPrimaryVariant">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
+
 
         <TextView
             android:id="@+id/EventName"
@@ -21,26 +22,27 @@
             android:text="Event Name"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:textColor="@color/black" />
+            android:textColor="?attr/colorOnPrimary" />
 
         <TextView
             android:id="@+id/Date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/EventName"
-            android:layout_marginLeft="50dp"
+            android:layout_alignLeft="@id/EventName"
             android:layout_marginTop="10dp"
             android:text="12.10.2023"
-            android:textColor="@color/white" />
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="16sp" />
 
-        <!--Wrapper CArdView for begin and end time-->
+        <!-- Wrapper CardView for begin and end time -->
         <RelativeLayout
             android:id="@+id/Time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/Date"
-            android:layout_marginTop="5dp"
-            android:layout_marginLeft="70dp">
+            android:layout_marginTop="2dp"
+            android:layout_alignLeft="@id/EventName">
 
             <RelativeLayout
                 android:layout_width="wrap_content"
@@ -51,7 +53,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="15:00"
-                    android:textColor="@color/white" />
+                    android:textColor="?attr/colorOnPrimary" />
 
                 <TextView
                     android:id="@+id/TimeSeperator"
@@ -61,7 +63,7 @@
                     android:layout_marginLeft="5dp"
                     android:layout_marginRight="5dp"
                     android:text="@string/time_seperator"
-                    android:textColor="@color/white"
+                    android:textColor="?attr/colorOnPrimary"
                     android:textStyle="bold" />
 
                 <TextView
@@ -70,52 +72,47 @@
                     android:layout_height="wrap_content"
                     android:layout_toRightOf="@id/TimeSeperator"
                     android:text="20:00"
-                    android:textColor="@color/white" />
+                    android:textColor="?attr/colorOnPrimary" />
 
             </RelativeLayout>
 
         </RelativeLayout>
 
-        <!--Wrapper object for TimeSlot state and salary-->
-        <RelativeLayout
-            android:id="@+id/Status"
+        <!-- Wrapper object for TimeSlot state and salary -->
+
+
+        <TextView
+            android:id="@+id/Salary"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/Time"
             android:layout_alignLeft="@id/Time"
-            android:layout_marginTop="5dp"
-            android:layout_marginLeft="15dp"
-            android:layout_marginBottom="10dp">
+            android:layout_marginTop="8dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginBottom="12dp"
+            android:text="100.00 €"
+            android:textColor="?attr/colorSecondary"
+            android:textSize="18sp" />
 
-            <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <TextView
-                    android:id="@+id/Salary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="100.00 €"
-                    android:textColor="@color/bright_green" />
-
-                <TextView
-                    android:id="@+id/SlotStatus"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_toRightOf="@id/Salary"
-                    android:layout_marginLeft="130dp"
-                    android:text="X Applicant(s)"
-                    android:textColor="@color/orange" />
-            </RelativeLayout>
-        </RelativeLayout>
+        <TextView
+            android:id="@+id/SlotStatus"
+            android:layout_width="90dp"
+            android:layout_height="wrap_content"
+            android:layout_alignBottom="@id/Salary"
+            android:layout_alignEnd="@id/ApplyCancelButton"
+            android:layout_alignLeft="@id/ApplyCancelButton"
+            android:text="X Applicant(s)"
+            android:gravity="center"
+            android:textColor="?attr/colorSecondaryVariant" />
 
         <Button
             android:id="@+id/ApplyCancelButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/EventName"
-            android:layout_toRightOf="@id/Time"
-            android:layout_marginLeft="120dp"
+            android:layout_alignBottom="@id/Time"
+            android:layout_alignParentRight="true"
+            android:layout_marginRight="10dp"
             android:text="Apply"
             android:textColor="@color/white" />
 

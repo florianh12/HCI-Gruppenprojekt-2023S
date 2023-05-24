@@ -6,13 +6,14 @@
     android:layout_margin="8dp"
     android:layout_marginTop="10dp"
     app:cardCornerRadius="10dp"
-    android:backgroundTint="@color/gray_600">
+    android:backgroundTint="?attr/colorPrimaryVariant">
+    <!-- Set backgroundTint to colorPrimaryVariant -->
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!--Wrapper Layout  to align tags TextView-->
+        <!-- Wrapper Layout to align tags TextView -->
 
         <TextView
             android:id="@+id/EventName"
@@ -25,10 +26,10 @@
             android:text="Event Name"
             android:textSize="28sp"
             android:textStyle="bold"
-            android:textColor="@color/black" />
+            android:textColor="?attr/colorOnPrimary" /> <!-- Set textColor to colorOnPrimary -->
 
 
-        <!--Wrapper Layout for date and time-->
+        <!-- Wrapper Layout for date and time -->
         <RelativeLayout
             android:id="@+id/Time"
             android:layout_width="wrap_content"
@@ -44,7 +45,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="12.10.2023"
-                android:textColor="@color/white"
+                android:textColor="?attr/colorOnPrimary"
                 android:textSize="16sp" />
 
             <TextView
@@ -54,7 +55,7 @@
                 android:layout_marginLeft="5dp"
                 android:layout_toRightOf="@id/Date"
                 android:text="15:00"
-                android:textColor="@color/white"
+                android:textColor="?attr/colorOnPrimary"
                 android:textSize="16sp" />
 
             <TextView
@@ -65,7 +66,7 @@
                 android:layout_marginRight="5dp"
                 android:layout_toRightOf="@id/BeginTime"
                 android:text="@string/time_seperator"
-                android:textColor="@color/white"
+                android:textColor="?attr/colorOnPrimary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -75,7 +76,7 @@
                 android:layout_height="wrap_content"
                 android:layout_toRightOf="@id/TimeSeperator"
                 android:text="20:00"
-                android:textColor="@color/white"
+                android:textColor="?attr/colorOnPrimary"
                 android:textSize="16sp" />
 
         </RelativeLayout>
@@ -87,13 +88,12 @@
             android:layout_below="@id/Time"
             android:layout_alignLeft="@id/Time"
             android:layout_toLeftOf="@id/Salary"
-            android:layout_marginStart="5dp"
             android:layout_marginTop="5dp"
             android:layout_marginEnd="5dp"
             android:layout_marginBottom="5dp"
             android:gravity="left"
             android:text="My cool Address 1/1/1"
-            android:textColor="@color/white"
+            android:textColor="?attr/colorOnPrimary"
             android:textSize="24sp" />
 
         <TextView
@@ -108,7 +108,7 @@
             android:layout_marginTop="20dp"
             android:layout_marginEnd="20dp"
             android:text="100.00 €"
-            android:textColor="@color/bright_green"
+            android:textColor="?attr/colorSecondary"
             android:textSize="24sp" />
 
         <TextView
@@ -121,21 +121,21 @@
             android:layout_marginEnd="20dp"
             android:layout_marginBottom="20dp"
             android:text="@string/on_average"
-            android:textColor="@color/bright_green"
+            android:textColor="?attr/colorSecondary"
             android:textSize="18sp" />
 
 
         <TextView
             android:id="@+id/Tags"
-            android:layout_width="150dp"
+            android:layout_width="140dp"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
             android:paddingTop="10dp"
             android:paddingRight="10dp"
             android:layout_above="@id/Address"
-            android:gravity="right"
+            android:gravity="center"
             android:text="Tag1\nTag2\nTag3\n"
-            android:textColor="@color/white"
+            android:textColor="?attr/colorOnPrimary"
             android:textStyle="bold" />
 
     </RelativeLayout>

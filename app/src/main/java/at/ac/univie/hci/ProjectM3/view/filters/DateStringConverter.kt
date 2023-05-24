@@ -7,7 +7,10 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeFormatterBuilder
 import java.time.temporal.ChronoField
 
-
+/**
+ * @author David Wild
+ * Helper to convert between LocalDate and String
+ */
 object DateStringConverter {
     val format = "dd/MM/yyyy"
 
