@@ -68,7 +68,7 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val event: Event) :
                                 UserData.user
                             )
                         }
-                    } == null) {
+                    } == null && !event.organizer.equals(UserData.user)) {
                     AllChats.createEmptyChat(UserData.user, event)
                 }
                 updateButton(holder, position)

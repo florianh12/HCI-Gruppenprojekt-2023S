@@ -43,7 +43,7 @@ object AllEvents {
             val limit = Random.nextInt(5)
             for (i in 0 until limit) {
                 val genres = mutableListOf<String>()
-                calculateEventDurationAndTimeSlots()
+                calculateEventDurationAndTimeSlots(organizer)
 
                 val limit2 = Random.nextInt(10)
                 for (j in 0 until limit2) {
@@ -72,7 +72,7 @@ object AllEvents {
 
     //function calculates event boundries and generates timeslots from them
     @Synchronized
-    private fun calculateEventDurationAndTimeSlots() {
+    private fun calculateEventDurationAndTimeSlots(organizer: User) {
         //resets instance variables
         eventDuration.clear()
         timeSlots.clear()
@@ -114,11 +114,11 @@ object AllEvents {
         ) {
             for (i in 0 until Random.nextInt(1, 7)) {
                 val applicants = mutableListOf<User>()
-                val min = Random.nextInt(AllSavedUsers.users.size)
-                val max = Random.nextInt(min, AllSavedUsers.users.size)
-                if (max > min)
-                    for (j in min until max)
-                        applicants.add(AllSavedUsers.users.values.toList()[j])
+                for (j in 0 until Random.nextInt(AllSavedUsers.users.size - 1)) {
+                    val user = AllSavedUsers.users.values.toList()[j]
+                    if (!user.equals(organizer) && !applicants.contains(user))
+                        applicants.add(user)
+                }
                 timeSlots.add(
                     TimeSlot(
                         eventDuration[0].plusHours(offset - 1),
