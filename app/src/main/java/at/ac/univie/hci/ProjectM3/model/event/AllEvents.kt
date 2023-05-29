@@ -62,8 +62,9 @@ object AllEvents {
                     eventDuration[0], eventDuration[1],
                     timeSlots
                 )
-                events.add(event)
-
+                if(event.begin.dayOfMonth!=30 && event.begin.monthValue != 7) {
+                    events.add(event)
+                }
             }
         }
         println("Events done!")
