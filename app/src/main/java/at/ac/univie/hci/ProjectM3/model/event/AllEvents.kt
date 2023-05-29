@@ -40,8 +40,8 @@ object AllEvents {
 
         //create events with pre-initialized users as organizers
         for (organizer in AllSavedUsers.users.values) {
-            val limit = Random.nextInt(5)
-            for (i in 0 until limit) {
+            val limit = Random.nextInt(1, 6)
+            for (i in 1 until limit) {
                 val genres = mutableListOf<String>()
                 calculateEventDurationAndTimeSlots(organizer)
 

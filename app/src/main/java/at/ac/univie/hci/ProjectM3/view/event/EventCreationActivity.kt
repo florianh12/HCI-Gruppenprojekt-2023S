@@ -30,6 +30,7 @@ import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotCreateActivity
 import java.time.Duration
 import java.time.LocalDateTime
 import java.util.Calendar
+import java.util.LinkedList
 
 class EventCreationActivity : AppCompatActivity() {
     var image: Bitmap? = null
@@ -94,12 +95,12 @@ class EventCreationActivity : AppCompatActivity() {
                     UserData.user,
                     image,
                     name,
-                    TagList.tags,
+                    TagList.tags.toList(),
                     address,
                     descText,
                     beginTime,
                     end,
-                    TimeSlotList.timeslots
+                    LinkedList(TimeSlotList.timeslots.toList())
                 )
                 TimeSlotList.timeslots.clear()
                 TagList.tags.clear()
@@ -153,7 +154,7 @@ class EventCreationActivity : AppCompatActivity() {
                         year, month, day, hour, minute
                     )
                     year = pickedYear
-                    month = pickedMonth+1
+                    month = pickedMonth + 1
                     day = pickedDay
                     val newBeginTime = LocalDateTime.of(
                         year, month, day, hour, minute
@@ -165,7 +166,8 @@ class EventCreationActivity : AppCompatActivity() {
                         val duration = Duration.between(newBeginTime, beginTime)
                         setTimeSlotsForward(duration)
                     }
-                    dateText.text = day.toString() + ". " + month.toString() + ". " + year.toString()
+                    dateText.text =
+                        day.toString() + ". " + month.toString() + ". " + year.toString()
                 }, year, month, day
             )
             dateDialog.show()
@@ -206,7 +208,7 @@ class EventCreationActivity : AppCompatActivity() {
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             val data = it.data
             if (it.resultCode == Activity.RESULT_OK && data != null) {
-                if (data.data!=null && data.data is Uri) {
+                if (data.data != null && data.data is Uri) {
                     if (Build.VERSION.SDK_INT < 28) {
                         image = MediaStore.Images.Media.getBitmap(this.contentResolver, data.data)
                     } else {
