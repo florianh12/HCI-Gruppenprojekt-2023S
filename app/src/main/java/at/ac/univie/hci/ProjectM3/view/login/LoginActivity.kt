@@ -11,7 +11,6 @@ import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.controller.login.LoginController
 import at.ac.univie.hci.ProjectM3.view.UserActivity
 import at.ac.univie.hci.ProjectM3.model.initializer.DataInitializer
-import at.ac.univie.hci.ProjectM3.model.login.LoginData
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 
@@ -20,7 +19,7 @@ class LoginActivity : AppCompatActivity(), LoginViewInterface {
         super.onCreate(savedInstanceState)
         DataInitializer.initializeData(this)
         //prints all usernames into logcat for testing purposes
-        LoginData.loginTable.forEach { user ->
+        AllSavedUsers.accounts.forEach { user ->
             println("Username: " + user.key + " Password: " + user.value)
         }
 
