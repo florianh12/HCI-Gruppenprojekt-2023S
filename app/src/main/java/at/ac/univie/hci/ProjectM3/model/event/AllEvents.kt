@@ -62,11 +62,12 @@ object AllEvents {
                     eventDuration[0], eventDuration[1],
                     timeSlots
                 )
-                if(event.begin.dayOfMonth!=30 && event.begin.monthValue != 7) {
+                if (event.begin.dayOfMonth != 30 && event.begin.monthValue != 7) {
                     events.add(event)
                 }
             }
         }
+        addJulyEvent()
         println("Events done!")
     }
 
@@ -133,5 +134,54 @@ object AllEvents {
             offset++
         }
 
+    }
+
+    fun addJulyEvent() {
+        val dur = mutableListOf<LocalDateTime>()
+        val slots = mutableListOf<TimeSlot>()
+        dur.add(LocalDateTime.of(2023, 6, 12, 18, 0, 0))
+        dur.add(LocalDateTime.of(2023, 6, 12, 22, 0, 0))
+        var offset = 1L
+        while (dur[1].isAfter(dur[0].plusHours(offset)) || dur[1].isEqual(
+                dur[0].plusHours(offset)
+            )
+        ) {
+            slots.add(
+                TimeSlot(
+                    dur[0].plusHours(offset - 1),
+                    dur[0].plusHours(offset),
+                    Random.nextDouble(250.0),
+                    mutableListOf(),
+                    null
+                )
+            )
+            offset++
+        }
+        events.add(
+            Event(
+                AllSavedUsers.users["designmaster63"]!!,
+                eventImages[0],
+                "CoolJulyEvent",
+                mutableListOf(),
+                "CoolStreet 123",
+                "Party Party, yeah!",
+                dur[0],
+                dur[1],
+                LinkedList(slots.toList())
+            )
+        )
+        events.add(
+            Event(
+                AllSavedUsers.users["theWildDude"]!!,
+                eventImages[0],
+                "CoolJulyEvent",
+                mutableListOf(),
+                "CoolStreet 124",
+                "Party Party, yeah!",
+                dur[0],
+                dur[1],
+                LinkedList(slots.toList())
+            )
+        )
     }
 }
