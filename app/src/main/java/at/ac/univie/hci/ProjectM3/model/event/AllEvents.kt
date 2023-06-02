@@ -139,8 +139,8 @@ object AllEvents {
     fun addJulyEvent() {
         val dur = mutableListOf<LocalDateTime>()
         val slots = mutableListOf<TimeSlot>()
-        dur.add(LocalDateTime.of(2023, 6, 12, 18, 0, 0))
-        dur.add(LocalDateTime.of(2023, 6, 12, 22, 0, 0))
+        dur.add(LocalDateTime.of(2023, 7, 12, 18, 0, 0))
+        dur.add(LocalDateTime.of(2023, 7, 12, 22, 0, 0))
         var offset = 1L
         while (dur[1].isAfter(dur[0].plusHours(offset)) || dur[1].isEqual(
                 dur[0].plusHours(offset)
