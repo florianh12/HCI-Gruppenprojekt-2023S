@@ -114,23 +114,21 @@ object AllEvents {
                 eventDuration[0].plusHours(offset)
             )
         ) {
-            for (i in 0 until Random.nextInt(1, 7)) {
-                val applicants = mutableListOf<User>()
-                for (j in 0 until Random.nextInt(AllSavedUsers.users.size - 1)) {
-                    val user = AllSavedUsers.users.values.toList()[j]
-                    if (!user.equals(organizer) && !applicants.contains(user))
-                        applicants.add(user)
-                }
-                timeSlots.add(
-                    TimeSlot(
-                        eventDuration[0].plusHours(offset - 1),
-                        eventDuration[0].plusHours(offset),
-                        Random.nextDouble(250.0),
-                        applicants,
-                        null
-                    )
-                )
+            val applicants = mutableListOf<User>()
+            for (j in 0 until Random.nextInt(AllSavedUsers.users.size - 1)) {
+                val user = AllSavedUsers.users.values.toList()[j]
+                if (!user.equals(organizer) && !applicants.contains(user))
+                    applicants.add(user)
             }
+            timeSlots.add(
+                TimeSlot(
+                    eventDuration[0].plusHours(offset - 1),
+                    eventDuration[0].plusHours(offset),
+                    Random.nextDouble(250.0),
+                    applicants,
+                    null
+                )
+            )
             offset++
         }
 

@@ -75,6 +75,7 @@ class SingleChatFragment() : Fragment() {
             val message =
                 Message(LocalDateTime.now(), messageEntryField.text.toString(), UserData.user)
             chat.chatlog.add(message)
+            messagesRecycler.adapter = MessagesAdapter(chat.chatlog)
             messageEntryField.text.clear()
             messageEntryField.clearFocus()
             for (participant in chat.participants.filter { chatter -> !chatter.user.equals(UserData.user) }) {
