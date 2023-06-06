@@ -11,7 +11,7 @@ import at.ac.univie.hci.ProjectM3.model.event.TimeSlotList
 import java.time.Duration
 import java.time.format.DateTimeFormatter
 
-class EditTimeSlotAdapter(inter :  TimeSlotCreationInterface) : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
+class EditTimeSlotAdapter(val inter :  TimeSlotCreationInterface) : RecyclerView.Adapter<EditTimeSlotViewHolder>() {
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): EditTimeSlotViewHolder {
         val layoutInflater = LayoutInflater.from(parent.context)
         val timeslot_row = layoutInflater.inflate(R.layout.timeslot_edit, parent, false)
@@ -52,6 +52,7 @@ class EditTimeSlotAdapter(inter :  TimeSlotCreationInterface) : RecyclerView.Ada
             }
             notifyItemRemoved(position)
             notifyItemRangeChanged(position, TimeSlotList.timeslots.size)
+            inter.updateCurrentMaxTime(duration.seconds)
         }
     }
 

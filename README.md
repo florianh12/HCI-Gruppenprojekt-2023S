@@ -17,12 +17,12 @@ Externe Libraries und Frameworks:
 	Javafaker:1.0.2
 
 Dauer der Entwicklung:
-ca. 80-90 Stunden
+ca. 110-120 Stunden
 
 Weitere Anmerkungen:
 
 Logins für Prototyp:
-Username: designmaster63 Password: lntovd
-Username: icestone02 Password: 5cflhh
-flawlessstudent8 Password: ox7dpu
-Username: thewilddude1 Password: 3stg16
+Username: designmaster63 Password: HCI
+Username: flawlessstudent8 Password: 5cflhh
+theWildDude Password: 1234
+Username: icestone02 Password: 3stg16

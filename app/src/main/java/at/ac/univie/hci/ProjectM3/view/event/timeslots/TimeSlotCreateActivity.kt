@@ -83,11 +83,9 @@ class TimeSlotCreateActivity : AppCompatActivity(), TimeSlotCreationInterface {
 
     }
 
-    override fun updateCurrentMaxTime() {
-        for (slot in TimeSlotList.timeslots) {
-            if (slot.end.isAfter(currentMaxtime)) {
-                currentMaxtime = slot.end
-            }
-        }
+    override fun updateCurrentMaxTime(seconds: Long) {
+        currentMaxtime = currentMaxtime!!.minusSeconds(seconds)
+        println(currentMaxtime)
+        println(TimeSlotList.timeslots)
     }
 }
