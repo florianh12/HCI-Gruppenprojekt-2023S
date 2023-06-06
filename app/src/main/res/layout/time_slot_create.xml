@@ -124,4 +124,14 @@
         android:visibility="invisible"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/addButtonTCreate" />
+
+    <TextView
+        android:id="@+id/endTextTSCreate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="104dp"
+        android:text="End: 12.03.1002, 22:10"
+        app:layout_constraintStart_toEndOf="@+id/editTextLengthTCreate"
+        app:layout_constraintTop_toTopOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>

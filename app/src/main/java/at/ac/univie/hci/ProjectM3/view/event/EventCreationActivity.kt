@@ -29,8 +29,12 @@ import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeSlotCreateActivity
 import java.time.Duration
 import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
 import java.util.Calendar
+import java.util.Date
 import java.util.LinkedList
+
 
 class EventCreationActivity : AppCompatActivity() {
     var image: Bitmap? = null
@@ -38,10 +42,17 @@ class EventCreationActivity : AppCompatActivity() {
     //initialising data for Start DateTime
     val cal = Calendar.getInstance()
     var year = cal.get(Calendar.YEAR)
-    var month = cal.get(Calendar.MONTH)
+    var month = cal.get(Calendar.MONTH)+1
     var day = cal.get(Calendar.DAY_OF_MONTH)
     var hour = cal.get(Calendar.HOUR_OF_DAY)
     var minute = cal.get(Calendar.MINUTE)
+
+    var endYear = cal.get(Calendar.YEAR)
+    var endMonth = cal.get(Calendar.MONTH)+1
+    var endDay = cal.get(Calendar.DAY_OF_MONTH)
+    var endHour = cal.get(Calendar.HOUR_OF_DAY)
+    var endMinute = cal.get(Calendar.MINUTE)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_event_creation)
@@ -54,13 +65,21 @@ class EventCreationActivity : AppCompatActivity() {
         val galleryButton = findViewById<ImageButton>(R.id.GalleryButtonCreateEvent)
         val dateButton = findViewById<Button>(R.id.buttonSetDate)
         val timeButton = findViewById<Button>(R.id.buttonSetTime)
+        val endButton = findViewById<Button>(R.id.endButtonSetDate)
+        val endTimeButton = findViewById<Button>(R.id.endButtonSetTime)
 
         //writing current date into date set information as we initialize our parameters with it
         val dateText = findViewById<TextView>(R.id.StartDateCreation)
         val timeText = findViewById<TextView>(R.id.StartTimeCreation)
 
+        val endDateText = findViewById<TextView>(R.id.EndDateCreation)
+        val endTimeText = findViewById<TextView>(R.id.EndTimeCreation)
+
         dateText.text = day.toString() + ". " + month.toString() + ". " + year.toString()
         timeText.text = hour.toString() + ":" + minute.toString()
+
+        endDateText.text = endDay.toString() + ". " + endMonth.toString() + ". " + endYear.toString()
+        endTimeText.text = endHour.toString() + ":" + endMinute.toString()
 
         //initialising the RecyclerView to show set Tags
         val tagRecView = findViewById<RecyclerView>(R.id.tagRecViewCreate)
@@ -80,14 +99,12 @@ class EventCreationActivity : AppCompatActivity() {
                 year, month, day, hour, minute
             )
 
+            val endTime = LocalDateTime.of(
+                endYear, endMonth, endDay, endHour, endMinute
+            )
+
             val address = addrText.text.toString()
 
-            var end = beginTime
-            for (slot: TimeSlot in TimeSlotList.timeslots) {
-                if (end.isBefore(slot.end)) {
-                    end = slot.end
-                }
-            }
 
             //it is important to check for a good name and that at least some form of address is given
             if (name != null && name != "" && address != null && address != "") {
@@ -99,7 +116,7 @@ class EventCreationActivity : AppCompatActivity() {
                     address,
                     descText,
                     beginTime,
-                    end,
+                    endTime,
                     LinkedList(TimeSlotList.timeslots.toList())
                 )
                 TimeSlotList.timeslots.clear()
@@ -116,8 +133,12 @@ class EventCreationActivity : AppCompatActivity() {
             val beginTime = LocalDateTime.of(
                 year, month, day, hour, minute
             )
+            val endTime = LocalDateTime.of(
+                endYear, endMonth, endDay, endHour, endMinute
+            )
             val intent = Intent(this, TimeSlotCreateActivity::class.java)
             intent.putExtra("StartTime", beginTime)
+            intent.putExtra("EndTime", endTime)
             startActivity(intent)
         }
         //button to add a tag
@@ -168,7 +189,18 @@ class EventCreationActivity : AppCompatActivity() {
                     }
                     dateText.text =
                         day.toString() + ". " + month.toString() + ". " + year.toString()
-                }, year, month, day
+
+                    var currentMaxtime  =LocalDateTime.of(year, month, day, hour, minute)
+                    for (slot in TimeSlotList.timeslots) {
+                        if (slot.end.isAfter(currentMaxtime)) {
+                            currentMaxtime = slot.end
+                        }
+                    }
+                    endYear = currentMaxtime.year
+                    endMonth = currentMaxtime.monthValue
+                    endDay = currentMaxtime.dayOfMonth
+                    endDateText.text = endDay.toString()+". "+endMonth.toString()+". "+endYear.toString()
+                }, year, month-1, day
             )
             dateDialog.show()
         }
@@ -194,6 +226,59 @@ class EventCreationActivity : AppCompatActivity() {
                         setTimeSlotsForward(duration)
                     }
                     timeText.text = hour.toString() + ":" + minute.toString()
+
+                    var currentMaxtime  =LocalDateTime.of(year, month, day, hour, minute)
+                    for (slot in TimeSlotList.timeslots) {
+                        if (slot.end.isAfter(currentMaxtime)) {
+                            currentMaxtime = slot.end
+                        }
+                    }
+                    endHour = currentMaxtime.hour
+                    endMinute = currentMaxtime.minute
+                    endTimeText.text = endHour.toString()+":"+endMinute.toString()
+                },
+                hour,
+                minute,
+                false
+            )
+            timeDialog.show()
+        }
+
+        endButton.setOnClickListener {
+            val dateDialog = DatePickerDialog(
+                this,
+                DatePickerDialog.OnDateSetListener { view, pickedYear, pickedMonth, pickedDay ->
+                    endYear = pickedYear
+                    endMonth = pickedMonth + 1
+                    endDay = pickedDay
+                    endDateText.text = endDay.toString()+". "+endMonth.toString()+". "+endYear.toString()
+                }, year, month-1, day
+            )
+            var currentMaxtime  =LocalDateTime.of(year, month, day, hour, minute)
+            for (slot in TimeSlotList.timeslots) {
+                if (slot.end.isAfter(currentMaxtime)) {
+                    currentMaxtime = slot.end
+                }
+            }
+            val date : Date = Date.from(currentMaxtime.atZone(ZoneId.systemDefault()).toInstant())
+            dateDialog.datePicker.minDate = date.time
+            dateDialog.show()
+        }
+        endTimeButton.setOnClickListener {
+            val timeDialog = TimePickerDialog(
+                this,
+                TimePickerDialog.OnTimeSetListener { view, pickedHour, pickedMinute ->
+                    val startTime = LocalDateTime.of(year, month, day, hour, minute)
+                    var endTime = LocalDateTime.of(endYear, endMonth, endDay, endHour, endMinute)
+                    if(endTime.isAfter(startTime)) {
+                        findViewById<TextView>(R.id.endTimeErrorMessage).visibility = View.INVISIBLE
+                        endHour = pickedHour
+                        endMinute = pickedMinute
+                        endTimeText.text = endHour.toString() + ":" + endMinute.toString()
+                    }
+                    else{
+                        findViewById<TextView>(R.id.endTimeErrorMessage).visibility = View.VISIBLE
+                    }
                 },
                 hour,
                 minute,
@@ -202,6 +287,8 @@ class EventCreationActivity : AppCompatActivity() {
             timeDialog.show()
         }
     }
+
+
 
     //used to get Results from activities, specifically to get an image from gallery
     private val resultLauncher =

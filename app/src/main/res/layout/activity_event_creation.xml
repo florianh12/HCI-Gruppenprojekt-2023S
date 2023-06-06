@@ -104,7 +104,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="555dp"
+            android:layout_marginTop="630dp"
             android:text="Description"
             android:textAlignment="center"
             android:textSize="20sp"
@@ -117,7 +117,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="500dp"
+            android:layout_marginTop="575dp"
             android:ems="10"
             android:inputType="text"
             app:layout_constraintStart_toStartOf="parent"
@@ -128,7 +128,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="28dp"
-            android:layout_marginTop="496dp"
+            android:layout_marginTop="575dp"
             android:text="Add Tag"
             app:layout_constraintStart_toEndOf="@+id/tagEditText"
             app:layout_constraintTop_toTopOf="parent" />
@@ -137,7 +137,7 @@
             android:id="@+id/TimeSlotButtonCreate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="388dp"
+            android:layout_marginTop="475dp"
             android:text="Add timeslot"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.53"
@@ -158,7 +158,7 @@
             android:layout_width="265dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="332dp"
+            android:layout_marginTop="420dp"
             android:ems="10"
             android:inputType="text"
             app:layout_constraintStart_toStartOf="parent"
@@ -233,6 +233,65 @@
             app:layout_constraintTop_toBottomOf="@+id/creationStartDateText" />
 
         <TextView
+            android:id="@+id/EndDateCreation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="22dp"
+            android:text="No date set"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/buttonSetTime" />
+
+        <TextView
+            android:id="@+id/EndTimeCreation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="224dp"
+            android:layout_marginTop="22dp"
+            android:text="No time set"
+            android:textSize="20sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/buttonSetTime" />
+
+        <TextView
+            android:id="@+id/CreationEndDateText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="End date"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/EndDateCreation" />
+
+        <TextView
+            android:id="@+id/creationEndDateText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="224dp"
+            android:text="End time"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/EndTimeCreation" />
+
+        <Button
+            android:id="@+id/endButtonSetDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:text="set date"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/CreationEndDateText" />
+
+        <Button
+            android:id="@+id/endButtonSetTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="224dp"
+            android:text="set time"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/creationEndDateText" />
+
+
+        <TextView
             android:id="@+id/errorTextCreate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -249,12 +308,23 @@
             android:id="@+id/tagRecViewCreate"
             android:layout_width="412dp"
             android:layout_height="33dp"
-            android:layout_marginTop="456dp"
+            android:layout_marginTop="530dp"
             android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="1.0"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/endTimeErrorMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="224dp"
+            android:text="Gewählte Zeit nicht möglich"
+            android:textColor="@color/registration_failure"
+            android:visibility="invisible"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/buttonSetTime" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>
