@@ -17,12 +17,15 @@ import at.ac.univie.hci.ProjectM3.model.user.User
 import java.time.LocalDateTime
 import java.util.LinkedList
 
-class TimeSlotCreateActivity : AppCompatActivity() {
+class TimeSlotCreateActivity : AppCompatActivity(), TimeSlotCreationInterface {
+
+    var currentMaxtime : LocalDateTime? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.time_slot_create)
 
-        var currentMaxtime : LocalDateTime? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        currentMaxtime = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             intent.getSerializableExtra("StartTime", LocalDateTime::class.java)
         } else {
             @Suppress("DEPRECATION")
@@ -45,7 +48,7 @@ class TimeSlotCreateActivity : AppCompatActivity() {
         val backButton = findViewById<ImageButton>(R.id.backButtonCreateT)
         val recView = findViewById<RecyclerView>(R.id.currentSlotsRecView)
         recView.layoutManager = LinearLayoutManager(this)
-        recView.adapter = EditTimeSlotAdapter()
+        recView.adapter = EditTimeSlotAdapter(this)
 
         //adding a Timeslot and reloading the RecyclerView
         addButton.setOnClickListener {
@@ -64,7 +67,7 @@ class TimeSlotCreateActivity : AppCompatActivity() {
                 )
 
                 recView.layoutManager = LinearLayoutManager(this)
-                recView.adapter = EditTimeSlotAdapter()
+                recView.adapter = EditTimeSlotAdapter(this)
 
                 currentMaxtime = newEnd
             }
@@ -78,5 +81,13 @@ class TimeSlotCreateActivity : AppCompatActivity() {
         }
 
 
+    }
+
+    override fun updateCurrentMaxTime() {
+        for (slot in TimeSlotList.timeslots) {
+            if (slot.end.isAfter(currentMaxtime)) {
+                currentMaxtime = slot.end
+            }
+        }
     }
 }

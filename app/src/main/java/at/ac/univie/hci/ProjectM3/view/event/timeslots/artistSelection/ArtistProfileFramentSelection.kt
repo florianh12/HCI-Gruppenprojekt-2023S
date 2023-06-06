@@ -10,6 +10,7 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.navArgs
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
+import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.view.artist.ArtistView
 
 class ArtistProfileFramentSelection : Fragment() {
@@ -34,14 +35,13 @@ class ArtistProfileFramentSelection : Fragment() {
             NavHostFragment.findNavController(this).popBackStack()
         }
 
-        val eventId = requireArguments().getInt("event_id")
-        val timeslotPos = requireArguments().getInt("position")
-        val artistPos = requireArguments().getInt("artist")
+        val username = requireArguments().getString("username")
 
-        val artist = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}!!.timeSlots[timeslotPos].applicants[artistPos]
+        if(AllSavedUsers.users.containsKey(username)) {
+            val artist = AllSavedUsers.users.get(username)
 
-        artistView.setArtist(artist.artistProfile)
-
+            artistView.setArtist(artist!!.artistProfile)
+        }
         return view
     }
 

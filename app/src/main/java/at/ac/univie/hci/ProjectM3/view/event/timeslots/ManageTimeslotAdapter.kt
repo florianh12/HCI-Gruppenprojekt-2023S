@@ -63,11 +63,14 @@ class ManageTimeSlotAdapter(val f: Fragment, val eventId: Int) :
             } else {
                 artist.text = "No artist selected yet"
             }
-            artistButton.text = event.timeSlots[position].applicants.size.toString()+"Applicants"
+            artistButton.text = event.timeSlots[position].applicants.size.toString()+" Applicants"
+            if(event.timeSlots[position].applicants.size == 1){
+                artistButton.text = "1 Applicant"
+            }
             //Start new fragment to choose Artist
             artistButton.setOnClickListener {
                 TimeslotHolder.timeSlot = this
-                val action = TimeslotManagementFragmentDirections.actionArtistSelectionFragment(event.id, position)
+                val action = TimeslotManagementFragmentDirections.actionArtistSelectionFragment(event.id, event.timeSlots[position].begin)
                 it.findNavController().navigate(action)
             /*val artistFragment = ArtistSelectionFragment()
                 val artistBundle = Bundle()

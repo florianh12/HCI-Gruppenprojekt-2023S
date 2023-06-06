@@ -13,9 +13,11 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
+import at.ac.univie.hci.ProjectM3.model.event.timeslot.TimeSlot
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeslotManagementFragmentDirections
+import java.time.LocalDateTime
 
-class ArtistSelectionAdapter (val f: Fragment, val eventId: Int, val pos: Int) : RecyclerView.Adapter<ArtistSelectionViewHolder>(){
+class ArtistSelectionAdapter (val f: Fragment, val eventId: Int, val startTime: LocalDateTime) : RecyclerView.Adapter<ArtistSelectionViewHolder>(){
     private lateinit var view: View
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ArtistSelectionViewHolder {
@@ -27,7 +29,12 @@ class ArtistSelectionAdapter (val f: Fragment, val eventId: Int, val pos: Int) :
     override fun getItemCount(): Int {
         val event = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}
         if(event!=null) {
-            val artists = event!!.timeSlots[pos].applicants
+            var slot: TimeSlot = event.timeSlots[0]
+            for(sl in event.timeSlots){
+                if(sl.begin.equals(startTime))
+                    slot = sl
+            }
+            val artists = slot.applicants
             return artists.size
         }
         else
@@ -44,13 +51,18 @@ class ArtistSelectionAdapter (val f: Fragment, val eventId: Int, val pos: Int) :
         val profileButton = view.findViewById<Button>(R.id.intformationButtonArtistSelection)
         val selectButton = view.findViewById<Button>(R.id.selectArtistButton)
         if(event!=null) {
-            val artists = event!!.timeSlots[pos].applicants
+            var slot: TimeSlot = event.timeSlots[0]
+            for(sl in event.timeSlots){
+                if(sl.begin.equals(startTime))
+                    slot = sl
+            }
+            val artists = slot.applicants
             val artist = artists[position]
-            artistName.text = artist.username
+            artistName.text = artist.artistProfile.name
             if (artist.artistProfile.profileImg != null)
                 img.setImageBitmap(artist.artistProfile.profileImg)
             profileButton.setOnClickListener {
-                val action = ArtistSelectionFragmentDirections.navArtistProfileFragmentSelection(event.id, pos, position)
+                val action = ArtistSelectionFragmentDirections.navArtistProfileFragmentSelection(artist.username)
                 it.findNavController().navigate(action)
                 /*val artistFragment = ArtistProfileFramentSelection()
                 val artistBundle = Bundle()

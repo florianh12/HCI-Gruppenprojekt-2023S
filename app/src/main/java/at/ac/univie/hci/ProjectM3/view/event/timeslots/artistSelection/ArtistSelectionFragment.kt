@@ -15,6 +15,7 @@ import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.ManageTimeSlotAdapter
 import at.ac.univie.hci.ProjectM3.view.event.timeslots.TimeslotManagementFragmentArgs
+import java.time.LocalDateTime
 
 
 class ArtistSelectionFragment : Fragment() {
@@ -32,7 +33,7 @@ class ArtistSelectionFragment : Fragment() {
         //the values
         val view = inflater.inflate(R.layout.fragment_artist_selection, container, false)
         val eventId = args.eventId
-        val timeslotPos = args.position
+        val startTime : LocalDateTime = args.startTime
         //Finding all relevant views
         val titleText = view.findViewById<TextView>(R.id.artistSelectionTitle)
         val backButton = view.findViewById<ImageButton>(R.id.artistSelectionBackButton)
@@ -42,7 +43,7 @@ class ArtistSelectionFragment : Fragment() {
         if(event!=null){
             titleText.text = event.name
             recView.layoutManager = LinearLayoutManager(view.context)
-            recView.adapter = ArtistSelectionAdapter(this, eventId, timeslotPos)
+            recView.adapter = ArtistSelectionAdapter(this, eventId, startTime)
         }
         backButton.setOnClickListener {
             NavHostFragment.findNavController(this).popBackStack()
