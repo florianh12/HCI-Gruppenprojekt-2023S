@@ -69,7 +69,7 @@ class ManageTimeSlotAdapter(val f: Fragment, val eventId: Int) :
             }
             //Start new fragment to choose Artist
             artistButton.setOnClickListener {
-                TimeslotHolder.timeSlot = this
+                //TimeslotHolder.timeSlot = this
                 val action = TimeslotManagementFragmentDirections.actionArtistSelectionFragment(event.id, event.timeSlots[position].begin.toString())
                 it.findNavController().navigate(action)
             /*val artistFragment = ArtistSelectionFragment()
@@ -109,6 +109,10 @@ class ManageTimeSlotAdapter(val f: Fragment, val eventId: Int) :
             val artist = view.findViewById<TextView>(R.id.manageTSArtistName)
             artist.text = name
         }
+    }
+
+    override fun updateArtists() {
+        TODO("Not yet implemented")
     }
 
 }

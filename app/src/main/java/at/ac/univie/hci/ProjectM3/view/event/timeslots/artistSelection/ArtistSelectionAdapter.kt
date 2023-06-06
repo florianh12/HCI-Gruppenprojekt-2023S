@@ -77,8 +77,14 @@ class ArtistSelectionAdapter (val f: Fragment, val eventId: Int, val startTime: 
                 */
             }
             selectButton.setOnClickListener {
-                TimeslotHolder.timeSlot.changeArtistName(artist.username)
-                AllEvents.events.first { event -> event.id.equals(eventId) }.timeSlots[position].takenBy = artist
+                //TimeslotHolder.timeSlot.changeArtistName(artist.username)
+                var slot: TimeSlot = event.timeSlots[0]
+                for(sl in event.timeSlots){
+                    if(sl.begin.equals(startTime))
+                        slot = sl
+                }
+                slot.takenBy = artist
+                TimeslotHolder.timeSlot.updateArtists()
                 NavHostFragment.findNavController(f).popBackStack()
             }
         }

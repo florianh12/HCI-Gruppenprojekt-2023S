@@ -15,18 +15,24 @@ import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.view.event.OrganiserEventFragmentArgs
+import at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.TimeslotHolder
+import kotlin.properties.Delegates
 
-class TimeslotManagementFragment : Fragment() {
+class TimeslotManagementFragment : Fragment(), TimeSlotManagementInterface {
 
     private val args: TimeslotManagementFragmentArgs by navArgs()
+
+    private var eventId by Delegates.notNull<Int>()
+    private lateinit var view: View
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val view = inflater.inflate(R.layout.timeslot_management_fragment, container, false)
+        TimeslotHolder.timeSlot=this
+        view = inflater.inflate(R.layout.timeslot_management_fragment, container, false)
 
-        val eventId = args.eventId
+        eventId = args.eventId
         val event = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}
 
         val backButton = view.findViewById<ImageButton>(R.id.manageTSBackButton)
@@ -47,6 +53,20 @@ class TimeslotManagementFragment : Fragment() {
             NavHostFragment.findNavController(this).popBackStack()
         }
         return view
+    }
+
+    override fun changeArtistName(name: String) {
+        TODO("Not yet implemented")
+    }
+
+    override fun updateArtists() {
+        val event = AllEvents.events.firstOrNull{ event -> event.id.equals(eventId)}
+        if(event == null)
+            NavHostFragment.findNavController(this).popBackStack()
+        else{
+            val recView = view.findViewById<RecyclerView>(R.id.manageTSRecView)
+            recView.adapter = ManageTimeSlotAdapter(this, eventId)
+        }
     }
 
 }
