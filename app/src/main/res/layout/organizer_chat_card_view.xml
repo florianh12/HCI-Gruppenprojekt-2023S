@@ -6,7 +6,7 @@
     android:layout_margin="8dp"
     android:layout_marginTop="10dp"
     app:cardCornerRadius="10dp"
-    android:backgroundTint="@color/gray_600">
+    android:backgroundTint="?attr/colorPrimaryVariant">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -38,7 +38,7 @@
             android:text="Event Name"
             android:textSize="26sp"
             android:textStyle="bold"
-            android:textColor="@color/black" />
+            android:textColor="?attr/colorOnPrimary" />
 
         <TextView
             android:id="@+id/ArtistName"
@@ -49,7 +49,7 @@
             android:text="Artist Name"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="@color/black" />
+            android:textColor="?attr/colorOnPrimary" />
 
         <TextView
             android:id="@+id/UnreadMessages"
