@@ -9,7 +9,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import at.ac.univie.hci.ProjectM3.R
-import at.ac.univie.hci.ProjectM3.controller.login.RegistrationController
+import at.ac.univie.hci.ProjectM3.view.login.login.RegistrationController
 import at.ac.univie.hci.ProjectM3.view.UserActivity
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.UserData

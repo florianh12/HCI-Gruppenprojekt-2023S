@@ -8,7 +8,7 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import at.ac.univie.hci.ProjectM3.R
-import at.ac.univie.hci.ProjectM3.controller.login.LoginController
+import at.ac.univie.hci.ProjectM3.view.login.login.LoginController
 import at.ac.univie.hci.ProjectM3.view.UserActivity
 import at.ac.univie.hci.ProjectM3.model.initializer.DataInitializer
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers

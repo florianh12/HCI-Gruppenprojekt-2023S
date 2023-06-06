@@ -33,7 +33,7 @@ class ArtistSelectionFragment : Fragment() {
         //the values
         val view = inflater.inflate(R.layout.fragment_artist_selection, container, false)
         val eventId = args.eventId
-        val startTime : LocalDateTime = args.startTime
+        val startTime : LocalDateTime = LocalDateTime.parse(args.startTime)
         //Finding all relevant views
         val titleText = view.findViewById<TextView>(R.id.artistSelectionTitle)
         val backButton = view.findViewById<ImageButton>(R.id.artistSelectionBackButton)

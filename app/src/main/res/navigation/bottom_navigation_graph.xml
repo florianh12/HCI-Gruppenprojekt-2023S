@@ -138,7 +138,7 @@
             app:argType="integer" />
         <argument
             android:name="startTime"
-            app:argType="java.time.LocalDateTime" />
+            app:argType="string" />
     </fragment>
 
     <action
@@ -149,7 +149,7 @@
             app:argType="integer" />
         <argument
             android:name="startTime"
-            app:argType="java.time.LocalDateTime" />
+            app:argType="string" />
     </action>
 
     <fragment
@@ -157,7 +157,7 @@
         android:name="at.ac.univie.hci.ProjectM3.view.event.timeslots.artistSelection.ArtistProfileFramentSelection">
         <argument
             android:name="username"
-            app:argType="kotlin.String" />
+            app:argType="string" />
     </fragment>
 
     <action
@@ -165,6 +165,6 @@
         app:destination="@+id/nav_artist_profile_selection">
         <argument
             android:name="username"
-            app:argType="kotlin.String" />
+            app:argType="string" />
     </action>
 </navigation>

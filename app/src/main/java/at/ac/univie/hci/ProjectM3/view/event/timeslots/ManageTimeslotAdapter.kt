@@ -59,7 +59,7 @@ class ManageTimeSlotAdapter(val f: Fragment, val eventId: Int) :
             val pay = Math.floor(event.timeSlots[position].salary*100)/100
             payment.text = pay.toString() + '€'
             if (event.timeSlots[position].takenBy != null) {
-                artist.text = event.timeSlots[position].takenBy!!.username
+                artist.text = event.timeSlots[position].takenBy!!.artistProfile.name
             } else {
                 artist.text = "No artist selected yet"
             }
@@ -70,7 +70,7 @@ class ManageTimeSlotAdapter(val f: Fragment, val eventId: Int) :
             //Start new fragment to choose Artist
             artistButton.setOnClickListener {
                 TimeslotHolder.timeSlot = this
-                val action = TimeslotManagementFragmentDirections.actionArtistSelectionFragment(event.id, event.timeSlots[position].begin)
+                val action = TimeslotManagementFragmentDirections.actionArtistSelectionFragment(event.id, event.timeSlots[position].begin.toString())
                 it.findNavController().navigate(action)
             /*val artistFragment = ArtistSelectionFragment()
                 val artistBundle = Bundle()

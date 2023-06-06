@@ -1,4 +1,4 @@
-package at.ac.univie.hci.ProjectM3.controller.login
+package at.ac.univie.hci.ProjectM3.view.login.login
 
 import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.view.login.LoginViewInterface
