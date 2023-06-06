@@ -59,7 +59,7 @@
                 android:id="@+id/artistName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@android:color/transparent"
+                android:background="@drawable/transparent"
                 android:focusable="false"
                 android:focusableInTouchMode="false"
                 android:inputType="text"
@@ -69,8 +69,8 @@
 
             <ImageButton
                 android:id="@+id/editArtistName"
-                android:layout_width="32sp"
-                android:layout_height="32sp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:backgroundTint="@color/white"
                 android:scaleType="centerCrop"
                 android:visibility="gone"
@@ -104,8 +104,8 @@
 
                 <ImageButton
                     android:id="@+id/editGenres"
-                    android:layout_width="16sp"
-                    android:layout_height="32sp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:backgroundTint="@color/white"
                     android:scaleType="centerCrop"
                     app:srcCompat="@drawable/edit"

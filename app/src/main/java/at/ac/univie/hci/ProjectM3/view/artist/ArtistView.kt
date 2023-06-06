@@ -136,6 +136,17 @@ class ArtistView(context: Context, attrs: AttributeSet) : CardView(context, attr
             binding.artistName.clearFocus()
             binding.artistName.isFocusableInTouchMode =
                 !binding.artistName.isFocusableInTouchMode
+            if (binding.artistName.isFocusableInTouchMode) {
+                binding.artistName.setSelection(0)
+                binding.artistName.requestFocus()
+                binding.artistName.setBackgroundResource(
+                    android.R.drawable.editbox_background
+                )
+            } else {
+                binding.artistName.setBackgroundResource(
+                    R.drawable.transparent
+                )
+            }
         }
         binding.artistName.addTextChangedListener {
             artist.name = it.toString()
