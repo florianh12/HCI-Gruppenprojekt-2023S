@@ -7,15 +7,11 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
-import at.ac.univie.hci.ProjectM3.BottomNavigationGraphDirections
 import at.ac.univie.hci.ProjectM3.R
 import at.ac.univie.hci.ProjectM3.model.event.Event
-import at.ac.univie.hci.ProjectM3.model.user.AllSavedUsers
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.filters.FilterArgs
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
 
 /**
  * @author David Wild
@@ -59,11 +55,7 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
 
         holder.eventName.text = event.name
 
-        holder.date.text = event.begin.toLocalDate().format(
-            DateTimeFormatter.ofLocalizedDate(FormatStyle.SHORT).withLocale(
-                Locale.GERMANY
-            )
-        )
+        holder.date.text = event.begin.format(DateTimeFormatter.ofPattern("dd. MMMM yyyy"))
 
         holder.begin.text = event.begin.format(DateTimeFormatter.ofPattern("HH:mm"))
 

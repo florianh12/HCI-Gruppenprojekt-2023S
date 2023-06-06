@@ -53,7 +53,7 @@ class MessagesAdapter(val chatLog: MutableList<Message>) :
             val viewHolder = holder as MyMessageViewHolder
             viewHolder.messageText.text = chatLog[position].content
             viewHolder.timeStamp.text =
-                chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm dd.MM.yyyy"))
+                chatLog[position].timestamp.format(DateTimeFormatter.ofPattern("HH:mm  dd. MMMM yyyy"))
         } else {
             val viewHolder = holder as ReceivedMessageViewHolder
             viewHolder.messageText.text = chatLog[position].content

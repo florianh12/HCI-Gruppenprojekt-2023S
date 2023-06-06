@@ -34,7 +34,7 @@ class TimeSlotAdapter(val timeSlots: List<TimeSlot>, val event: Event) :
 
         //formats time as String based on LocalDateTime Library Methods
         holder.date.text =
-            timeSlots[position].begin.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))
+            timeSlots[position].begin.format(DateTimeFormatter.ofPattern("dd. MMMM yyyy"))
 
         holder.beginTime.text =
             timeSlots[position].begin.format(DateTimeFormatter.ofPattern("HH:mm"))
