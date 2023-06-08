@@ -65,6 +65,11 @@ class CalendarFragment : Fragment(), CalenderView {
         return binding.root
     }
 
+    override fun onResume() {
+        super.onResume()
+        setMonth()
+    }
+
     /**
      * Set the currently selected month to the calendar
      */

@@ -30,7 +30,15 @@ class SearchFragment : Fragment() {
         _binding = FragmentSearchBinding.inflate(inflater, container, false)
 
         val searchResults = binding.searchResultsRecyclerView
-        val adapter = EventCardViewAdapter(AllEvents.events)
+        val adapter = EventCardViewAdapter { isEmpty ->
+            if (isEmpty) {
+                binding.listEmpty.visibility = View.VISIBLE
+                searchResults.visibility = View.GONE
+            } else {
+                binding.listEmpty.visibility = View.GONE
+                searchResults.visibility = View.VISIBLE
+            }
+        }
         searchResults.adapter = adapter
         searchResults.layoutManager = LinearLayoutManager(this.requireContext())
 

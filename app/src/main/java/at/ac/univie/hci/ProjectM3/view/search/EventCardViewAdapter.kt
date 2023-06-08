@@ -1,6 +1,7 @@
 package at.ac.univie.hci.ProjectM3.view.event
 
 import android.annotation.SuppressLint
+import android.opengl.Visibility
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +9,7 @@ import android.widget.TextView
 import androidx.navigation.findNavController
 import androidx.recyclerview.widget.RecyclerView
 import at.ac.univie.hci.ProjectM3.R
+import at.ac.univie.hci.ProjectM3.model.event.AllEvents
 import at.ac.univie.hci.ProjectM3.model.event.Event
 import at.ac.univie.hci.ProjectM3.model.user.UserData
 import at.ac.univie.hci.ProjectM3.view.filters.FilterArgs
@@ -17,9 +19,9 @@ import java.time.format.DateTimeFormatter
  * @author David Wild
  * Adapter to display the search results as CardViews
  */
-class EventCardViewAdapter(private val allEvents: List<Event>) :
+class EventCardViewAdapter(private val ifListEmpty: ((Boolean) -> Unit)?) :
     RecyclerView.Adapter<EventCardViewAdapter.ViewHolder>() {
-    private var filteredEvents = allEvents.toMutableList()
+    private var filteredEvents = AllEvents.events.toMutableList()
 
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val eventName: TextView
@@ -44,7 +46,6 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.event_card_view, parent, false)
-
         return ViewHolder(view)
     }
 
@@ -97,7 +98,7 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
         filteredEvents.clear()
 
         val textLowercase = text.lowercase()
-        for (event in allEvents) {
+        for (event in AllEvents.events) {
             if (event.organizer == UserData.user)
                 continue
 
@@ -131,5 +132,7 @@ class EventCardViewAdapter(private val allEvents: List<Event>) :
             }
         }
         notifyDataSetChanged()
+
+        ifListEmpty?.invoke(filteredEvents.size == 0)
     }
 }
